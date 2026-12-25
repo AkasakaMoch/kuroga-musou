@@ -150,6 +150,9 @@
 
             <!-- 右上：音效與重來按鈕 -->
             <div class="pointer-events-auto flex items-center gap-1.5 sm:gap-2">
+                <button id="pauseBtn" class="hidden px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl bg-slate-900/75 hover:bg-slate-800 border border-white/15 text-[11px] sm:text-xs font-bold text-sky-200 cursor-pointer">
+                    ⏸ 暫停
+                </button>
                 <button id="muteBtn" class="px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl bg-slate-900/75 hover:bg-slate-800 border border-white/15 text-[11px] sm:text-xs font-bold text-slate-200 cursor-pointer">
                     🔊 音效
                 </button>
@@ -265,9 +268,41 @@
                     ⚔️ 普通模式
                 </button>
             </div>
+            <!-- 偵測到上次中斷進度提示 -->
+            <div id="resumePromptBox" class="hidden mb-4 p-3.5 rounded-2xl bg-sky-500/15 border border-sky-400/50 text-left">
+                <div id="resumeTitleEl" class="text-xs sm:text-sm font-black text-sky-300 mb-1">
+                    偵測到上次中斷的遊戲進度！
+                </div>
+                <div id="resumeInfoEl" class="text-[11px] font-bold text-slate-300 mb-3"></div>
+                <div class="flex items-center gap-2">
+                    <button id="resumeYesBtn" class="flex-1 py-2 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 text-xs sm:text-sm font-black cursor-pointer transition-colors">
+                        繼續遊玩
+                    </button>
+                    <button id="resumeNoBtn" class="flex-1 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-white/15 text-xs sm:text-sm font-black cursor-pointer transition-colors">
+                        放棄存檔
+                    </button>
+                </div>
+            </div>
             <button id="startBtn" class="w-full py-3.5 rounded-2xl btn-musou text-lg font-black text-slate-950 tracking-widest cursor-pointer">
                 拔劍開斬！
             </button>
+        </div>
+    </div>
+
+    <!-- 暫停遮罩 -->
+    <div id="pauseOverlay" class="hidden absolute inset-0 bg-slate-950/75 backdrop-blur-sm flex flex-col items-center justify-center p-6 z-30">
+        <div class="max-w-xs w-full bg-slate-900/95 border border-sky-400/40 rounded-3xl p-6 text-center shadow-2xl">
+            <div class="text-4xl mb-2">⏸</div>
+            <h2 id="pauseTitleEl" class="text-2xl sm:text-3xl font-black text-white tracking-widest mb-1 hud-glow">遊戲暫停</h2>
+            <p id="pauseSubEl" class="text-xs text-slate-400 mb-6">按 P 鍵或點擊下方按鈕繼續戰鬥</p>
+            <div class="flex flex-col gap-2.5">
+                <button id="resumeGameBtn" class="w-full py-3 rounded-2xl btn-musou text-base font-black text-slate-950 tracking-widest cursor-pointer">
+                    繼續戰鬥
+                </button>
+                <button id="pauseRestartBtn" class="w-full py-2.5 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-white/15 text-sm font-black text-slate-200 tracking-wider cursor-pointer">
+                    重新開始
+                </button>
+            </div>
         </div>
     </div>
 
@@ -354,10 +389,18 @@
         const gameOverOverlay = document.getElementById('gameOverOverlay');
         const levelUpOverlay = document.getElementById('levelUpOverlay');
         const buffChoicesContainer = document.getElementById('buffChoicesContainer');
+        const pauseOverlay = document.getElementById('pauseOverlay');
+        const resumePromptBox = document.getElementById('resumePromptBox');
+        const resumeInfoEl = document.getElementById('resumeInfoEl');
 
         const startBtn = document.getElementById('startBtn');
         const restartBtn = document.getElementById('restartBtn');
         const restartBtnTop = document.getElementById('restartBtnTop');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const resumeGameBtn = document.getElementById('resumeGameBtn');
+        const pauseRestartBtn = document.getElementById('pauseRestartBtn');
+        const resumeYesBtn = document.getElementById('resumeYesBtn');
+        const resumeNoBtn = document.getElementById('resumeNoBtn');
         const muteBtn = document.getElementById('muteBtn');
         const leftBtn = document.getElementById('leftBtn');
         const rightBtn = document.getElementById('rightBtn');
@@ -393,6 +436,16 @@
                 muteOn: '🔊 音效',
                 muteOff: '🔇 靜音',
                 restartTop: '↻ 重來',
+                pauseBtn: '⏸ 暫停',
+                resumeBtnShort: '▶ 繼續',
+                pauseTitle: '遊戲暫停',
+                pauseSub: '按 P 鍵或點擊下方按鈕繼續戰鬥',
+                resumeGame: '繼續戰鬥',
+                resumeTitle: '偵測到上次中斷的遊戲進度！',
+                resumeInfo: (w, s, ko, lv) => `波次 ${w} ｜ 分數 ${s.toLocaleString()} ｜ 擊破 ${ko} ｜ LV.${lv}`,
+                resumeYes: '繼續遊玩',
+                resumeNo: '放棄存檔',
+                bannerResumed: '已恢復上次進度！',
                 diffEasy: '🌱 簡單模式',
                 diffNormal: '⚔️ 普通模式',
                 startTitle: '一劍雙極：<span class="text-amber-400">黑牙無雙</span>',
@@ -448,6 +501,16 @@
                 muteOn: '🔊 音效',
                 muteOff: '🔇 静音',
                 restartTop: '↻ 重来',
+                pauseBtn: '⏸ 暂停',
+                resumeBtnShort: '▶ 继续',
+                pauseTitle: '游戏暂停',
+                pauseSub: '按 P 键或点击下方按钮继续战斗',
+                resumeGame: '继续战斗',
+                resumeTitle: '检测到上次中断的游戏进度！',
+                resumeInfo: (w, s, ko, lv) => `波次 ${w} ｜ 分数 ${s.toLocaleString()} ｜ 击破 ${ko} ｜ LV.${lv}`,
+                resumeYes: '继续游玩',
+                resumeNo: '放弃存档',
+                bannerResumed: '已恢复上次进度！',
                 diffEasy: '🌱 简单模式',
                 diffNormal: '⚔️ 普通模式',
                 startTitle: '一剑双极：<span class="text-amber-400">黑牙无双</span>',
@@ -503,6 +566,16 @@
                 muteOn: '🔊 効果音',
                 muteOff: '🔇 消音',
                 restartTop: '↻ やり直し',
+                pauseBtn: '⏸ 一時停止',
+                resumeBtnShort: '▶ 再開',
+                pauseTitle: '一時停止中',
+                pauseSub: 'Pキーまたは下のボタンで戦闘再開',
+                resumeGame: '戦闘再開',
+                resumeTitle: '前回の中断データが見つかりました！',
+                resumeInfo: (w, s, ko, lv) => `WAVE ${w} ｜ スコア ${s.toLocaleString()} ｜ 撃破 ${ko} ｜ LV.${lv}`,
+                resumeYes: '続きから遊ぶ',
+                resumeNo: 'データを消去',
+                bannerResumed: '前回の進行度を復元しました！',
                 diffEasy: '🌱 イージー',
                 diffNormal: '⚔️ ノーマル',
                 startTitle: '一剣双極：<span class="text-amber-400">黒牙無双</span>',
@@ -558,6 +631,16 @@
                 muteOn: '🔊 SFX',
                 muteOff: '🔇 MUTE',
                 restartTop: '↻ RETRY',
+                pauseBtn: '⏸ PAUSE',
+                resumeBtnShort: '▶ RESUME',
+                pauseTitle: 'PAUSED',
+                pauseSub: 'Press P or tap below to resume',
+                resumeGame: 'RESUME',
+                resumeTitle: 'Unfinished game progress found!',
+                resumeInfo: (w, s, ko, lv) => `WAVE ${w} | Score ${s.toLocaleString()} | K.O. ${ko} | LV.${lv}`,
+                resumeYes: 'CONTINUE',
+                resumeNo: 'DISCARD',
+                bannerResumed: 'Progress restored!',
                 diffEasy: '🌱 EASY',
                 diffNormal: '⚔️ NORMAL',
                 startTitle: 'Dual Polarity: <span class="text-amber-400">Kuroga Musou</span>',
@@ -655,6 +738,17 @@
             document.getElementById('levelUpTitleEl').innerHTML = t.levelUpTitle;
             document.getElementById('levelUpSubEl').textContent = t.levelUpSub;
             restartBtnTop.textContent = t.restartTop;
+            pauseBtn.textContent = isPaused ? t.resumeBtnShort : t.pauseBtn;
+            document.getElementById('pauseTitleEl').textContent = t.pauseTitle;
+            document.getElementById('pauseSubEl').textContent = t.pauseSub;
+            resumeGameBtn.textContent = t.resumeGame;
+            pauseRestartBtn.textContent = t.restartBtn;
+            document.getElementById('resumeTitleEl').textContent = t.resumeTitle;
+            resumeYesBtn.textContent = t.resumeYes;
+            resumeNoBtn.textContent = t.resumeNo;
+            if (pendingSaveData) {
+                resumeInfoEl.textContent = t.resumeInfo(pendingSaveData.wave, pendingSaveData.score, pendingSaveData.koCount, pendingSaveData.level);
+            }
             muteBtn.textContent = isMuted ? t.muteOff : t.muteOn;
             leftBtn.querySelectorAll('span')[1].textContent = t.leftBtnText;
             rightBtn.querySelectorAll('span')[1].textContent = t.rightBtnText;
@@ -796,7 +890,12 @@
         // ============================================================
         // 5. 遊戲狀態與數值
         // ============================================================
-        let gameState = 'start'; // start | playing | levelup | gameover
+        const SAVE_KEY = 'kuroga_musou_save_v1';
+        let pendingSaveData = null;
+        let isPaused = false;
+        let saveTimer = 0;
+
+        let gameState = 'start'; // start | playing | paused | levelup | gameover
         let score = 0;
         let koCount = 0;
         let combo = 0;
@@ -997,27 +1096,59 @@
         ];
 
         // ============================================================
-        // 6. UI 與輔助函式
+        // 6. 特效、浮動文字與 HUD 更新輔助函式
         // ============================================================
-        function getComboRank(c) {
-            const ranks = I18N[currentLang].ranks;
-            if (c >= 40) return ranks[5];
-            if (c >= 25) return ranks[4];
-            if (c >= 15) return ranks[3];
-            if (c >= 8) return ranks[2];
-            if (c >= 4) return ranks[1];
-            return ranks[0];
+        function addShockwave(x, y, color, maxRadius = 120) {
+            shockwaves.push({
+                x,
+                y,
+                color,
+                radius: 12,
+                maxRadius,
+                life: 0.35,
+                maxLife: 0.35
+            });
+        }
+
+        function addParticles(x, y, count, color, speed = 260) {
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const spd = (0.3 + Math.random() * 0.7) * speed;
+                particles.push({
+                    x,
+                    y,
+                    vx: Math.cos(angle) * spd,
+                    vy: Math.sin(angle) * spd - 80,
+                    size: 3 + Math.random() * 4,
+                    color,
+                    life: 0.35 + Math.random() * 0.3,
+                    maxLife: 0.65
+                });
+            }
+        }
+
+        function addFloatingText(x, y, text, color = '#ffffff', size = 20) {
+            floatingTexts.push({
+                x,
+                y,
+                text,
+                color,
+                size,
+                vy: -65,
+                life: 0.75,
+                maxLife: 0.75
+            });
         }
 
         function showBanner(text, color = '#fde047', duration = 1.2) {
             bannerTextEl.textContent = text;
             bannerTextEl.style.color = color;
-            bannerTextEl.style.opacity = '1';
-            bannerTextEl.style.transform = 'scale(1)';
+            bannerTextEl.classList.remove('opacity-0', 'scale-90');
+            bannerTextEl.classList.add('opacity-100', 'scale-100');
             if (bannerTimeout) clearTimeout(bannerTimeout);
             bannerTimeout = setTimeout(() => {
-                bannerTextEl.style.opacity = '0';
-                bannerTextEl.style.transform = 'scale(0.9)';
+                bannerTextEl.classList.remove('opacity-100', 'scale-100');
+                bannerTextEl.classList.add('opacity-0', 'scale-90');
             }, duration * 1000);
         }
 
@@ -1026,84 +1157,220 @@
             waveTextEl.textContent = t.wave(wave);
             waveProgressTextEl.textContent = `${waveKills} / ${waveTarget}`;
             waveBarFillEl.style.width = `${Math.min(100, (waveKills / waveTarget) * 100)}%`;
-            scoreTextEl.textContent = score.toLocaleString();
-            const koParent = koTextEl.parentElement;
-            if (koParent) {
-                koParent.innerHTML = `${t.koLabel} <span id="koText">${koCount}</span>`;
-            }
 
-            // 血量愛心
-            let hpHtml = '';
+            // 血量
+            hpContainerEl.innerHTML = '';
             for (let i = 0; i < player.maxHp; i++) {
-                hpHtml += i < player.hp
-                    ? `<span class="inline-block w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-sm bg-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.65)] border border-rose-200/70"></span>`
-                    : `<span class="inline-block w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-sm bg-slate-800/80 border border-white/10"></span>`;
+                const heart = document.createElement('span');
+                heart.textContent = i < player.hp ? '❤️' : '🖤';
+                heart.className = 'text-xs sm:text-sm';
+                hpContainerEl.appendChild(heart);
             }
-            hpContainerEl.innerHTML = hpHtml;
 
-            // 經驗條
+            // 等級與經驗
             levelTextEl.textContent = `LV.${level}`;
             expTextEl.textContent = `${exp} / ${expToNext}`;
             expBarFillEl.style.width = `${Math.min(100, (exp / expToNext) * 100)}%`;
 
-            // 連擊
-            if (combo >= 2) {
-                comboBoxEl.classList.remove('hidden');
-                comboCountEl.textContent = combo;
-                comboRankEl.textContent = getComboRank(combo);
-            } else {
-                comboBoxEl.classList.add('hidden');
-            }
-
             // 鬥氣條
-            const pct = feverActive
-                ? Math.max(0, (feverTimer / feverDuration) * 100)
-                : Math.min(100, (feverEnergy / MAX_FEVER) * 100);
-            feverBarFillEl.style.width = `${pct}%`;
-
             if (feverActive) {
                 feverLabelEl.textContent = t.feverActiveLabel(feverTimer.toFixed(1));
-                feverLabelEl.className = 'text-yellow-300 hud-glow font-black';
                 feverPctTextEl.textContent = t.feverActiveText;
+                feverBarFillEl.style.width = `${Math.max(0, (feverTimer / feverDuration) * 100)}%`;
                 feverBarFillEl.classList.add('fever-bar-active');
                 modeHintTextEl.textContent = t.hintFever;
             } else {
                 feverLabelEl.textContent = t.feverLabel;
-                feverLabelEl.className = 'text-orange-300 hud-glow';
-                feverPctTextEl.textContent = `${Math.floor(pct)}%`;
+                const pct = Math.min(100, Math.floor((feverEnergy / MAX_FEVER) * 100));
+                feverPctTextEl.textContent = `${pct}%`;
+                feverBarFillEl.style.width = `${pct}%`;
                 feverBarFillEl.classList.remove('fever-bar-active');
                 modeHintTextEl.textContent = t.hintNormal(getExcaliburInterval());
             }
-        }
 
-        function addFloatingText(x, y, text, color = '#fff', size = 20) {
-            floatingTexts.push({ x, y, text, color, size, life: 0.75, maxLife: 0.75, vy: -70 });
-        }
-
-        function addParticles(x, y, count, color, speed = 260) {
-            for (let i = 0; i < count; i++) {
-                const ang = Math.random() * Math.PI * 2;
-                const sp = (0.3 + Math.random() * 0.8) * speed;
-                particles.push({
-                    x, y,
-                    vx: Math.cos(ang) * sp,
-                    vy: Math.sin(ang) * sp - 60,
-                    size: 3 + Math.random() * 5,
-                    color,
-                    life: 0.35 + Math.random() * 0.25,
-                    maxLife: 0.6
-                });
+            // 分數、擊破與連擊
+            scoreTextEl.textContent = score.toLocaleString();
+            koTextEl.textContent = koCount;
+            if (combo >= 2) {
+                comboBoxEl.classList.remove('hidden');
+                comboCountEl.textContent = combo;
+                const rankIdx = Math.min(t.ranks.length - 1, Math.floor(combo / 10));
+                comboRankEl.textContent = t.ranks[rankIdx];
+            } else {
+                comboBoxEl.classList.add('hidden');
             }
         }
 
-        function addShockwave(x, y, color = '#fde047', maxRadius = 110) {
-            shockwaves.push({ x, y, radius: 12, maxRadius, color, life: 0.32, maxLife: 0.32 });
+        // ============================================================
+        // 7. 遊戲流程控制 (開始 / 升級 / 結束 / 大絕 / Boss戰 / 存檔 / 暫停)
+        // ============================================================
+        function saveGameProgress() {
+            if (gameState !== 'playing' && gameState !== 'paused' && gameState !== 'levelup') return;
+            try {
+                const data = {
+                    difficulty,
+                    score,
+                    koCount,
+                    combo,
+                    maxCombo,
+                    wave,
+                    waveKills,
+                    waveTarget,
+                    level,
+                    exp,
+                    expToNext,
+                    rangeBonus,
+                    feverGainMult,
+                    feverDuration,
+                    finisherBonusDmg,
+                    scoreMult,
+                    lifestealActive,
+                    lifestealCounter,
+                    whiffMult,
+                    feverEnergy,
+                    feverActive,
+                    feverTimer,
+                    lastExcaliburCombo,
+                    bossCount,
+                    nextBossKO,
+                    hp: player.hp,
+                    maxHp: player.maxHp,
+                    savedAt: Date.now()
+                };
+                localStorage.setItem(SAVE_KEY, JSON.stringify(data));
+            } catch (e) {
+                // 忽略隱私模式或儲存空間不足錯誤
+            }
         }
 
-        // ============================================================
-        // 7. 遊戲流程控制 (開始 / 升級 / 結束 / 大絕 / Boss戰)
-        // ============================================================
+        function clearSavedGame() {
+            try {
+                localStorage.removeItem(SAVE_KEY);
+            } catch (e) {}
+            pendingSaveData = null;
+            resumePromptBox.classList.add('hidden');
+        }
+
+        function checkSavedGame() {
+            try {
+                const raw = localStorage.getItem(SAVE_KEY);
+                if (!raw) return;
+                const data = JSON.parse(raw);
+                if (data && typeof data.score === 'number' && data.hp > 0) {
+                    pendingSaveData = data;
+                    const t = I18N[currentLang];
+                    resumeInfoEl.textContent = t.resumeInfo(data.wave, data.score, data.koCount, data.level);
+                    resumePromptBox.classList.remove('hidden');
+                }
+            } catch (e) {
+                clearSavedGame();
+            }
+        }
+
+        function resumeFromSave(data) {
+            if (!data) return;
+            difficulty = data.difficulty || 'normal';
+            applyDifficulty(difficulty);
+
+            score = data.score || 0;
+            koCount = data.koCount || 0;
+            combo = data.combo || 0;
+            maxCombo = data.maxCombo || 0;
+            wave = data.wave || 1;
+            waveKills = data.waveKills || 0;
+            waveTarget = data.waveTarget || 21;
+            spawnTimer = 0.4;
+            timeScale = 1;
+            slowMoTimer = 0;
+            screenShake = 0;
+            flashAlpha = 0;
+
+            level = data.level || 1;
+            exp = data.exp || 0;
+            expToNext = data.expToNext || 80;
+            rangeBonus = data.rangeBonus || 0;
+            feverGainMult = data.feverGainMult || 1;
+            feverDuration = data.feverDuration || 15.0;
+            finisherBonusDmg = data.finisherBonusDmg || 0;
+            scoreMult = data.scoreMult || 1;
+            lifestealActive = !!data.lifestealActive;
+            lifestealCounter = data.lifestealCounter || 0;
+            whiffMult = data.whiffMult || 1;
+
+            feverEnergy = data.feverEnergy || 0;
+            feverActive = !!data.feverActive;
+            feverTimer = data.feverTimer || 0;
+
+            excaliburActive = false;
+            excaliburTimer = 0;
+            lastExcaliburCombo = data.lastExcaliburCombo || 0;
+
+            bossCount = data.bossCount || 0;
+            nextBossKO = data.nextBossKO || (Math.floor(koCount / 30) + 1) * 30;
+            bossPhase = 'none';
+            bossWarningTimer = 0;
+            bossActive = false;
+            bossSequence = [];
+            bossStep = 0;
+            warningOverlay.classList.add('hidden');
+            bossEngagePrompt.classList.add('hidden');
+            bossOverlay.classList.add('hidden');
+
+            player.x = centerX;
+            player.facing = 1;
+            player.hp = Math.max(1, data.hp || 5);
+            player.maxHp = Math.max(player.hp, data.maxHp || 5);
+            player.animState = 'idle';
+            player.animTimer = 0;
+            player.comboStep = 0;
+            player.comboResetTimer = 0;
+            player.dashOffset = 0;
+            player.afterimages = [];
+
+            enemies = [];
+            ragdolls = [];
+            slashArcs = [];
+            shockwaves = [];
+            particles = [];
+            floatingTexts = [];
+
+            isPaused = false;
+            gameState = 'playing';
+            startOverlay.classList.add('hidden');
+            gameOverOverlay.classList.add('hidden');
+            levelUpOverlay.classList.add('hidden');
+            pauseOverlay.classList.add('hidden');
+            pauseBtn.classList.remove('hidden');
+            pauseBtn.textContent = I18N[currentLang].pauseBtn;
+            resumePromptBox.classList.add('hidden');
+            lastTime = performance.now();
+            showBanner(I18N[currentLang].bannerResumed, '#38bdf8', 1.3);
+            updateHUD();
+        }
+
+        function togglePause() {
+            if (gameState !== 'playing' && gameState !== 'paused') return;
+            isPaused = !isPaused;
+            if (isPaused) {
+                gameState = 'paused';
+                pauseOverlay.classList.remove('hidden');
+                pauseBtn.textContent = I18N[currentLang].resumeBtnShort;
+                saveGameProgress();
+            } else {
+                gameState = 'playing';
+                pauseOverlay.classList.add('hidden');
+                pauseBtn.textContent = I18N[currentLang].pauseBtn;
+                lastTime = performance.now();
+            }
+        }
+
         function resetGame() {
+            clearSavedGame();
+            isPaused = false;
+            pauseOverlay.classList.add('hidden');
+            pauseBtn.classList.remove('hidden');
+            pauseBtn.textContent = I18N[currentLang].pauseBtn;
+
             score = 0;
             koCount = 0;
             combo = 0;
@@ -1218,6 +1485,10 @@
         }
 
         function triggerGameOver() {
+            clearSavedGame();
+            isPaused = false;
+            pauseBtn.classList.add('hidden');
+            pauseOverlay.classList.add('hidden');
             gameState = 'gameover';
             warningOverlay.classList.add('hidden');
             bossEngagePrompt.classList.add('hidden');
@@ -1288,7 +1559,7 @@
             bossHitFlash = 0;
             bossKnockback = 0;
 
-            const len = 5 + bossCount;
+            const len = Math.min(10, 5 + bossCount);
             bossSequence = [];
             for (let i = 0; i < len; i++) {
                 bossSequence.push(Math.random() < 0.5 ? -1 : 1);
@@ -1675,6 +1946,10 @@
         // 鍵盤與觸控綁定
         window.addEventListener('keydown', (e) => {
             if (e.repeat) return;
+            if (e.key === 'p' || e.key === 'P') {
+                togglePause();
+                return;
+            }
             if (e.key === 'a' || e.key === 'A' || e.key === 'ArrowLeft') {
                 performStrike(-1);
             } else if (e.key === 'd' || e.key === 'D' || e.key === 'ArrowRight') {
@@ -1682,8 +1957,19 @@
             }
         });
 
+        window.addEventListener('beforeunload', () => {
+            if (gameState === 'playing' || gameState === 'paused' || gameState === 'levelup') {
+                saveGameProgress();
+            }
+        });
+
         leftBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); performStrike(-1); });
         rightBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); performStrike(1); });
+        pauseBtn.addEventListener('click', () => { togglePause(); });
+        resumeGameBtn.addEventListener('click', () => { togglePause(); });
+        pauseRestartBtn.addEventListener('click', () => { ensureAudio(); resetGame(); });
+        resumeYesBtn.addEventListener('click', () => { ensureAudio(); resumeFromSave(pendingSaveData); });
+        resumeNoBtn.addEventListener('click', () => { clearSavedGame(); });
         startBtn.addEventListener('click', () => { ensureAudio(); resetGame(); });
         restartBtn.addEventListener('click', () => { ensureAudio(); resetGame(); });
         restartBtnTop.addEventListener('click', () => { ensureAudio(); resetGame(); });
@@ -1739,7 +2025,10 @@
             }
 
             if (feverActive) {
-                feverTimer -= dt;
+                // WARNING 閃爍到結束 BOSS 戰的這段時間，鬥氣不減少
+                if (bossPhase === 'none') {
+                    feverTimer -= dt;
+                }
                 if (Math.random() < 0.65) {
                     particles.push({
                         x: player.x + (Math.random() - 0.5) * 44,
@@ -1896,6 +2185,13 @@
 
             if (screenShake > 0) screenShake *= Math.pow(0.001, dt);
             if (flashAlpha > 0) flashAlpha = Math.max(0, flashAlpha - dt * 2.2);
+
+            // 每 2 秒自動儲存一次進度
+            saveTimer += dt;
+            if (saveTimer >= 2.0) {
+                saveTimer = 0;
+                saveGameProgress();
+            }
 
             updateHUD();
         }
@@ -2384,6 +2680,7 @@
             resize();
             applyLanguage('zh');
             applyDifficulty('normal');
+            checkSavedGame();
             lastTime = performance.now();
             requestAnimationFrame(gameLoop);
         };
