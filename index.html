@@ -362,6 +362,43 @@
                 <button id="pauseRestartBtn" class="w-full py-2.5 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-white/15 text-sm font-black text-slate-200 tracking-wider cursor-pointer">
                     重新開始
                 </button>
+                <button id="pauseHomeBtn" class="w-full py-2.5 rounded-2xl bg-slate-800/80 hover:bg-slate-700 border border-amber-400/35 text-sm font-black text-amber-200 tracking-wider cursor-pointer">
+                    返回主選單
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 遊戲結束遮罩 -->
+    <div id="gameOverOverlay" class="hidden absolute inset-0 bg-slate-950/80 backdrop-blur-sm flex flex-col items-center justify-center p-6 z-20">
+        <div class="max-w-sm w-full bg-slate-900/95 border border-rose-500/40 rounded-3xl p-6 sm:p-8 text-center shadow-2xl">
+            <h2 id="gameOverTitleEl" class="text-3xl font-black text-rose-400 tracking-wider mb-1">力竭倒下</h2>
+            <p id="gameOverSubEl" class="text-xs text-slate-400 mb-6">這場無雙斬殺非常精彩！</p>
+            <div class="grid grid-cols-2 gap-3 mb-6">
+                <div class="bg-slate-950/70 rounded-2xl p-3 border border-white/10">
+                    <div id="labelFinalScore" class="text-[11px] text-slate-400 font-bold">最終分數</div>
+                    <div id="finalScore" class="text-2xl font-black text-white">0</div>
+                </div>
+                <div class="bg-slate-950/70 rounded-2xl p-3 border border-white/10">
+                    <div id="labelFinalKO" class="text-[11px] text-slate-400 font-bold">擊破總數</div>
+                    <div id="finalKO" class="text-2xl font-black text-amber-300">0</div>
+                </div>
+                <div class="bg-slate-950/70 rounded-2xl p-3 border border-white/10">
+                    <div id="labelFinalMaxCombo" class="text-[11px] text-slate-400 font-bold">最高連擊</div>
+                    <div id="finalMaxCombo" class="text-2xl font-black text-sky-300">0</div>
+                </div>
+                <div class="bg-slate-950/70 rounded-2xl p-3 border border-white/10">
+                    <div id="labelFinalWave" class="text-[11px] text-slate-400 font-bold">抵達波次</div>
+                    <div id="finalWave" class="text-2xl font-black text-purple-300">1</div>
+                </div>
+            </div>
+            <div class="flex flex-col gap-2.5">
+                <button id="restartBtn" class="w-full py-3.5 rounded-2xl btn-musou text-lg font-black text-slate-950 tracking-widest cursor-pointer">
+                    再戰一場！
+                </button>
+                <button id="gameOverHomeBtn" class="w-full py-2.5 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-amber-400/35 text-sm font-black text-amber-200 tracking-wider cursor-pointer">
+                    返回主選單
+                </button>
             </div>
         </div>
     </div>
@@ -472,6 +509,8 @@
         const pauseBtn = document.getElementById('pauseBtn');
         const resumeGameBtn = document.getElementById('resumeGameBtn');
         const pauseRestartBtn = document.getElementById('pauseRestartBtn');
+        const pauseHomeBtn = document.getElementById('pauseHomeBtn');
+        const gameOverHomeBtn = document.getElementById('gameOverHomeBtn');
         const resumeYesBtn = document.getElementById('resumeYesBtn');
         const resumeNoBtn = document.getElementById('resumeNoBtn');
         const muteBtn = document.getElementById('muteBtn');
@@ -681,6 +720,7 @@
                 pauseTitle: '遊戲暫停',
                 pauseSub: '按 P 鍵或點擊下方按鈕繼續戰鬥',
                 resumeGame: '繼續戰鬥',
+                backToMenu: '返回主選單',
                 resumeTitle: '偵測到上次中斷的遊戲進度！',
                 resumeInfo: (w, s, ko, lv) => `波次 ${w} ｜ 分數 ${s.toLocaleString()} ｜ 擊破 ${ko} ｜ LV.${lv}`,
                 resumeYes: '繼續遊玩',
@@ -776,6 +816,7 @@
                 pauseTitle: '游戏暂停',
                 pauseSub: '按 P 键或点击下方按钮继续战斗',
                 resumeGame: '继续战斗',
+                backToMenu: '返回主菜单',
                 resumeTitle: '检测到上次中断的游戏进度！',
                 resumeInfo: (w, s, ko, lv) => `波次 ${w} ｜ 分数 ${s.toLocaleString()} ｜ 击破 ${ko} ｜ LV.${lv}`,
                 resumeYes: '继续游玩',
@@ -871,6 +912,7 @@
                 pauseTitle: '一時停止中',
                 pauseSub: 'Pキーまたは下のボタンで戦闘再開',
                 resumeGame: '戦闘再開',
+                backToMenu: 'タイトルへ戻る',
                 resumeTitle: '前回の中断データが見つかりました！',
                 resumeInfo: (w, s, ko, lv) => `WAVE ${w} ｜ スコア ${s.toLocaleString()} ｜ 撃破 ${ko} ｜ LV.${lv}`,
                 resumeYes: '続きから遊ぶ',
@@ -966,6 +1008,7 @@
                 pauseTitle: 'PAUSED',
                 pauseSub: 'Press P or tap below to resume',
                 resumeGame: 'RESUME',
+                backToMenu: 'MAIN MENU',
                 resumeTitle: 'Unfinished game progress found!',
                 resumeInfo: (w, s, ko, lv) => `WAVE ${w} | Score ${s.toLocaleString()} | K.O. ${ko} | LV.${lv}`,
                 resumeYes: 'CONTINUE',
@@ -1144,6 +1187,8 @@
             document.getElementById('pauseSubEl').textContent = t.pauseSub;
             resumeGameBtn.textContent = t.resumeGame;
             pauseRestartBtn.textContent = t.restartBtn;
+            pauseHomeBtn.textContent = t.backToMenu;
+            gameOverHomeBtn.textContent = t.backToMenu;
             document.getElementById('resumeTitleEl').textContent = t.resumeTitle;
             resumeYesBtn.textContent = t.resumeYes;
             resumeNoBtn.textContent = t.resumeNo;
@@ -1790,6 +1835,28 @@
             }
         }
 
+        function returnToMainMenu() {
+            // 若在戰鬥/暫停中返回，保留進度方便之後繼續遊玩
+            if (gameState === 'playing' || gameState === 'paused' || gameState === 'levelup') {
+                saveGameProgress();
+            }
+            isPaused = false;
+            gameState = 'start';
+
+            pauseOverlay.classList.add('hidden');
+            gameOverOverlay.classList.add('hidden');
+            levelUpOverlay.classList.add('hidden');
+            charSelectOverlay.classList.add('hidden');
+            warningOverlay.classList.add('hidden');
+            bossEngagePrompt.classList.add('hidden');
+            bossOverlay.classList.add('hidden');
+            pauseBtn.classList.add('hidden');
+
+            startOverlay.classList.remove('hidden');
+            checkSavedGame();
+            updateHUD();
+        }
+
         function resetGame() {
             clearSavedGame();
             isPaused = false;
@@ -1829,7 +1896,9 @@
             excaliburActive = false;
             excaliburTimer = 0;
             lastExcaliburCombo = 0;
+            excaliburSlashed = false;
             emiliaNoDamageTimer = 0;
+
             bossCount = 0;
             nextBossKO = 30;
             bossPhase = 'none';
@@ -1866,6 +1935,7 @@
             charSelectOverlay.classList.add('hidden');
             gameOverOverlay.classList.add('hidden');
             levelUpOverlay.classList.add('hidden');
+            lastTime = performance.now();
             showBanner(I18N[currentLang].bannerWaveStart(1), '#fde047', 1.1);
             updateHUD();
         }
@@ -2440,6 +2510,8 @@
         pauseBtn.addEventListener('click', () => { togglePause(); });
         resumeGameBtn.addEventListener('click', () => { togglePause(); });
         pauseRestartBtn.addEventListener('click', () => { ensureAudio(); resetGame(); });
+        pauseHomeBtn.addEventListener('click', () => { returnToMainMenu(); });
+        gameOverHomeBtn.addEventListener('click', () => { returnToMainMenu(); });
         resumeYesBtn.addEventListener('click', () => { ensureAudio(); resumeFromSave(pendingSaveData); });
         resumeNoBtn.addEventListener('click', () => { clearSavedGame(); });
         startBtn.addEventListener('click', () => {
