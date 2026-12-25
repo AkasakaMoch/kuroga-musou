@@ -68,6 +68,30 @@
             animation: feverPulse 0.45s ease-in-out infinite;
         }
 
+        @keyframes warningFlash {
+            0%, 100% { opacity: 0.25; }
+            50% { opacity: 0.9; }
+        }
+        .warning-flash-bg {
+            animation: warningFlash 0.38s ease-in-out infinite;
+        }
+
+        @keyframes warningStripe {
+            0% { background-position: 0 0; }
+            100% { background-position: 48px 0; }
+        }
+        .warning-stripe {
+            background-image: repeating-linear-gradient(
+                -45deg,
+                rgba(225, 29, 72, 0.85),
+                rgba(225, 29, 72, 0.85) 14px,
+                rgba(15, 23, 42, 0.85) 14px,
+                rgba(15, 23, 42, 0.85) 28px
+            );
+            background-size: 48px 48px;
+            animation: warningStripe 0.55s linear infinite;
+        }
+
         .safe-top {
             padding-top: max(12px, env(safe-area-inset-top));
         }
@@ -139,6 +163,32 @@
     <!-- 中央提示橫幅 -->
     <div id="bannerContainer" class="pointer-events-none fixed inset-x-0 top-24 sm:top-28 flex justify-center z-10 px-4">
         <div id="bannerText" class="opacity-0 scale-90 transition-all duration-200 px-5 py-2 rounded-2xl bg-slate-950/75 border border-amber-400/50 text-lg sm:text-2xl font-black tracking-wider shadow-2xl"></div>
+    </div>
+
+    <!-- Boss 登場 WARNING 警報遮罩 -->
+    <div id="warningOverlay" class="pointer-events-none fixed inset-0 z-20 hidden flex flex-col items-center justify-center">
+        <div class="warning-flash-bg absolute inset-0 bg-rose-600/25"></div>
+        <div class="relative w-full">
+            <div class="warning-stripe h-3 sm:h-4 w-full border-y border-rose-300/70"></div>
+            <div class="bg-slate-950/85 py-3 sm:py-4 text-center backdrop-blur-sm border-y border-rose-500/60">
+                <div class="text-2xl sm:text-5xl font-black tracking-[0.2em] text-rose-500 hud-glow animate-pulse">
+                    ⚠ WARNING! WARNING! ⚠
+                </div>
+                <div id="warningSubText" class="text-xs sm:text-base font-black text-amber-300 mt-1 tracking-wider">
+                    強敵來襲！準備迎擊！
+                </div>
+            </div>
+            <div class="warning-stripe h-3 sm:h-4 w-full border-y border-rose-300/70"></div>
+        </div>
+    </div>
+
+    <!-- Boss 迎擊方向提示 (按下對應方向才開戰) -->
+    <div id="bossEngagePrompt" class="pointer-events-none fixed inset-x-0 top-36 sm:top-40 z-20 hidden px-4">
+        <div class="max-w-md mx-auto bg-slate-950/85 border-2 border-amber-400/80 rounded-2xl p-3 sm:p-4 text-center shadow-2xl backdrop-blur-sm">
+            <div id="bossEngageText" class="text-sm sm:text-lg font-black text-amber-300 hud-glow animate-pulse">
+                按下方向鍵迎擊！
+            </div>
+        </div>
     </div>
 
     <!-- Boss 連段拼刀 UI -->
@@ -289,6 +339,11 @@
         const modeHintTextEl = document.getElementById('modeHintText');
         const bannerTextEl = document.getElementById('bannerText');
 
+        const warningOverlay = document.getElementById('warningOverlay');
+        const warningSubTextEl = document.getElementById('warningSubText');
+        const bossEngagePrompt = document.getElementById('bossEngagePrompt');
+        const bossEngageTextEl = document.getElementById('bossEngageText');
+
         const bossOverlay = document.getElementById('bossOverlay');
         const bossNameTextEl = document.getElementById('bossNameText');
         const bossTimeTextEl = document.getElementById('bossTimeText');
@@ -374,6 +429,9 @@
                 bossWin: '💥 處決成功！鬥氣全滿！',
                 bossFail: '被震退了！',
                 bossWrong: '按錯！',
+                warningSub: '強敵來襲！準備迎擊！',
+                bossEngageLeft: '按 ◀ (A / ←) 迎擊左側 BOSS！',
+                bossEngageRight: '按 ▶ (D / →) 迎擊右側 BOSS！',
                 excaliburBanner: '✨ 誓約勝利・破曉光柱！'
             },
             'zh-CN': {
@@ -426,6 +484,9 @@
                 bossWin: '💥 处决成功！斗气全满！',
                 bossFail: '被震退了！',
                 bossWrong: '按错！',
+                warningSub: '强敌来袭！准备迎击！',
+                bossEngageLeft: '按 ◀ (A / ←) 迎击左侧 BOSS！',
+                bossEngageRight: '按 ▶ (D / →) 迎击右侧 BOSS！',
                 excaliburBanner: '✨ 誓约胜利・破晓光柱！'
             },
             ja: {
@@ -478,6 +539,9 @@
                 bossWin: '💥 処刑成功！闘気MAX！',
                 bossFail: '弾き飛ばされた！',
                 bossWrong: 'ミス！',
+                warningSub: '強敵接近！迎撃に備えろ！',
+                bossEngageLeft: '◀ (A / ←) で左の BOSS を迎撃！',
+                bossEngageRight: '▶ (D / →) で右の BOSS を迎撃！',
                 excaliburBanner: '✨ 約束された勝利の剣・光柱！'
             },
             en: {
@@ -530,6 +594,9 @@
                 bossWin: '💥 EXECUTED! FEVER MAX!',
                 bossFail: 'KNOCKED BACK!',
                 bossWrong: 'WRONG!',
+                warningSub: 'BOSS APPROACHING! GET READY!',
+                bossEngageLeft: 'Press ◀ (A / ←) to engage the BOSS!',
+                bossEngageRight: 'Press ▶ (D / →) to engage the BOSS!',
                 excaliburBanner: '✨ EXCALIBUR・DAWN BEAM!'
             }
         };
@@ -685,6 +752,14 @@
                 gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
                 osc.start(now);
                 osc.stop(now + 0.4);
+            } else if (type === 'warning') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(520, now);
+                osc.frequency.linearRampToValueAtTime(340, now + 0.28);
+                gain.gain.setValueAtTime(0.16, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+                osc.start(now);
+                osc.stop(now + 0.31);
             }
         }
 
@@ -764,6 +839,9 @@
         // Boss 連段拼刀對決 (每 30 擊破觸發)
         let bossCount = 0;
         let nextBossKO = 30;
+        let bossPhase = 'none'; // 'none' | 'warning' | 'entering' | 'waiting' | 'fighting'
+        let bossWarningTimer = 0;
+        let bossTargetX = 0;
         let bossActive = false;
         let bossSide = 1;
         let bossX = 0;
@@ -1061,11 +1139,15 @@
 
             bossCount = 0;
             nextBossKO = 30;
+            bossPhase = 'none';
+            bossWarningTimer = 0;
             bossActive = false;
             bossSequence = [];
             bossStep = 0;
             bossHitFlash = 0;
             bossKnockback = 0;
+            warningOverlay.classList.add('hidden');
+            bossEngagePrompt.classList.add('hidden');
             bossOverlay.classList.add('hidden');
 
             player.x = centerX;
@@ -1137,6 +1219,8 @@
 
         function triggerGameOver() {
             gameState = 'gameover';
+            warningOverlay.classList.add('hidden');
+            bossEngagePrompt.classList.add('hidden');
             bossOverlay.classList.add('hidden');
             document.getElementById('finalScore').textContent = score.toLocaleString();
             document.getElementById('finalKO').textContent = koCount;
@@ -1192,11 +1276,15 @@
         }
 
         function startBossBattle() {
-            bossActive = true;
+            // 進入 Boss 登場前的 WARNING 警報階段
+            bossPhase = 'warning';
+            bossWarningTimer = 1.65;
+            bossActive = false;
             bossCount++;
             nextBossKO += 30;
             bossSide = Math.random() < 0.5 ? -1 : 1;
-            bossX = centerX + bossSide * Math.min(250, width * 0.32);
+            bossTargetX = centerX + bossSide * Math.min(250, width * 0.32);
+            bossX = bossSide < 0 ? -120 : width + 120;
             bossHitFlash = 0;
             bossKnockback = 0;
 
@@ -1222,11 +1310,41 @@
                 });
             }
             enemies = [];
-            slowMoTimer = 0.22;
-            screenShake = 18;
-            flashAlpha = 0.5;
+            screenShake = 14;
+            flashAlpha = 0.4;
+            warningSubTextEl.textContent = I18N[currentLang].warningSub;
+            warningOverlay.classList.remove('hidden');
+            bossEngagePrompt.classList.add('hidden');
+            bossOverlay.classList.add('hidden');
+            playSound('warning');
+        }
+
+        function engageBossClash() {
+            // 玩家按下 Boss 所在方向鍵，正式開啟連段拼刀
+            bossPhase = 'fighting';
+            bossActive = true;
+            bossEngagePrompt.classList.add('hidden');
+            player.facing = bossSide;
+            player.afterimages.push({
+                x: player.x + player.dashOffset,
+                facing: player.facing,
+                alpha: 0.65,
+                fever: feverActive
+            });
+            player.dashOffset = bossSide * Math.min(180, Math.abs(bossX - centerX) - 56);
+            player.comboStep = 1;
+            player.animState = 'attack';
+            player.attackDuration = 0.18;
+            player.animTimer = 0.18;
+
+            bossHitFlash = 0.2;
+            bossKnockback = bossSide * 22;
+            screenShake = 14;
+            flashAlpha = 0.35;
             playSound('boss');
-            showBanner(I18N[currentLang].bossBanner, '#fb7185', 1.55);
+            addParticles(bossX, groundY - 64, 18, '#fde047', 300);
+            addShockwave(bossX, groundY - 64, '#fb7185', 110);
+            showBanner(I18N[currentLang].bossBanner, '#fb7185', 1.2);
             renderBossUI();
             bossOverlay.classList.remove('hidden');
         }
@@ -1287,6 +1405,7 @@
 
                 if (bossStep >= bossSequence.length) {
                     bossActive = false;
+                    bossPhase = 'none';
                     bossOverlay.classList.add('hidden');
                     ragdolls.push({
                         x: bossX,
@@ -1373,6 +1492,18 @@
             if (gameState !== 'playing') return;
             ensureAudio();
             if (excaliburActive) return;
+            // WARNING 或 Boss 滑入期間鎖定輸入，避免誤按
+            if (bossPhase === 'warning' || bossPhase === 'entering') return;
+            // 等待玩家按下 Boss 對應方向鍵才正式開戰
+            if (bossPhase === 'waiting') {
+                if (dir === bossSide) {
+                    engageBossClash();
+                } else {
+                    playSound('miss');
+                    addFloatingText(centerX, groundY - 115, bossSide < 0 ? '←' : '→', '#fde047', 26);
+                }
+                return;
+            }
             if (bossActive) {
                 handleBossInput(dir);
                 return;
@@ -1632,13 +1763,36 @@
             for (const ai of player.afterimages) ai.alpha -= dt * 2.8;
             player.afterimages = player.afterimages.filter(ai => ai.alpha > 0);
 
-            if (bossActive) {
+            if (bossPhase === 'warning') {
+                bossWarningTimer -= dt;
+                if (Math.random() < 0.08) playSound('warning');
+                if (bossWarningTimer <= 0) {
+                    warningOverlay.classList.add('hidden');
+                    bossPhase = 'entering';
+                    playSound('boss');
+                }
+            } else if (bossPhase === 'entering') {
+                const enterSpeed = 720;
+                const diff = bossTargetX - bossX;
+                if (Math.abs(diff) <= enterSpeed * dt) {
+                    bossX = bossTargetX;
+                    bossPhase = 'waiting';
+                    player.facing = bossSide;
+                    bossEngageTextEl.textContent = bossSide < 0 ? I18N[currentLang].bossEngageLeft : I18N[currentLang].bossEngageRight;
+                    bossEngagePrompt.classList.remove('hidden');
+                } else {
+                    bossX += Math.sign(diff) * enterSpeed * dt;
+                }
+            } else if (bossPhase === 'waiting') {
+                // 等待玩家按下對應方向鍵
+            } else if (bossActive) {
                 bossTimer -= dt;
                 if (bossHitFlash > 0) bossHitFlash -= dt;
                 bossKnockback *= Math.pow(0.001, dt);
                 renderBossUI();
                 if (bossTimer <= 0) {
                     bossActive = false;
+                    bossPhase = 'none';
                     bossOverlay.classList.add('hidden');
                     player.hp--;
                     combo = 0;
@@ -1981,7 +2135,7 @@
         }
 
         function drawBoss() {
-            if (!bossActive) return;
+            if (bossPhase !== 'entering' && bossPhase !== 'waiting' && bossPhase !== 'fighting' && !bossActive) return;
             const bx = bossX + bossKnockback;
             ctx.save();
             ctx.translate(bx, groundY);
