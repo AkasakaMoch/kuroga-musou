@@ -135,20 +135,30 @@
                 <div class="w-full h-2.5 bg-slate-800/90 rounded-full overflow-hidden border border-orange-400/40">
                     <div id="feverBarFill" class="h-full bg-gradient-to-r from-orange-500 via-amber-400 to-yellow-300 transition-all duration-100" style="width: 0%"></div>
                 </div>
+                <!-- 艾米莉亞專屬：無傷時間計時條 -->
+                <div id="emiliaUltBarWrap" class="hidden flex flex-col gap-0.5 mt-0.5">
+                    <div class="flex items-center justify-between text-[10px] sm:text-[11px] font-black">
+                        <span id="emiliaUltLabel" class="text-violet-300">無傷時間已持續 0 秒</span>
+                        <span id="emiliaUltPctText" class="text-fuchsia-200">0 / 10s</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-800/90 rounded-full overflow-hidden border border-violet-400/45">
+                        <div id="emiliaUltBarFill" class="h-full bg-gradient-to-r from-violet-500 via-fuchsia-400 to-rose-400 transition-all duration-100" style="width: 0%"></div>
+                    </div>
+                </div>
             </div>
 
             <!-- 中上：分數與擊破數 -->
             <div class="text-center flex flex-col items-center">
                 <div id="scoreText" class="text-2xl sm:text-4xl font-black tracking-wider text-white hud-glow leading-none">0</div>
                 <div class="text-[11px] sm:text-xs font-bold text-amber-300/90 mt-1">
-                    擊破 <span id="koText">0</span>
+                    <span id="koLabelText">擊破</span> <span id="koText">0</span>
                 </div>
                 <div id="comboBox" class="hidden mt-1 px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-200 text-xs sm:text-sm font-black">
                     <span id="comboCount">0</span> <span id="comboRank">一閃</span>
                 </div>
             </div>
 
-            <!-- 右上：音效與重來按鈕 -->
+            <!-- 右上：暫停、音效與重來按鈕 -->
             <div class="pointer-events-auto flex items-center gap-1.5 sm:gap-2">
                 <button id="pauseBtn" class="hidden px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl bg-slate-900/75 hover:bg-slate-800 border border-white/15 text-[11px] sm:text-xs font-bold text-sky-200 cursor-pointer">
                     ⏸ 暫停
@@ -185,7 +195,7 @@
         </div>
     </div>
 
-    <!-- Boss 迎擊方向提示 (按下對應方向才開戰) -->
+    <!-- Boss 迎擊方向提示 -->
     <div id="bossEngagePrompt" class="pointer-events-none fixed inset-x-0 top-36 sm:top-40 z-20 hidden px-4">
         <div class="max-w-md mx-auto bg-slate-950/85 border-2 border-amber-400/80 rounded-2xl p-3 sm:p-4 text-center shadow-2xl backdrop-blur-sm">
             <div id="bossEngageText" class="text-sm sm:text-lg font-black text-amber-300 hud-glow animate-pulse">
@@ -248,7 +258,7 @@
             <h1 id="startTitleEl" class="text-3xl sm:text-4xl font-black text-white tracking-wide mb-2 hud-glow">
                 一劍雙極：<span class="text-amber-400">黑牙無雙</span>
             </h1>
-            <p id="startDescEl" class="text-sm text-slate-300 mb-6 leading-relaxed">
+            <p id="startDescEl" class="text-sm text-slate-300 mb-5 leading-relaxed">
                 操作左右雙鍵 <strong class="text-sky-300">A / ←</strong> 與 <strong class="text-amber-300">D / →</strong> 斬殺兩側湧來的雜兵！<br>
                 每 <strong class="text-yellow-300">20 連擊</strong> 觸發 <strong class="text-amber-200">誓約勝利・沖天光柱清場</strong>，<br>
                 每擊破 <strong class="text-rose-400">30 名敵人</strong> 將迎戰 <strong class="text-rose-300">Boss 連段拼刀</strong>！
@@ -260,7 +270,7 @@
                 <div><span class="inline-block w-2.5 h-2.5 rounded-sm bg-purple-400 mr-1.5"></span>紫影兵：高速突進</div>
             </div>
             <!-- 難度選擇按鈕 -->
-            <div class="flex items-center justify-center gap-2 mb-5">
+            <div class="flex items-center justify-center gap-2 mb-4">
                 <button id="diffEasyBtn" class="flex-1 py-2.5 rounded-xl text-xs sm:text-sm font-black tracking-wider border-2 transition-all cursor-pointer bg-slate-800/80 text-slate-300 border-white/15 hover:bg-slate-700">
                     🌱 簡單模式
                 </button>
@@ -284,7 +294,57 @@
                 </div>
             </div>
             <button id="startBtn" class="w-full py-3.5 rounded-2xl btn-musou text-lg font-black text-slate-950 tracking-widest cursor-pointer">
-                拔劍開斬！
+                選擇角色
+            </button>
+        </div>
+    </div>
+
+    <!-- 角色選擇遮罩 -->
+    <div id="charSelectOverlay" class="hidden absolute inset-0 bg-slate-950/80 backdrop-blur-sm flex flex-col items-center justify-center p-4 sm:p-6 z-20">
+        <div class="max-w-2xl w-full bg-slate-900/95 border border-amber-400/35 rounded-3xl p-5 sm:p-7 shadow-2xl">
+            <div class="flex items-center justify-between gap-2 mb-4">
+                <button id="charBackBtn" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/15 text-xs font-black text-slate-200 cursor-pointer">
+                    ← 返回
+                </button>
+                <h2 id="charSelectTitleEl" class="text-xl sm:text-2xl font-black text-white tracking-wider hud-glow">
+                    選擇出擊角色
+                </h2>
+                <span id="charDiffBadgeEl" class="px-2.5 py-1 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-300 text-[11px] font-black">
+                    ⚔️ 普通模式
+                </span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+                <div class="flex flex-col gap-2.5">
+                    <button id="charKurogaBtn" class="w-full p-4 rounded-2xl border-2 text-left transition-all cursor-pointer bg-amber-400/20 border-amber-400 shadow-[0_0_18px_rgba(251,191,36,0.28)]">
+                        <div class="flex items-center gap-3">
+                            <canvas id="previewKuroga" width="96" height="96" class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-slate-950/80 border border-amber-400/35 shrink-0"></canvas>
+                            <div>
+                                <div id="charKurogaNameEl" class="text-lg font-black text-white">黑牙</div>
+                                <div id="charKurogaWeaponEl" class="text-xs font-bold text-amber-300 mt-0.5">雙極大劍・均衡爆發型</div>
+                            </div>
+                        </div>
+                    </button>
+                    <button id="charEmiliaBtn" class="w-full p-4 rounded-2xl border-2 text-left transition-all cursor-pointer bg-slate-800/70 border-white/15 hover:bg-slate-800">
+                        <div class="flex items-center gap-3">
+                            <canvas id="previewEmilia" width="96" height="96" class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-slate-950/80 border border-violet-400/35 shrink-0"></canvas>
+                            <div>
+                                <div id="charEmiliaNameEl" class="text-lg font-black text-white">艾米莉亞</div>
+                                <div id="charEmiliaWeaponEl" class="text-xs font-bold text-violet-300 mt-0.5">機械鐮刀・廣域收割型</div>
+                            </div>
+                        </div>
+                    </button>
+                </div>
+                <div id="charSkillPanel" class="bg-slate-950/75 border border-amber-400/40 rounded-2xl p-4 flex flex-col justify-between gap-2.5 text-left">
+                    <div>
+                        <div id="skillPanelTitleEl" class="text-sm sm:text-base font-black text-amber-300 mb-2 flex items-center gap-2">
+                            🗡️ 黑牙 — 技能一覽
+                        </div>
+                        <div id="skillListEl" class="flex flex-col gap-2 text-xs"></div>
+                    </div>
+                </div>
+            </div>
+            <button id="confirmStartBtn" class="w-full py-3.5 rounded-2xl btn-musou text-lg font-black text-slate-950 tracking-widest cursor-pointer">
+                出擊開斬！
             </button>
         </div>
     </div>
@@ -344,7 +404,7 @@
             <h2 id="levelUpTitleEl" class="text-2xl sm:text-4xl font-black text-white tracking-wider mb-2 hud-glow">
                 升級！選擇一項<span class="text-emerald-400">局內增益</span>
             </h2>
-            <p id="levelUpSubEl" class="text-xs sm:text-sm text-slate-300 mb-6">點擊卡片立即強化黑牙並繼續戰鬥</p>
+            <p id="levelUpSubEl" class="text-xs sm:text-sm text-slate-300 mb-6">點擊卡片立即強化角色並繼續戰鬥</p>
             <div id="buffChoicesContainer" class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4"></div>
         </div>
     </div>
@@ -366,7 +426,12 @@
         const feverLabelEl = document.getElementById('feverLabel');
         const feverPctTextEl = document.getElementById('feverPctText');
         const feverBarFillEl = document.getElementById('feverBarFill');
+        const emiliaUltBarWrapEl = document.getElementById('emiliaUltBarWrap');
+        const emiliaUltLabelEl = document.getElementById('emiliaUltLabel');
+        const emiliaUltPctTextEl = document.getElementById('emiliaUltPctText');
+        const emiliaUltBarFillEl = document.getElementById('emiliaUltBarFill');
         const scoreTextEl = document.getElementById('scoreText');
+        const koLabelTextEl = document.getElementById('koLabelText');
         const koTextEl = document.getElementById('koText');
         const comboBoxEl = document.getElementById('comboBox');
         const comboCountEl = document.getElementById('comboCount');
@@ -386,6 +451,7 @@
         const bossSeqContainer = document.getElementById('bossSeqContainer');
 
         const startOverlay = document.getElementById('startOverlay');
+        const charSelectOverlay = document.getElementById('charSelectOverlay');
         const gameOverOverlay = document.getElementById('gameOverOverlay');
         const levelUpOverlay = document.getElementById('levelUpOverlay');
         const buffChoicesContainer = document.getElementById('buffChoicesContainer');
@@ -394,6 +460,13 @@
         const resumeInfoEl = document.getElementById('resumeInfoEl');
 
         const startBtn = document.getElementById('startBtn');
+        const charBackBtn = document.getElementById('charBackBtn');
+        const confirmStartBtn = document.getElementById('confirmStartBtn');
+        const charDiffBadgeEl = document.getElementById('charDiffBadgeEl');
+        const charSkillPanel = document.getElementById('charSkillPanel');
+        const skillPanelTitleEl = document.getElementById('skillPanelTitleEl');
+        const skillListEl = document.getElementById('skillListEl');
+
         const restartBtn = document.getElementById('restartBtn');
         const restartBtnTop = document.getElementById('restartBtnTop');
         const pauseBtn = document.getElementById('pauseBtn');
@@ -410,15 +483,179 @@
         const langEnBtn = document.getElementById('langEnBtn');
         const diffEasyBtn = document.getElementById('diffEasyBtn');
         const diffNormalBtn = document.getElementById('diffNormalBtn');
+        const charKurogaBtn = document.getElementById('charKurogaBtn');
+        const charEmiliaBtn = document.getElementById('charEmiliaBtn');
+        const previewKurogaCanvas = document.getElementById('previewKuroga');
+        const previewEmiliaCanvas = document.getElementById('previewEmilia');
 
-        // 難度設定 ('normal' | 'easy')
+        // 難度與角色設定 ('normal' | 'easy', 'kuroga' | 'emilia')
         let difficulty = 'normal';
+        let selectedChar = 'kuroga';
         function getExcaliburInterval() { return difficulty === 'easy' ? 5 : 20; }
         function getEnemySpeedMult() { return difficulty === 'easy' ? 0.5 : 1.0; }
-        function getBaseRangeMult() { return difficulty === 'easy' ? 1.35 : 1.0; }
+        function getBaseRangeMult() {
+            const diffMult = difficulty === 'easy' ? 1.35 : 1.0;
+            const charMult = selectedChar === 'emilia' ? 1.25 : 1.0;
+            return diffMult * charMult;
+        }
+
+        // 繪製角色選擇卡片的縮圖
+        function drawCharacterPreviews() {
+            const drawThumb = (c, charId) => {
+                if (!c) return;
+                const tctx = c.getContext('2d');
+                tctx.clearRect(0, 0, c.width, c.height);
+
+                // 背景微光
+                const g = tctx.createRadialGradient(48, 54, 6, 48, 54, 44);
+                g.addColorStop(0, charId === 'emilia' ? 'rgba(192,132,252,0.28)' : 'rgba(251,191,36,0.26)');
+                g.addColorStop(1, 'rgba(15,23,42,0)');
+                tctx.fillStyle = g;
+                tctx.fillRect(0, 0, c.width, c.height);
+
+                // 暫時切換 ctx 與狀態，借用主渲染函式畫出角色模型
+                const oldCtx = ctx;
+                const oldChar = selectedChar;
+                const oldAnim = player.animState;
+                const oldStep = player.comboStep;
+                const oldPhase = player.auraPhase;
+
+                // 直接在縮圖 canvas 上繪製
+                tctx.save();
+                tctx.translate(42, 86);
+                tctx.scale(0.86, 0.86);
+
+                if (charId === 'emilia') {
+                    drawEmiliaPreviewOnCtx(tctx);
+                } else {
+                    drawKurogaPreviewOnCtx(tctx);
+                }
+                tctx.restore();
+
+                selectedChar = oldChar;
+                player.animState = oldAnim;
+                player.comboStep = oldStep;
+                player.auraPhase = oldPhase;
+                void oldCtx;
+            };
+
+            drawThumb(previewKurogaCanvas, 'kuroga');
+            drawThumb(previewEmiliaCanvas, 'emilia');
+        }
+
+        function drawKurogaPreviewOnCtx(c) {
+            c.strokeStyle = '#1e1b4b';
+            c.lineWidth = 5;
+            c.lineCap = 'round';
+            c.beginPath();
+            c.moveTo(-10, -18);
+            c.quadraticCurveTo(-28, -26, -22, -44);
+            c.stroke();
+            c.fillStyle = '#1e1b4b';
+            c.beginPath();
+            c.moveTo(-10, -40); c.lineTo(-28, -10); c.lineTo(2, -12); c.closePath(); c.fill();
+            c.fillStyle = '#6d28d9';
+            c.beginPath();
+            c.moveTo(-8, -36); c.lineTo(-22, -14); c.lineTo(-2, -16); c.closePath(); c.fill();
+            c.fillStyle = '#0f172a';
+            c.fillRect(-10, -14, 7, 14);
+            c.fillRect(4, -14, 7, 14);
+            c.fillStyle = '#1e293b';
+            c.fillRect(-13, -38, 26, 26);
+            c.fillStyle = '#f8fafc';
+            c.fillRect(-11, -38, 22, 10);
+            c.fillStyle = '#e11d48';
+            c.fillRect(-14, -34, 6, 8);
+            c.fillStyle = '#fde68a';
+            c.fillRect(-16, -64, 32, 26);
+            c.fillStyle = '#f7d8b5';
+            c.fillRect(-12, -56, 24, 18);
+            c.fillStyle = '#4c1d95';
+            c.fillRect(-3, -64, 6, 15);
+            c.fillStyle = '#e8c697';
+            c.beginPath();
+            c.moveTo(-14, -62); c.lineTo(-10, -76); c.lineTo(-2, -62); c.fill();
+            c.beginPath();
+            c.moveTo(2, -62); c.lineTo(10, -76); c.lineTo(14, -62); c.fill();
+            c.fillStyle = '#1e1b4b';
+            c.fillRect(-6, -50, 4, 5);
+            c.fillRect(6, -50, 4, 5);
+
+            c.save();
+            c.translate(10, -28);
+            c.rotate(-0.45);
+            c.fillStyle = '#0f172a'; c.fillRect(-12, -4, 14, 8);
+            c.fillStyle = '#94a3b8'; c.fillRect(2, -13, 7, 26);
+            c.fillStyle = '#38bdf8'; c.beginPath(); c.arc(5.5, 0, 4.5, 0, Math.PI * 2); c.fill();
+            c.fillStyle = '#1e293b'; c.fillRect(9, -9, 44, 18);
+            c.fillStyle = '#e2e8f0'; c.fillRect(9, -9, 44, 5);
+            c.beginPath(); c.moveTo(53, -9); c.lineTo(68, 0); c.lineTo(53, 9); c.closePath(); c.fill();
+            c.restore();
+        }
+
+        function drawEmiliaPreviewOnCtx(c) {
+            c.fillStyle = '#a5b4fc';
+            c.beginPath();
+            c.moveTo(-12, -56);
+            c.quadraticCurveTo(-30, -32, -26, -4);
+            c.lineTo(-4, -10);
+            c.closePath();
+            c.fill();
+            c.fillStyle = '#fce7f3';
+            c.fillRect(-9, -20, 6, 12);
+            c.fillRect(3, -20, 6, 12);
+            c.fillStyle = '#1e293b';
+            c.fillRect(-10, -10, 8, 10);
+            c.fillRect(2, -10, 8, 10);
+            c.fillStyle = '#334155';
+            c.beginPath();
+            c.moveTo(-14, -38); c.lineTo(14, -38); c.lineTo(18, -8); c.lineTo(-22, -6); c.closePath(); c.fill();
+            c.fillStyle = '#f8fafc';
+            c.fillRect(-9, -38, 18, 15);
+            c.fillStyle = '#be123c';
+            c.fillRect(-2, -32, 5, 22);
+            c.fillStyle = '#e11d48';
+            c.beginPath();
+            c.moveTo(-5, -38); c.lineTo(0, -34); c.lineTo(5, -38); c.lineTo(4, -32); c.lineTo(-4, -32); c.closePath(); c.fill();
+            c.fillStyle = '#fde6d8';
+            c.fillRect(-13, -58, 26, 20);
+            c.fillStyle = '#c4b5fd';
+            c.fillRect(-16, -65, 32, 14);
+            c.fillRect(-16, -54, 7, 16);
+            c.fillRect(9, -54, 7, 14);
+            c.fillStyle = '#7e22ce';
+            c.fillRect(-6, -50, 4, 5);
+            c.fillRect(5, -50, 4, 5);
+            c.fillStyle = '#f5d0fe';
+            c.fillRect(-5, -49, 2, 2);
+            c.fillRect(6, -49, 2, 2);
+
+            c.save();
+            c.translate(8, -30);
+            c.rotate(-0.5);
+            c.fillStyle = '#475569'; c.fillRect(-22, -3, 62, 6);
+            c.fillStyle = '#be123c'; c.fillRect(6, -4, 16, 2.5);
+            c.fillStyle = '#facc15'; c.fillRect(30, -3.5, 5, 7);
+            c.fillStyle = '#1e293b'; c.beginPath(); c.arc(42, 0, 8, 0, Math.PI * 2); c.fill();
+            c.fillStyle = '#c084fc'; c.beginPath(); c.arc(42, 0, 4, 0, Math.PI * 2); c.fill();
+            c.fillStyle = '#cbd5e1';
+            c.beginPath();
+            c.moveTo(42, -6);
+            c.quadraticCurveTo(60, 8, 34, 34);
+            c.quadraticCurveTo(44, 14, 34, 3);
+            c.closePath();
+            c.fill();
+            c.strokeStyle = '#a855f7';
+            c.lineWidth = 2;
+            c.beginPath();
+            c.moveTo(42, -4);
+            c.quadraticCurveTo(58, 9, 35, 32);
+            c.stroke();
+            c.restore();
+        }
 
         // ============================================================
-        // 2. 多國語言字典 (中文 / 日本語)
+        // 2. 多國語言字典 (繁中 / 简中 / 日本語 / EN)
         // ============================================================
         let currentLang = 'zh';
         const I18N = {
@@ -428,9 +665,12 @@
                 koLabel: '擊破',
                 feverLabel: '鬥氣值',
                 feverActiveLabel: (t) => `鬥氣覺醒 ${t}s`,
-                feverActiveText: '全螢幕拳擊！',
+                feverActiveText: '全螢幕範圍攻擊！',
+                emiliaNoDamage: (s) => `無傷時間已持續 ${s} 秒`,
                 hintNormal: (n) => `三段連擊：上斬 → 下斬 → 突刺 ｜ 每 ${n} 連擊釋放沖天光柱！`,
                 hintFever: '🔥 FEVER TIME！全螢幕攻擊距離・刺拳 → 上鉤拳 → 雙倍下鉤拳！',
+                hintEmilia: () => '機械鐮刀：斜撩 → 橫掃 → 迴旋穿透 ｜ 持續 10 秒不受傷害自動釋放赤紅終焉！',
+                hintEmiliaFever: '⚙️ 過熱超頻！雙向全範圍鐮刀衝擊・每次擊殺延長時間！',
                 leftBtnText: 'A / ← 左斬',
                 rightBtnText: 'D / → 右斬',
                 muteOn: '🔊 音效',
@@ -448,6 +688,32 @@
                 bannerResumed: '已恢復上次進度！',
                 diffEasy: '🌱 簡單模式',
                 diffNormal: '⚔️ 普通模式',
+                startBtn: '選擇角色',
+                charSelectTitle: '選擇出擊角色',
+                charBackBtn: '← 返回',
+                confirmStartBtn: '出擊開斬！',
+                charKurogaName: '黑牙',
+                charKurogaWeapon: '雙極大劍・均衡爆發型',
+                charEmiliaName: '艾米莉亞',
+                charEmiliaWeapon: '機械鐮刀・廣域收割型',
+                skillsKuroga: {
+                    title: '🗡️ 黑牙 — 技能一覽',
+                    items: [
+                        { label: '攻擊距離', desc: '標準均衡，適合穩定節奏拼刀。' },
+                        { label: '三段連擊', desc: '上斬 → 下斬 → 突刺，第三擊爆發傷害高。' },
+                        { label: '連擊大絕', desc: '誓約勝利・破曉光柱：垂直光柱與橫掃全場清兵。' },
+                        { label: 'Fever 覺醒', desc: '全螢幕攻擊距離！切換為刺拳 → 上鉤拳 → 雙倍下鉤拳。' }
+                    ]
+                },
+                skillsEmilia: {
+                    title: '⚙️ 艾米莉亞 — 技能一覽',
+                    items: [
+                        { label: '攻擊距離', desc: '基礎攻距 +25%，輕鬆應對兩側湧來的敵群。' },
+                        { label: '三段連擊', desc: '斜撩 → 橫掃 → 迴旋穿透，第三擊具備範圍穿透效果。' },
+                        { label: '大招條件', desc: '持續 10 秒內不受傷害，自動釋放「赤紅終焉・裂空十字斬」全場清兵。' },
+                        { label: 'Fever 覺醒', desc: '過熱超頻！雙向全範圍鐮刀衝擊，每次擊殺延長 0.15s。' }
+                    ]
+                },
                 startTitle: '一劍雙極：<span class="text-amber-400">黑牙無雙</span>',
                 startDesc: (n) => `操作左右雙鍵 <strong class="text-sky-300">A / ←</strong> 與 <strong class="text-amber-300">D / →</strong> 斬殺兩側湧來的雜兵！<br>每 <strong class="text-yellow-300">${n} 連擊</strong> 觸發 <strong class="text-amber-200">誓約勝利・沖天光柱清場</strong>，<br>每擊破 <strong class="text-rose-400">30 名敵人</strong> 將迎戰 <strong class="text-rose-300">Boss 連段拼刀</strong>！`,
                 legend: [
@@ -456,7 +722,6 @@
                     '紅盾兵：3 擊重裝',
                     '紫影兵：高速突進'
                 ],
-                startBtn: '拔劍開斬！',
                 gameOverTitle: '力竭倒下',
                 gameOverSub: '這場無雙斬殺非常精彩！',
                 finalScore: '最終分數',
@@ -465,11 +730,12 @@
                 finalWave: '抵達波次',
                 restartBtn: '再戰一場！',
                 levelUpTitle: '升級！選擇一項<span class="text-emerald-400">局內增益</span>',
-                levelUpSub: '點擊卡片立即強化黑牙並繼續戰鬥',
+                levelUpSub: '點擊卡片立即強化角色並繼續戰鬥',
                 bannerWaveStart: (w) => `波次 ${w} 開始！`,
                 bannerWaveNext: (w) => `波次 ${w}！`,
                 bannerBuff: (t) => `獲得：${t}`,
                 bannerFever: '🔥 鬥氣覺醒！全螢幕拳擊無雙！',
+                feverEmiliaBanner: '⚙️ 齒輪過熱超頻！雙向收割模式！',
                 bannerFeverEnd: '鬥氣消散',
                 floatMiss: '揮空！',
                 floatHit: '命中！',
@@ -485,7 +751,8 @@
                 warningSub: '強敵來襲！準備迎擊！',
                 bossEngageLeft: '按 ◀ (A / ←) 迎擊左側 BOSS！',
                 bossEngageRight: '按 ▶ (D / →) 迎擊右側 BOSS！',
-                excaliburBanner: '✨ 誓約勝利・破曉光柱！'
+                excaliburBanner: '✨ 誓約勝利・破曉光柱！',
+                excaliburEmiliaBanner: '🩸 赤紅終焉・裂空十字斬！'
             },
             'zh-CN': {
                 docTitle: '一剑双极：黑牙无双 (OFDP Mode)',
@@ -493,9 +760,12 @@
                 koLabel: '击破',
                 feverLabel: '斗气值',
                 feverActiveLabel: (t) => `斗气觉醒 ${t}s`,
-                feverActiveText: '全屏拳击！',
+                feverActiveText: '全屏范围攻击！',
+                emiliaNoDamage: (s) => `无伤时间已持续 ${s} 秒`,
                 hintNormal: (n) => `三段连击：上斩 → 下斩 → 突刺 ｜ 每 ${n} 连击释放冲天光柱！`,
                 hintFever: '🔥 FEVER TIME！全屏攻击距离・刺拳 → 上勾拳 → 双倍下勾拳！',
+                hintEmilia: () => '机械镰刀：斜撩 → 横扫 → 回旋穿透 ｜ 持续 10 秒不受伤害自动释放赤红终焉！',
+                hintEmiliaFever: '⚙️ 过热超频！双向全范围镰刀冲击・每次击杀延长时间！',
                 leftBtnText: 'A / ← 左斩',
                 rightBtnText: 'D / → 右斩',
                 muteOn: '🔊 音效',
@@ -513,6 +783,32 @@
                 bannerResumed: '已恢复上次进度！',
                 diffEasy: '🌱 简单模式',
                 diffNormal: '⚔️ 普通模式',
+                startBtn: '选择角色',
+                charSelectTitle: '选择出击角色',
+                charBackBtn: '← 返回',
+                confirmStartBtn: '出击开斩！',
+                charKurogaName: '黑牙',
+                charKurogaWeapon: '双极大剑・均衡爆发型',
+                charEmiliaName: '艾米莉亚',
+                charEmiliaWeapon: '机械镰刀・广域收割型',
+                skillsKuroga: {
+                    title: '🗡️ 黑牙 — 技能一览',
+                    items: [
+                        { label: '攻击距离', desc: '标准均衡，适合稳定节奏拼刀。' },
+                        { label: '三段连击', desc: '上斩 → 下斩 → 突刺，第三击爆发伤害高。' },
+                        { label: '连击大绝', desc: '誓约胜利・破晓光柱：垂直光柱与横扫全场清兵。' },
+                        { label: 'Fever 觉醒', desc: '全屏攻击距离！切换为刺拳 → 上勾拳 → 双倍下勾拳。' }
+                    ]
+                },
+                skillsEmilia: {
+                    title: '⚙️ 艾米莉亚 — 技能一览',
+                    items: [
+                        { label: '攻击距离', desc: '基础攻距 +25%，轻松应对两侧涌来的敌群。' },
+                        { label: '三段连击', desc: '斜撩 → 横扫 → 回旋穿透，第三击具备范围穿透效果。' },
+                        { label: '大招条件', desc: '持续 10 秒内不受伤害，自动释放「赤红终焉・裂空十字斩」全场清兵。' },
+                        { label: 'Fever 觉醒', desc: '过热超频！双向全范围镰刀冲击，每次击杀延长 0.15s。' }
+                    ]
+                },
                 startTitle: '一剑双极：<span class="text-amber-400">黑牙无双</span>',
                 startDesc: (n) => `操作左右双键 <strong class="text-sky-300">A / ←</strong> 与 <strong class="text-amber-300">D / →</strong> 斩杀两侧涌来的杂兵！<br>每 <strong class="text-yellow-300">${n} 连击</strong> 触发 <strong class="text-amber-200">誓约胜利・冲天光柱清场</strong>，<br>每击破 <strong class="text-rose-400">30 名敌人</strong> 将迎战 <strong class="text-rose-300">Boss 连段拼刀</strong>！`,
                 legend: [
@@ -521,7 +817,6 @@
                     '红盾兵：3 击重装',
                     '紫影兵：高速突进'
                 ],
-                startBtn: '拔剑开斩！',
                 gameOverTitle: '力竭倒下',
                 gameOverSub: '这场无双斩杀非常精彩！',
                 finalScore: '最终分数',
@@ -530,11 +825,12 @@
                 finalWave: '抵达波次',
                 restartBtn: '再战一场！',
                 levelUpTitle: '升级！选择一项<span class="text-emerald-400">局内增益</span>',
-                levelUpSub: '点击卡片立即强化黑牙并继续战斗',
+                levelUpSub: '点击卡片立即强化角色并继续战斗',
                 bannerWaveStart: (w) => `波次 ${w} 开始！`,
                 bannerWaveNext: (w) => `波次 ${w}！`,
                 bannerBuff: (t) => `获得：${t}`,
                 bannerFever: '🔥 斗气觉醒！全屏拳击无双！',
+                feverEmiliaBanner: '⚙️ 齿轮过热超频！双向收割模式！',
                 bannerFeverEnd: '斗气消散',
                 floatMiss: '挥空！',
                 floatHit: '命中！',
@@ -550,7 +846,8 @@
                 warningSub: '强敌来袭！准备迎击！',
                 bossEngageLeft: '按 ◀ (A / ←) 迎击左侧 BOSS！',
                 bossEngageRight: '按 ▶ (D / →) 迎击右侧 BOSS！',
-                excaliburBanner: '✨ 誓约胜利・破晓光柱！'
+                excaliburBanner: '✨ 誓约胜利・破晓光柱！',
+                excaliburEmiliaBanner: '🩸 赤红终焉・裂空十字斩！'
             },
             ja: {
                 docTitle: '一剣双極：黒牙無双 (OFDP Mode)',
@@ -558,9 +855,12 @@
                 koLabel: '撃破',
                 feverLabel: '闘気ゲージ',
                 feverActiveLabel: (t) => `闘気覚醒 ${t}s`,
-                feverActiveText: '全画面拳撃！',
+                feverActiveText: '全画面範囲攻撃！',
+                emiliaNoDamage: (s) => `ノーダメージ継続 ${s} 秒`,
                 hintNormal: (n) => `3連撃：斬り上げ → 斬り下ろし → 突き ｜ ${n}連撃ごとに光柱発動！`,
                 hintFever: '🔥 FEVER TIME！全画面攻撃・ジャブ → アッパー → 2倍フック！',
+                hintEmilia: () => '機械鎌：斬り上げ → 横薙ぎ → 回転貫通 ｜ 10秒間ノーダメージで赤紅終焉発動！',
+                hintEmiliaFever: '⚙️ オーバークロック！双方向全範囲鎌撃・撃破ごとに時間延長！',
                 leftBtnText: 'A / ← 左斬',
                 rightBtnText: 'D / → 右斬',
                 muteOn: '🔊 効果音',
@@ -578,6 +878,32 @@
                 bannerResumed: '前回の進行度を復元しました！',
                 diffEasy: '🌱 イージー',
                 diffNormal: '⚔️ ノーマル',
+                startBtn: 'キャラ選択へ',
+                charSelectTitle: '出撃キャラ選択',
+                charBackBtn: '← 戻る',
+                confirmStartBtn: '抜刀・出撃！',
+                charKurogaName: '黒牙',
+                charKurogaWeapon: '双極大剣・バランス爆発型',
+                charEmiliaName: 'エミリア',
+                charEmiliaWeapon: '機械鎌・広範囲刈り取り型',
+                skillsKuroga: {
+                    title: '🗡️ 黒牙 — スキル一覧',
+                    items: [
+                        { label: '攻撃射程', desc: '標準的な射程で安定したリズムで戦える。' },
+                        { label: '3連撃', desc: '斬り上げ → 斬り下ろし → 突き（3撃目が高火力）。' },
+                        { label: '連撃必殺', desc: '約束された勝利の光柱：光柱と横薙ぎで全画面一掃。' },
+                        { label: 'Fever 覚醒', desc: '全画面射程！ジャブ → アッパー → 2倍フックに変化。' }
+                    ]
+                },
+                skillsEmilia: {
+                    title: '⚙️ エミリア — スキル一覧',
+                    items: [
+                        { label: '攻撃射程', desc: '基礎射程 +25%。両側からの敵群に対応しやすい。' },
+                        { label: '3連撃', desc: '斬り上げ → 横薙ぎ → 回転貫通（3撃目が範囲貫通）。' },
+                        { label: '必殺発動', desc: '10秒間ダメージを受けずにいると「赤紅終焉・裂空十字斬」を自動発動。' },
+                        { label: 'Fever 覚醒', desc: 'オーバークロック！双方向全範囲鎌撃・撃破ごとに +0.15s延長。' }
+                    ]
+                },
                 startTitle: '一剣双極：<span class="text-amber-400">黒牙無双</span>',
                 startDesc: (n) => `左右キー <strong class="text-sky-300">A / ←</strong> と <strong class="text-amber-300">D / →</strong> で迫り来る敵を斬り伏せろ！<br><span class="text-yellow-300 font-bold">${n}連撃ごと</span> に <strong class="text-amber-200">約束された勝利の光柱</strong> を発動、<br><strong class="text-rose-400">30体撃破ごと</strong> に <strong class="text-rose-300">BOSS 連撃対決</strong> が発生！`,
                 legend: [
@@ -586,7 +912,6 @@
                     '紅盾兵：3撃・重装',
                     '紫影兵：高速突進'
                 ],
-                startBtn: '抜刀・開戦！',
                 gameOverTitle: '力尽きた…',
                 gameOverSub: '見事な無双の戦いだった！',
                 finalScore: '最終スコア',
@@ -595,11 +920,12 @@
                 finalWave: '到達ウェーブ',
                 restartBtn: 'もう一度戦う！',
                 levelUpTitle: 'レベルアップ！<span class="text-emerald-400">強化を1つ選択</span>',
-                levelUpSub: 'カードをタップして黒牙を強化し戦闘続行',
+                levelUpSub: 'カードをタップして強化し戦闘続行',
                 bannerWaveStart: (w) => `WAVE ${w} 開始！`,
                 bannerWaveNext: (w) => `WAVE ${w}！`,
                 bannerBuff: (t) => `獲得：${t}`,
                 bannerFever: '🔥 闘気覚醒！全画面拳撃無双！',
+                feverEmiliaBanner: '⚙️ 歯車過熱覚醒！双方向刈り取りモード！',
                 bannerFeverEnd: '闘気が消えた',
                 floatMiss: '空振り！',
                 floatHit: 'ヒット！',
@@ -615,7 +941,8 @@
                 warningSub: '強敵接近！迎撃に備えろ！',
                 bossEngageLeft: '◀ (A / ←) で左の BOSS を迎撃！',
                 bossEngageRight: '▶ (D / →) で右の BOSS を迎撃！',
-                excaliburBanner: '✨ 約束された勝利の剣・光柱！'
+                excaliburBanner: '✨ 約束された勝利の剣・光柱！',
+                excaliburEmiliaBanner: '🩸 赤紅終焉・裂空十字斬！'
             },
             en: {
                 docTitle: 'Dual Polarity: Kuroga Musou (OFDP Mode)',
@@ -624,8 +951,11 @@
                 feverLabel: 'FEVER',
                 feverActiveLabel: (t) => `FEVER ${t}s`,
                 feverActiveText: 'FULLSCREEN!',
+                emiliaNoDamage: (s) => `No-damage streak: ${s}s`,
                 hintNormal: (n) => `3-Hit Combo: Slash Up → Down → Thrust | Light Beam every ${n} hits!`,
                 hintFever: '🔥 FEVER TIME! Fullscreen Range・Jab → Uppercut → 2x Hook!',
+                hintEmilia: () => 'Mech Scythe: Slash → Sweep → AoE Cleave | Take no damage for 10s to unleash Crimson Cross!',
+                hintEmiliaFever: '⚙️ OVERDRIVE! Dual-side scythe waves・+0.15s per K.O.!',
                 leftBtnText: 'A / ← LEFT',
                 rightBtnText: 'D / → RIGHT',
                 muteOn: '🔊 SFX',
@@ -643,6 +973,32 @@
                 bannerResumed: 'Progress restored!',
                 diffEasy: '🌱 EASY',
                 diffNormal: '⚔️ NORMAL',
+                startBtn: 'SELECT HERO',
+                charSelectTitle: 'CHOOSE YOUR HERO',
+                charBackBtn: '← BACK',
+                confirmStartBtn: 'DEPLOY & SLASH!',
+                charKurogaName: 'Kuroga',
+                charKurogaWeapon: 'Greatsword・Balanced Burst',
+                charEmiliaName: 'Emilia',
+                charEmiliaWeapon: 'Mech Scythe・AoE Reaper',
+                skillsKuroga: {
+                    title: '🗡️ Kuroga — Skills',
+                    items: [
+                        { label: 'Reach', desc: 'Balanced reach for steady rhythmic clashes.' },
+                        { label: '3-Hit Combo', desc: 'Slash Up → Down → Thrust with high burst finisher.' },
+                        { label: 'Combo Ult', desc: 'Dawn Light Beam: Pillar & horizontal wave clear.' },
+                        { label: 'Fever Mode', desc: 'Fullscreen reach! Jab → Uppercut → 2x Hook.' }
+                    ]
+                },
+                skillsEmilia: {
+                    title: '⚙️ Emilia — Skills',
+                    items: [
+                        { label: 'Reach', desc: 'Base reach +25% to control both flanks easily.' },
+                        { label: '3-Hit Combo', desc: 'Slash → Sweep → AoE Cleave (3rd hit pierces all).' },
+                        { label: 'Ult Trigger', desc: 'Take no damage for 10s to auto-cast "Crimson Cross" screen clear.' },
+                        { label: 'Fever Mode', desc: 'Overdrive! Dual-side scythe waves, +0.15s per K.O.' }
+                    ]
+                },
                 startTitle: 'Dual Polarity: <span class="text-amber-400">Kuroga Musou</span>',
                 startDesc: (n) => `Tap <strong class="text-sky-300">A / ←</strong> & <strong class="text-amber-300">D / →</strong> to slash enemies from both sides!<br>Every <strong class="text-yellow-300">${n} hits</strong> unleash the <strong class="text-amber-200">Dawn Light Beam</strong>,<br>Every <strong class="text-rose-400">30 K.O.s</strong> face the <strong class="text-rose-300">Boss Clash</strong>!`,
                 legend: [
@@ -651,7 +1007,6 @@
                     'Red: 3-hit heavy shield',
                     'Purple: Fast dash'
                 ],
-                startBtn: 'DRAW & SLASH!',
                 gameOverTitle: 'DEFEATED',
                 gameOverSub: 'What an incredible Musou rampage!',
                 finalScore: 'SCORE',
@@ -660,11 +1015,12 @@
                 finalWave: 'WAVE',
                 restartBtn: 'PLAY AGAIN!',
                 levelUpTitle: 'LEVEL UP! Choose a <span class="text-emerald-400">BUFF</span>',
-                levelUpSub: 'Tap a card to power up Kuroga and continue',
+                levelUpSub: 'Tap a card to power up and continue',
                 bannerWaveStart: (w) => `WAVE ${w} START!`,
                 bannerWaveNext: (w) => `WAVE ${w}!`,
                 bannerBuff: (t) => `GOT: ${t}`,
                 bannerFever: '🔥 FEVER AWAKENED! FULLSCREEN BRAWL!',
+                feverEmiliaBanner: '⚙️ GEAR OVERDRIVE! DUAL-SIDE REAP!',
                 bannerFeverEnd: 'FEVER ENDED',
                 floatMiss: 'MISS!',
                 floatHit: 'HIT!',
@@ -680,7 +1036,8 @@
                 warningSub: 'BOSS APPROACHING! GET READY!',
                 bossEngageLeft: 'Press ◀ (A / ←) to engage the BOSS!',
                 bossEngageRight: 'Press ▶ (D / →) to engage the BOSS!',
-                excaliburBanner: '✨ EXCALIBUR・DAWN BEAM!'
+                excaliburBanner: '✨ EXCALIBUR・DAWN BEAM!',
+                excaliburEmiliaBanner: '🩸 CRIMSON CROSS・SCYTHE CLEAVE!'
             }
         };
 
@@ -701,6 +1058,40 @@
             }
             const t = I18N[currentLang];
             document.getElementById('startDescEl').innerHTML = t.startDesc(getExcaliburInterval());
+            charDiffBadgeEl.textContent = mode === 'easy' ? t.diffEasy : t.diffNormal;
+            updateHUD();
+        }
+
+        function applyCharacter(charId) {
+            selectedChar = charId === 'emilia' ? 'emilia' : 'kuroga';
+            const activeKuroga = 'w-full p-4 rounded-2xl border-2 text-left transition-all cursor-pointer bg-amber-400/20 border-amber-400 shadow-[0_0_18px_rgba(251,191,36,0.28)]';
+            const activeEmilia = 'w-full p-4 rounded-2xl border-2 text-left transition-all cursor-pointer bg-violet-500/20 border-violet-400 shadow-[0_0_18px_rgba(192,132,252,0.32)]';
+            const inactive = 'w-full p-4 rounded-2xl border-2 text-left transition-all cursor-pointer bg-slate-800/70 border-white/15 hover:bg-slate-800';
+
+            if (selectedChar === 'emilia') {
+                charKurogaBtn.className = inactive;
+                charEmiliaBtn.className = activeEmilia;
+                charSkillPanel.className = 'bg-slate-950/75 border border-violet-400/45 rounded-2xl p-4 flex flex-col justify-between gap-2.5 text-left';
+            } else {
+                charKurogaBtn.className = activeKuroga;
+                charEmiliaBtn.className = inactive;
+                charSkillPanel.className = 'bg-slate-950/75 border border-amber-400/40 rounded-2xl p-4 flex flex-col justify-between gap-2.5 text-left';
+            }
+            const t = I18N[currentLang];
+            const info = selectedChar === 'emilia' ? t.skillsEmilia : t.skillsKuroga;
+            skillPanelTitleEl.textContent = info.title;
+            skillPanelTitleEl.className = selectedChar === 'emilia'
+                ? 'text-sm sm:text-base font-black text-violet-300 mb-2 flex items-center gap-2'
+                : 'text-sm sm:text-base font-black text-amber-300 mb-2 flex items-center gap-2';
+            const badgeCls = selectedChar === 'emilia'
+                ? 'text-violet-300 font-black'
+                : 'text-amber-300 font-black';
+            skillListEl.innerHTML = info.items.map(item => `
+                <div class="bg-slate-900/80 border border-white/10 rounded-xl px-3 py-2">
+                    <span class="${badgeCls}">${item.label}：</span>
+                    <span class="text-slate-200 font-bold">${item.desc}</span>
+                </div>
+            `).join('');
             updateHUD();
         }
 
@@ -719,6 +1110,16 @@
 
             diffEasyBtn.textContent = t.diffEasy;
             diffNormalBtn.textContent = t.diffNormal;
+            charDiffBadgeEl.textContent = difficulty === 'easy' ? t.diffEasy : t.diffNormal;
+            document.getElementById('charSelectTitleEl').textContent = t.charSelectTitle;
+            charBackBtn.textContent = t.charBackBtn;
+            confirmStartBtn.textContent = t.confirmStartBtn;
+            document.getElementById('charKurogaNameEl').textContent = t.charKurogaName;
+            document.getElementById('charKurogaWeaponEl').textContent = t.charKurogaWeapon;
+            document.getElementById('charEmiliaNameEl').textContent = t.charEmiliaName;
+            document.getElementById('charEmiliaWeaponEl').textContent = t.charEmiliaWeapon;
+            applyCharacter(selectedChar);
+
             document.getElementById('startTitleEl').innerHTML = t.startTitle;
             document.getElementById('startDescEl').innerHTML = t.startDesc(getExcaliburInterval());
             document.getElementById('enemyLegendEl').innerHTML = `
@@ -762,6 +1163,10 @@
         langEnBtn.addEventListener('click', () => applyLanguage('en'));
         diffEasyBtn.addEventListener('click', () => applyDifficulty('easy'));
         diffNormalBtn.addEventListener('click', () => applyDifficulty('normal'));
+        charKurogaBtn.addEventListener('click', () => applyCharacter('kuroga'));
+        charEmiliaBtn.addEventListener('click', () => applyCharacter('emilia'));
+
+        // ============================================================
         // 3. 合成音效引擎 (Web Audio API)
         // ============================================================
         let audioCtx = null;
@@ -923,19 +1328,21 @@
         let lifestealCounter = 0;
         let whiffMult = 1;
 
-        // Fever Time (鬥氣覺醒 · 拳擊模式)
+        // Fever Time (鬥氣覺醒)
         let feverEnergy = 0;
         const MAX_FEVER = 100;
         let feverActive = false;
         let feverTimer = 0;
 
-        // Saber 風格沖天光柱清場大絕 (每 20 連擊觸發)
+        // 大絕清場
         let excaliburActive = false;
         let excaliburTimer = 0;
         const EXCALIBUR_DURATION = 1.65;
         let lastExcaliburCombo = 0;
         let excaliburSlashed = false;
-        // Boss 連段拼刀對決 (每 30 擊破觸發)
+        // 艾米莉亞專用：持續不受傷害計時器 (滿 10 秒自動釋放大招)
+        let emiliaNoDamageTimer = 0;
+        const EMILIA_ULT_NO_DAMAGE_TIME = 10.0;
         let bossCount = 0;
         let nextBossKO = 30;
         let bossPhase = 'none'; // 'none' | 'warning' | 'entering' | 'waiting' | 'fighting'
@@ -951,16 +1358,16 @@
         let bossTimer = 0;
         let bossMaxTimer = 6.0;
 
-        // 玩家「黑牙」狀態
+        // 玩家狀態
         const player = {
             x: centerX,
-            facing: 1, // 1: 右, -1: 左
+            facing: 1,
             hp: 5,
             maxHp: 5,
-            animState: 'idle', // idle | attack | whiff | hurt | excalibur
+            animState: 'idle',
             animTimer: 0,
             attackDuration: 0.24,
-            comboStep: 0, // 1, 2, 3
+            comboStep: 0,
             comboResetTimer: 0,
             dashOffset: 0,
             auraPhase: 0,
@@ -984,10 +1391,10 @@
                 titleZhCn: '剑气延长',
                 titleJa: '剣気延長',
                 titleEn: 'Blade Reach',
-                desc: '大劍攻擊範圍 +15%',
-                descZhCn: '大剑攻击范围 +15%',
-                descJa: '大剣の攻撃範囲 +15%',
-                descEn: 'Greatsword range +15%',
+                desc: '武器攻擊範圍 +15%',
+                descZhCn: '武器攻击范围 +15%',
+                descJa: '武器の攻撃範囲 +15%',
+                descEn: 'Weapon range +15%',
                 icon: '🗡️',
                 color: 'from-sky-500/20 to-slate-900 border-sky-400/50 hover:border-sky-300',
                 apply: () => { rangeBonus += 0.15; }
@@ -1026,9 +1433,9 @@
                 titleZhCn: '破甲重击',
                 titleJa: '破甲重撃',
                 titleEn: 'Armor Breaker',
-                desc: '第三擊（突刺/下鉤拳）傷害 +1',
-                descZhCn: '第三击（突刺/下勾拳）伤害 +1',
-                descJa: '3撃目（突き／フック）威力 +1',
+                desc: '第三擊傷害 +1',
+                descZhCn: '第三击伤害 +1',
+                descJa: '3撃目威力 +1',
                 descEn: '3rd hit damage +1',
                 icon: '💥',
                 color: 'from-rose-500/20 to-slate-900 border-rose-400/50 hover:border-rose-300',
@@ -1178,18 +1585,33 @@
                 feverPctTextEl.textContent = t.feverActiveText;
                 feverBarFillEl.style.width = `${Math.max(0, (feverTimer / feverDuration) * 100)}%`;
                 feverBarFillEl.classList.add('fever-bar-active');
-                modeHintTextEl.textContent = t.hintFever;
+                modeHintTextEl.textContent = selectedChar === 'emilia' ? t.hintEmiliaFever : t.hintFever;
             } else {
                 feverLabelEl.textContent = t.feverLabel;
                 const pct = Math.min(100, Math.floor((feverEnergy / MAX_FEVER) * 100));
                 feverPctTextEl.textContent = `${pct}%`;
                 feverBarFillEl.style.width = `${pct}%`;
                 feverBarFillEl.classList.remove('fever-bar-active');
-                modeHintTextEl.textContent = t.hintNormal(getExcaliburInterval());
+                modeHintTextEl.textContent = selectedChar === 'emilia'
+                    ? t.hintEmilia(getExcaliburInterval())
+                    : t.hintNormal(getExcaliburInterval());
+            }
+
+            // 艾米莉亞專屬：無傷時間計時條
+            if (selectedChar === 'emilia') {
+                emiliaUltBarWrapEl.classList.remove('hidden');
+                const sec = Math.floor(emiliaNoDamageTimer);
+                const pct = Math.min(100, (emiliaNoDamageTimer / EMILIA_ULT_NO_DAMAGE_TIME) * 100);
+                emiliaUltLabelEl.textContent = t.emiliaNoDamage(sec);
+                emiliaUltPctTextEl.textContent = `${sec} / ${EMILIA_ULT_NO_DAMAGE_TIME}s`;
+                emiliaUltBarFillEl.style.width = `${pct}%`;
+            } else {
+                emiliaUltBarWrapEl.classList.add('hidden');
             }
 
             // 分數、擊破與連擊
             scoreTextEl.textContent = score.toLocaleString();
+            koLabelTextEl.textContent = t.koLabel;
             koTextEl.textContent = koCount;
             if (combo >= 2) {
                 comboBoxEl.classList.remove('hidden');
@@ -1209,6 +1631,7 @@
             try {
                 const data = {
                     difficulty,
+                    selectedChar,
                     score,
                     koCount,
                     combo,
@@ -1270,7 +1693,9 @@
         function resumeFromSave(data) {
             if (!data) return;
             difficulty = data.difficulty || 'normal';
+            selectedChar = data.selectedChar || 'kuroga';
             applyDifficulty(difficulty);
+            applyCharacter(selectedChar);
 
             score = data.score || 0;
             koCount = data.koCount || 0;
@@ -1304,7 +1729,7 @@
             excaliburActive = false;
             excaliburTimer = 0;
             lastExcaliburCombo = data.lastExcaliburCombo || 0;
-
+            emiliaNoDamageTimer = 0;
             bossCount = data.bossCount || 0;
             nextBossKO = data.nextBossKO || (Math.floor(koCount / 30) + 1) * 30;
             bossPhase = 'none';
@@ -1337,6 +1762,7 @@
             isPaused = false;
             gameState = 'playing';
             startOverlay.classList.add('hidden');
+            charSelectOverlay.classList.add('hidden');
             gameOverOverlay.classList.add('hidden');
             levelUpOverlay.classList.add('hidden');
             pauseOverlay.classList.add('hidden');
@@ -1403,7 +1829,7 @@
             excaliburActive = false;
             excaliburTimer = 0;
             lastExcaliburCombo = 0;
-
+            emiliaNoDamageTimer = 0;
             bossCount = 0;
             nextBossKO = 30;
             bossPhase = 'none';
@@ -1437,6 +1863,7 @@
 
             gameState = 'playing';
             startOverlay.classList.add('hidden');
+            charSelectOverlay.classList.add('hidden');
             gameOverOverlay.classList.add('hidden');
             levelUpOverlay.classList.add('hidden');
             showBanner(I18N[currentLang].bannerWaveStart(1), '#fde047', 1.1);
@@ -1507,10 +1934,15 @@
             slowMoTimer = 0.28;
             screenShake = 18;
             flashAlpha = 0.65;
-            addShockwave(player.x, groundY - 40, '#fde047', 280);
-            addParticles(player.x, groundY - 40, 32, '#fb923c', 380);
+            const isEmilia = selectedChar === 'emilia';
+            addShockwave(player.x, groundY - 40, isEmilia ? '#e879f9' : '#fde047', 280);
+            addParticles(player.x, groundY - 40, 32, isEmilia ? '#f43f5e' : '#fb923c', 380);
             playSound('fever');
-            showBanner(I18N[currentLang].bannerFever, '#fde047', 1.6);
+            showBanner(
+                isEmilia ? I18N[currentLang].feverEmiliaBanner : I18N[currentLang].bannerFever,
+                isEmilia ? '#e879f9' : '#fde047',
+                1.6
+            );
         }
 
         function triggerExcalibur() {
@@ -1523,7 +1955,12 @@
             screenShake = 22;
             flashAlpha = 0.85;
             playSound('excalibur');
-            showBanner(I18N[currentLang].excaliburBanner, '#fef08a', 1.55);
+            const isEmilia = selectedChar === 'emilia';
+            showBanner(
+                isEmilia ? I18N[currentLang].excaliburEmiliaBanner : I18N[currentLang].excaliburBanner,
+                isEmilia ? '#f472b6' : '#fef08a',
+                1.55
+            );
 
             for (const e of enemies) {
                 ragdolls.push({
@@ -1541,13 +1978,12 @@
                 score += Math.floor(200 * scoreMult);
             }
             enemies = [];
-            addShockwave(centerX, groundY - 60, '#fef08a', 420);
-            addParticles(centerX, groundY - 110, 44, '#fde047', 420);
+            addShockwave(centerX, groundY - 60, isEmilia ? '#c084fc' : '#fef08a', 420);
+            addParticles(centerX, groundY - 110, 44, isEmilia ? '#f43f5e' : '#fde047', 420);
             updateHUD();
         }
 
         function startBossBattle() {
-            // 進入 Boss 登場前的 WARNING 警報階段
             bossPhase = 'warning';
             bossWarningTimer = 1.65;
             bossActive = false;
@@ -1591,7 +2027,6 @@
         }
 
         function engageBossClash() {
-            // 玩家按下 Boss 所在方向鍵，正式開啟連段拼刀
             bossPhase = 'fighting';
             bossActive = true;
             bossEngagePrompt.classList.add('hidden');
@@ -1763,9 +2198,7 @@
             if (gameState !== 'playing') return;
             ensureAudio();
             if (excaliburActive) return;
-            // WARNING 或 Boss 滑入期間鎖定輸入，避免誤按
             if (bossPhase === 'warning' || bossPhase === 'entering') return;
-            // 等待玩家按下 Boss 對應方向鍵才正式開戰
             if (bossPhase === 'waiting') {
                 if (dir === bossSide) {
                     engageBossClash();
@@ -1784,6 +2217,7 @@
             player.facing = dir;
             const currentRange = strikeRange * getBaseRangeMult() * (1 + rangeBonus);
             const effectiveRange = feverActive ? width : currentRange + 18;
+            const isEmilia = selectedChar === 'emilia';
 
             let target = null;
             let bestDist = Infinity;
@@ -1791,7 +2225,8 @@
                 if (e.flipping) continue;
                 const offset = e.x - centerX;
                 const dist = Math.abs(offset);
-                if (Math.sign(offset) === dir && dist <= effectiveRange) {
+                const sideOk = isEmilia && feverActive ? true : Math.sign(offset) === dir;
+                if (sideOk && dist <= effectiveRange) {
                     if (dist < bestDist) {
                         bestDist = dist;
                         target = e;
@@ -1833,7 +2268,22 @@
                 if (feverActive) dmg += 1;
             }
 
-            if (feverActive) {
+            if (isEmilia) {
+                playSound(player.comboStep === 3 ? 'thrust' : 'slash1');
+                slashArcs.push({
+                    x: hitX,
+                    y: groundY - 40,
+                    dir,
+                    step: player.comboStep,
+                    fever: feverActive,
+                    emilia: true,
+                    life: 0.24,
+                    maxLife: 0.24
+                });
+                if (feverActive) {
+                    addShockwave(player.x, groundY - 40, '#c084fc', 180);
+                }
+            } else if (feverActive) {
                 playSound('punch');
                 slashArcs.push({
                     x: hitX,
@@ -1863,81 +2313,103 @@
                 });
             }
 
-            target.hp -= dmg;
-            screenShake = Math.max(screenShake, feverActive ? 11 : 7);
-            addParticles(hitX, groundY - 38, feverActive ? 16 : 10, feverActive ? '#fbbf24' : '#38bdf8', 280);
-
-            if (target.hp <= 0) {
-                enemies = enemies.filter(e => e !== target);
-                koCount++;
-                combo++;
-                if (combo > maxCombo) maxCombo = combo;
-                waveKills++;
-                score += Math.floor((100 + combo * 10) * scoreMult);
-
-                ragdolls.push({
-                    x: target.x,
-                    y: groundY - 30,
-                    vx: dir * (360 + Math.random() * 220),
-                    vy: -240 - Math.random() * 180,
-                    rot: 0,
-                    vRot: dir * (8 + Math.random() * 10),
-                    color: target.color,
-                    life: 0.8
+            let hitTargets = [target];
+            if (isEmilia && (player.comboStep === 3 || feverActive)) {
+                hitTargets = enemies.filter(e => {
+                    if (e.flipping) return false;
+                    const offset = e.x - centerX;
+                    const dist = Math.abs(offset);
+                    if (feverActive) return dist <= effectiveRange;
+                    return Math.sign(offset) === dir && dist <= effectiveRange;
                 });
+                if (hitTargets.length === 0) hitTargets = [target];
+            }
 
-                playSound('kill');
+            screenShake = Math.max(screenShake, feverActive ? 11 : 7);
+            addParticles(hitX, groundY - 38, feverActive ? 16 : 10, isEmilia ? '#c084fc' : (feverActive ? '#fbbf24' : '#38bdf8'), 280);
 
-                if (lifestealActive) {
-                    lifestealCounter++;
-                    if (lifestealCounter >= 20) {
-                        lifestealCounter = 0;
-                        if (player.hp < player.maxHp) player.hp++;
+            for (const ht of hitTargets) {
+                ht.hp -= dmg;
+                if (ht.hp <= 0) {
+                    enemies = enemies.filter(e => e !== ht);
+                    koCount++;
+                    combo++;
+                    if (combo > maxCombo) maxCombo = combo;
+                    waveKills++;
+                    score += Math.floor((100 + combo * 10) * scoreMult);
+
+                    ragdolls.push({
+                        x: ht.x,
+                        y: groundY - 30,
+                        vx: Math.sign(ht.x - centerX || dir) * (360 + Math.random() * 220),
+                        vy: -240 - Math.random() * 180,
+                        rot: 0,
+                        vRot: dir * (8 + Math.random() * 10),
+                        color: ht.color,
+                        life: 0.8
+                    });
+
+                    playSound('kill');
+
+                    if (isEmilia && feverActive) {
+                        feverTimer = Math.min(feverDuration, feverTimer + 0.15);
                     }
-                }
 
-                if (!feverActive) {
-                    feverEnergy = Math.min(MAX_FEVER, feverEnergy + (8 + (target.type === 'red' ? 6 : 2)) * feverGainMult);
-                    if (feverEnergy >= MAX_FEVER) {
-                        triggerFever();
+                    if (lifestealActive) {
+                        lifestealCounter++;
+                        if (lifestealCounter >= 20) {
+                            lifestealCounter = 0;
+                            if (player.hp < player.maxHp) player.hp++;
+                        }
                     }
-                }
 
-                gainExp(target.expReward);
+                    if (!feverActive) {
+                        feverEnergy = Math.min(MAX_FEVER, feverEnergy + (8 + (ht.type === 'red' ? 6 : 2)) * feverGainMult);
+                        if (feverEnergy >= MAX_FEVER) {
+                            triggerFever();
+                        }
+                    }
 
-                if (waveKills >= waveTarget) {
-                    wave++;
-                    waveKills = 0;
-                    waveTarget = Math.floor(15 + wave * 6);
-                    showBanner(I18N[currentLang].bannerWaveNext(wave), '#38bdf8', 1.2);
-                }
+                    gainExp(ht.expReward);
 
-                if (koCount >= nextBossKO && !bossActive) {
-                    startBossBattle();
-                }
-            } else {
-                combo++;
-                if (combo > maxCombo) maxCombo = combo;
-                if (!feverActive) {
-                    feverEnergy = Math.min(MAX_FEVER, feverEnergy + 4 * feverGainMult);
-                }
-                if (target.type === 'blue') {
-                    target.flipping = true;
-                    target.flipProgress = 0;
-                    target.flipStartX = target.x;
-                    target.side *= -1;
-                    target.flipTargetX = centerX + target.side * Math.min(200, width * 0.24);
-                    addFloatingText(target.x, groundY - 90, I18N[currentLang].floatFlip, '#38bdf8', 17);
+                    if (waveKills >= waveTarget) {
+                        wave++;
+                        waveKills = 0;
+                        waveTarget = Math.floor(15 + wave * 6);
+                        showBanner(I18N[currentLang].bannerWaveNext(wave), '#38bdf8', 1.2);
+                    }
+
+                    if (koCount >= nextBossKO && !bossActive) {
+                        startBossBattle();
+                        break;
+                    }
                 } else {
-                    target.x += dir * 65;
-                    addFloatingText(target.x, groundY - 90, I18N[currentLang].floatShield(target.hp), '#fb7185', 16);
+                    combo++;
+                    if (combo > maxCombo) maxCombo = combo;
+                    if (!feverActive) {
+                        feverEnergy = Math.min(MAX_FEVER, feverEnergy + 4 * feverGainMult);
+                    }
+                    if (ht.type === 'blue') {
+                        ht.flipping = true;
+                        ht.flipProgress = 0;
+                        ht.flipStartX = ht.x;
+                        ht.side *= -1;
+                        ht.flipTargetX = centerX + ht.side * Math.min(200, width * 0.24);
+                        addFloatingText(ht.x, groundY - 90, I18N[currentLang].floatFlip, '#38bdf8', 17);
+                    } else {
+                        ht.x += Math.sign(ht.x - centerX || dir) * 65;
+                        addFloatingText(ht.x, groundY - 90, I18N[currentLang].floatShield(ht.hp), '#fb7185', 16);
+                    }
                 }
             }
-            // 依難度連擊數自動觸發 Saber 風格沖天光柱清場大絕 (簡單 5 / 普通 20)
-            const exInterval = getExcaliburInterval();
-            if (combo > 0 && combo % exInterval === 0 && combo !== lastExcaliburCombo && !bossActive) {
-                lastExcaliburCombo = combo;
-                triggerExcalibur();
+
+            // 僅黑牙依連擊數自動觸發大絕；艾米莉亞改為持續 10 秒不受傷害觸發
+            if (selectedChar !== 'emilia') {
+                const exInterval = getExcaliburInterval();
+                if (combo > 0 && combo % exInterval === 0 && combo !== lastExcaliburCombo && !bossActive) {
+                    lastExcaliburCombo = combo;
+                    triggerExcalibur();
+                }
             }
 
             updateHUD();
@@ -1970,7 +2442,20 @@
         pauseRestartBtn.addEventListener('click', () => { ensureAudio(); resetGame(); });
         resumeYesBtn.addEventListener('click', () => { ensureAudio(); resumeFromSave(pendingSaveData); });
         resumeNoBtn.addEventListener('click', () => { clearSavedGame(); });
-        startBtn.addEventListener('click', () => { ensureAudio(); resetGame(); });
+        startBtn.addEventListener('click', () => {
+            ensureAudio();
+            startOverlay.classList.add('hidden');
+            charSelectOverlay.classList.remove('hidden');
+            applyCharacter(selectedChar);
+        });
+        charBackBtn.addEventListener('click', () => {
+            charSelectOverlay.classList.add('hidden');
+            startOverlay.classList.remove('hidden');
+        });
+        confirmStartBtn.addEventListener('click', () => {
+            ensureAudio();
+            resetGame();
+        });
         restartBtn.addEventListener('click', () => { ensureAudio(); resetGame(); });
         restartBtnTop.addEventListener('click', () => { ensureAudio(); resetGame(); });
 
@@ -1994,19 +2479,30 @@
             if (excaliburActive) {
                 excaliburTimer -= dt;
                 const progress = 1 - excaliburTimer / EXCALIBUR_DURATION;
-                // 進度過半時觸發「重斬落下」瞬間的震動、閃光與橫向衝擊波
                 if (progress >= 0.55 && !excaliburSlashed) {
                     excaliburSlashed = true;
                     screenShake = 26;
                     flashAlpha = 0.75;
                     playSound('thrust');
-                    addShockwave(player.x + player.facing * 90, groundY - 30, '#fde047', 340);
-                    addParticles(player.x + player.facing * 120, groundY - 25, 36, '#fef08a', 460);
+                    addShockwave(player.x + player.facing * 90, groundY - 30, selectedChar === 'emilia' ? '#f43f5e' : '#fde047', 340);
+                    addParticles(player.x + player.facing * 120, groundY - 25, 36, selectedChar === 'emilia' ? '#e879f9' : '#fef08a', 460);
                 }
                 screenShake = Math.max(screenShake, 7);
                 if (excaliburTimer <= 0) {
                     excaliburActive = false;
                     player.animState = 'idle';
+                    if (selectedChar === 'emilia') {
+                        emiliaNoDamageTimer = 0;
+                    }
+                }
+            }
+
+            // 艾米莉亞大招觸發條件：一般戰鬥中持續 10 秒內不受傷害自動釋放
+            if (selectedChar === 'emilia' && !excaliburActive && !bossActive && bossPhase === 'none') {
+                emiliaNoDamageTimer += dt;
+                if (emiliaNoDamageTimer >= EMILIA_ULT_NO_DAMAGE_TIME) {
+                    emiliaNoDamageTimer = EMILIA_ULT_NO_DAMAGE_TIME;
+                    triggerExcalibur();
                 }
             }
 
@@ -2025,7 +2521,6 @@
             }
 
             if (feverActive) {
-                // WARNING 閃爍到結束 BOSS 戰的這段時間，鬥氣不減少
                 if (bossPhase === 'none') {
                     feverTimer -= dt;
                 }
@@ -2036,7 +2531,7 @@
                         vx: (Math.random() - 0.5) * 40,
                         vy: -90 - Math.random() * 120,
                         size: 3 + Math.random() * 5,
-                        color: Math.random() < 0.5 ? '#fb923c' : '#fde047',
+                        color: selectedChar === 'emilia' ? (Math.random() < 0.5 ? '#e879f9' : '#f43f5e') : (Math.random() < 0.5 ? '#fb923c' : '#fde047'),
                         life: 0.35,
                         maxLife: 0.35
                     });
@@ -2086,6 +2581,7 @@
                     player.hp--;
                     combo = 0;
                     lastExcaliburCombo = 0;
+                    emiliaNoDamageTimer = 0;
                     screenShake = 18;
                     flashAlpha = 0.45;
                     playSound('hurt');
@@ -2136,6 +2632,7 @@
                         player.hp--;
                         combo = 0;
                         lastExcaliburCombo = 0;
+                        emiliaNoDamageTimer = 0;
                         screenShake = 16;
                         flashAlpha = 0.45;
                         playSound('hurt');
@@ -2186,7 +2683,6 @@
             if (screenShake > 0) screenShake *= Math.pow(0.001, dt);
             if (flashAlpha > 0) flashAlpha = Math.max(0, flashAlpha - dt * 2.2);
 
-            // 每 2 秒自動儲存一次進度
             saveTimer += dt;
             if (saveTimer >= 2.0) {
                 saveTimer = 0;
@@ -2197,7 +2693,7 @@
         }
 
         // ============================================================
-        // 10. 繪圖系統 (保留原本美術風格)
+        // 10. 繪圖系統 (黑牙 / 艾米莉亞雙角色)
         // ============================================================
         function drawBackground() {
             const bgGrad = ctx.createLinearGradient(0, 0, 0, height);
@@ -2252,6 +2748,10 @@
         }
 
         function drawPlayerCharacter(x, y, facing, isGhost = false, isFever = false) {
+            if (selectedChar === 'emilia') {
+                drawEmiliaCharacter(x, y, facing, isGhost, isFever);
+                return;
+            }
             ctx.save();
             ctx.translate(x, y);
             ctx.scale(facing, 1);
@@ -2260,7 +2760,6 @@
             const isAtk = player.animState === 'attack' && !isGhost;
             const isEx = player.animState === 'excalibur' && !isGhost;
 
-            // Fever 鬥氣火焰光環
             if (isFever && !isGhost) {
                 const pulse = 1 + Math.sin(player.auraPhase * 1.4) * 0.12;
                 ctx.save();
@@ -2307,10 +2806,8 @@
             // 身體（黑色短裙裝）
             ctx.fillStyle = '#1e293b';
             ctx.fillRect(-13, -38 + bob, 26, 26);
-            // 白色上衣領口
             ctx.fillStyle = '#f8fafc';
             ctx.fillRect(-11, -38 + bob, 22, 10);
-            // 紅色臂章
             ctx.fillStyle = '#e11d48';
             ctx.fillRect(-14, -34 + bob, 6, 8);
 
@@ -2319,7 +2816,6 @@
             ctx.fillRect(-16, -64 + bob, 32, 26);
             ctx.fillStyle = '#f7d8b5';
             ctx.fillRect(-12, -56 + bob, 24, 18);
-            // 紫色挑染
             ctx.fillStyle = '#4c1d95';
             ctx.fillRect(-3, -64 + bob, 6, 15);
             // 貓耳
@@ -2368,7 +2864,6 @@
                     ctx.shadowBlur = 0;
                 }
             } else {
-                // 放大版大劍
                 let swordAngle = -0.35;
                 let swordX = 12;
                 let swordY = -28 + bob;
@@ -2376,12 +2871,10 @@
                 if (isEx) {
                     const progress = 1 - excaliburTimer / EXCALIBUR_DURATION;
                     if (progress < 0.55) {
-                        // 蓄力：高舉大劍直指天際
                         swordAngle = -Math.PI / 2;
                         swordX = 4;
                         swordY = -66 + bob;
                     } else {
-                        // 揮砍：順勢重劈而下
                         const slashT = Math.min(1, (progress - 0.55) / 0.16);
                         swordAngle = -Math.PI / 2 + slashT * (Math.PI / 2 + 0.35);
                         swordX = 4 + slashT * 20;
@@ -2402,17 +2895,14 @@
                     ctx.shadowColor = '#fde047';
                     ctx.shadowBlur = 28;
                 }
-                // 劍柄與護手
                 ctx.fillStyle = '#0f172a';
                 ctx.fillRect(-14, -5, 18, 10);
                 ctx.fillStyle = '#94a3b8';
                 ctx.fillRect(4, -15, 8, 30);
-                // 藍寶石
                 ctx.fillStyle = '#38bdf8';
                 ctx.beginPath();
                 ctx.arc(8, 0, 5.5, 0, Math.PI * 2);
                 ctx.fill();
-                // 放大版巨劍劍身
                 ctx.fillStyle = isEx ? '#fef9c3' : '#1e293b';
                 ctx.fillRect(12, -11, 66, 22);
                 ctx.fillStyle = isEx ? '#fde047' : '#e2e8f0';
@@ -2430,6 +2920,139 @@
             ctx.restore();
         }
 
+        function drawEmiliaCharacter(x, y, facing, isGhost = false, isFever = false) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.scale(facing, 1);
+
+            const bob = Math.sin(player.auraPhase * 0.5) * 2.5;
+            const isAtk = player.animState === 'attack' && !isGhost;
+            const isEx = player.animState === 'excalibur' && !isGhost;
+
+            if (isFever && !isGhost) {
+                const pulse = 1 + Math.sin(player.auraPhase * 1.6) * 0.14;
+                ctx.save();
+                ctx.translate(0, -38);
+                ctx.rotate(player.auraPhase * 0.25);
+                ctx.strokeStyle = 'rgba(232, 121, 249, 0.78)';
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+                ctx.arc(0, 0, 38 * pulse, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.strokeStyle = 'rgba(244, 63, 94, 0.7)';
+                for (let g = 0; g < 8; g++) {
+                    const ang = (Math.PI * 2 / 8) * g;
+                    ctx.beginPath();
+                    ctx.moveTo(Math.cos(ang) * 34 * pulse, Math.sin(ang) * 34 * pulse);
+                    ctx.lineTo(Math.cos(ang) * 44 * pulse, Math.sin(ang) * 44 * pulse);
+                    ctx.stroke();
+                }
+                ctx.restore();
+            }
+
+            ctx.fillStyle = '#a5b4fc';
+            ctx.beginPath();
+            ctx.moveTo(-12, -56 + bob);
+            ctx.quadraticCurveTo(-30, -32 + bob, -26, -4 + bob);
+            ctx.lineTo(-4, -10 + bob);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.fillStyle = '#fce7f3';
+            ctx.fillRect(-9, -20, 6, 12);
+            ctx.fillRect(3, -20, 6, 12);
+            ctx.fillStyle = '#1e293b';
+            ctx.fillRect(-10, -10, 8, 10);
+            ctx.fillRect(2, -10, 8, 10);
+
+            ctx.fillStyle = '#334155';
+            ctx.beginPath();
+            ctx.moveTo(-14, -38 + bob);
+            ctx.lineTo(14, -38 + bob);
+            ctx.lineTo(18, -8 + bob);
+            ctx.lineTo(-22, -6 + bob);
+            ctx.closePath();
+            ctx.fill();
+            ctx.fillStyle = '#f8fafc';
+            ctx.fillRect(-9, -38 + bob, 18, 15);
+            ctx.fillStyle = '#be123c';
+            ctx.fillRect(-2, -32 + bob, 5, 22);
+            ctx.fillStyle = '#e11d48';
+            ctx.beginPath();
+            ctx.moveTo(-5, -38 + bob);
+            ctx.lineTo(0, -34 + bob);
+            ctx.lineTo(5, -38 + bob);
+            ctx.lineTo(4, -32 + bob);
+            ctx.lineTo(-4, -32 + bob);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.fillStyle = '#fde6d8';
+            ctx.fillRect(-13, -58 + bob, 26, 20);
+            ctx.fillStyle = '#c4b5fd';
+            ctx.fillRect(-16, -65 + bob, 32, 14);
+            ctx.fillRect(-16, -54 + bob, 7, 16);
+            ctx.fillRect(9, -54 + bob, 7, 14);
+            ctx.fillStyle = '#7e22ce';
+            ctx.fillRect(-6, -50 + bob, 4, 5);
+            ctx.fillRect(5, -50 + bob, 4, 5);
+            ctx.fillStyle = '#f5d0fe';
+            ctx.fillRect(-5, -49 + bob, 2, 2);
+            ctx.fillRect(6, -49 + bob, 2, 2);
+
+            let scytheAngle = -0.45;
+            let sx = 10;
+            let sy = -30 + bob;
+            if (isEx) {
+                const progress = 1 - excaliburTimer / EXCALIBUR_DURATION;
+                scytheAngle = progress < 0.55 ? -Math.PI * 0.85 : 0.35;
+                sy = progress < 0.55 ? -48 + bob : -24 + bob;
+            } else if (isAtk) {
+                if (player.comboStep === 1) { scytheAngle = -1.25; sy = -42 + bob; }
+                else if (player.comboStep === 2) { scytheAngle = 0.25; sx = 20; }
+                else { scytheAngle = 0.72; sx = 26; sy = -22 + bob; }
+            }
+
+            ctx.save();
+            ctx.translate(sx, sy);
+            ctx.rotate(scytheAngle);
+            if (isFever || isEx) {
+                ctx.shadowColor = '#e879f9';
+                ctx.shadowBlur = 22;
+            }
+            ctx.fillStyle = '#475569';
+            ctx.fillRect(-26, -3.5, 92, 7);
+            ctx.fillStyle = '#be123c';
+            ctx.fillRect(10, -5, 22, 3);
+            ctx.fillStyle = '#facc15';
+            ctx.fillRect(46, -4, 6, 8);
+            ctx.fillStyle = '#1e293b';
+            ctx.beginPath();
+            ctx.arc(64, 0, 10, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = isFever ? '#f43f5e' : '#c084fc';
+            ctx.beginPath();
+            ctx.arc(64, 0, 5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = isEx ? '#fdf4ff' : '#cbd5e1';
+            ctx.beginPath();
+            ctx.moveTo(64, -7);
+            ctx.quadraticCurveTo(88, 10, 52, 46);
+            ctx.quadraticCurveTo(66, 18, 52, 4);
+            ctx.closePath();
+            ctx.fill();
+            ctx.strokeStyle = isFever ? '#f43f5e' : '#a855f7';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.moveTo(64, -5);
+            ctx.quadraticCurveTo(85, 11, 53, 44);
+            ctx.stroke();
+
+            ctx.shadowBlur = 0;
+            ctx.restore();
+            ctx.restore();
+        }
+
         function drawBoss() {
             if (bossPhase !== 'entering' && bossPhase !== 'waiting' && bossPhase !== 'fighting' && !bossActive) return;
             const bx = bossX + bossKnockback;
@@ -2438,19 +3061,16 @@
             ctx.scale(-bossSide, 1);
 
             const isFlash = bossHitFlash > 0;
-            // 陰影
             ctx.fillStyle = 'rgba(0,0,0,0.42)';
             ctx.beginPath();
             ctx.ellipse(0, 0, 38, 9, 0, 0, Math.PI * 2);
             ctx.fill();
 
-            // 身體與腿
             ctx.fillStyle = isFlash ? '#ffffff' : '#881337';
             ctx.fillRect(-30, -104, 60, 84);
             ctx.fillStyle = isFlash ? '#ffffff' : '#0f172a';
             ctx.fillRect(-24, -22, 16, 22);
             ctx.fillRect(8, -22, 16, 22);
-            // 頭盔與雙角
             ctx.fillStyle = isFlash ? '#ffffff' : '#1e1b4b';
             ctx.fillRect(-24, -142, 48, 40);
             ctx.fillStyle = '#fb7185';
@@ -2460,7 +3080,6 @@
             ctx.moveTo(-20, -140); ctx.lineTo(-38, -172); ctx.lineTo(-8, -140); ctx.fill();
             ctx.beginPath();
             ctx.moveTo(8, -140); ctx.lineTo(36, -172); ctx.lineTo(20, -140); ctx.fill();
-            // 巨刃
             ctx.fillStyle = isFlash ? '#ffffff' : '#e11d48';
             ctx.fillRect(26, -92, 18, 78);
             ctx.restore();
@@ -2474,31 +3093,26 @@
                 ctx.translate(e.x, y);
                 ctx.scale(-e.side, 1);
 
-                // 陰影
                 ctx.fillStyle = 'rgba(0,0,0,0.35)';
                 ctx.beginPath();
                 ctx.ellipse(0, lift, 18, 5, 0, 0, Math.PI * 2);
                 ctx.fill();
 
-                // 身體
                 ctx.fillStyle = e.color;
                 ctx.fillRect(-13, -44, 26, 36);
                 ctx.fillStyle = '#0f172a';
                 ctx.fillRect(-10, -10, 8, 10);
                 ctx.fillRect(3, -10, 8, 10);
-                // 頭盔與紅眼
                 ctx.fillStyle = '#1e293b';
                 ctx.fillRect(-11, -60, 22, 18);
                 ctx.fillStyle = '#ef4444';
                 ctx.fillRect(2, -52, 6, 4);
 
-                // 盾牌提示 (紅盾兵)
                 if (e.type === 'red') {
                     ctx.fillStyle = '#fda4af';
                     ctx.fillRect(10, -44, 6, 30);
                 }
 
-                // 頭上血量點
                 for (let h = 0; h < e.maxHp; h++) {
                     ctx.fillStyle = h < e.hp ? '#fde047' : 'rgba(15,23,42,0.7)';
                     ctx.fillRect(-e.maxHp * 5 + h * 10, -70, 8, 5);
@@ -2511,9 +3125,42 @@
             if (!excaliburActive) return;
             const progress = 1 - excaliburTimer / EXCALIBUR_DURATION;
 
+            if (selectedChar === 'emilia') {
+                ctx.save();
+                const alpha = progress < 0.55 ? (progress / 0.55) * 0.9 : Math.max(0, 1 - (progress - 0.55) / 0.45);
+                ctx.globalAlpha = alpha;
+                const yMid = groundY - 48;
+                ctx.strokeStyle = '#c084fc';
+                ctx.lineWidth = 42 * (1 - progress * 0.45);
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(0, yMid - 120);
+                ctx.lineTo(width, yMid + 120);
+                ctx.moveTo(0, yMid + 120);
+                ctx.lineTo(width, yMid - 120);
+                ctx.stroke();
+
+                ctx.strokeStyle = '#f43f5e';
+                ctx.lineWidth = 18 * (1 - progress * 0.45);
+                ctx.beginPath();
+                ctx.moveTo(0, yMid - 120);
+                ctx.lineTo(width, yMid + 120);
+                ctx.moveTo(0, yMid + 120);
+                ctx.lineTo(width, yMid - 120);
+                ctx.stroke();
+
+                ctx.strokeStyle = '#fdf4ff';
+                ctx.lineWidth = 7;
+                ctx.beginPath();
+                ctx.moveTo(0, yMid);
+                ctx.lineTo(width, yMid);
+                ctx.stroke();
+                ctx.restore();
+                return;
+            }
+
             ctx.save();
             if (progress < 0.55) {
-                // 第一階段：高舉蓄力的沖天光柱
                 const chargeT = progress / 0.55;
                 const beamWidth = Math.sin(chargeT * Math.PI) * 240 + 60;
                 const beamGrad = ctx.createLinearGradient(centerX - beamWidth / 2, 0, centerX + beamWidth / 2, 0);
@@ -2525,14 +3172,12 @@
                 ctx.fillStyle = beamGrad;
                 ctx.fillRect(centerX - beamWidth / 2, -40, beamWidth, groundY + 40);
             } else {
-                // 第二階段：揮劍劈落，光柱橫掃全場
                 const slashT = (progress - 0.55) / 0.45;
                 const sweepAlpha = Math.max(0, 1 - slashT * 0.9);
                 const sweepH = (1 - slashT * 0.4) * 150 + 30;
                 const yCenter = groundY - 40;
                 ctx.globalAlpha = sweepAlpha;
 
-                // 橫向貫穿光刃
                 const hGrad = ctx.createLinearGradient(0, yCenter - sweepH / 2, 0, yCenter + sweepH / 2);
                 hGrad.addColorStop(0, 'rgba(251, 191, 36, 0)');
                 hGrad.addColorStop(0.3, 'rgba(253, 224, 71, 0.85)');
@@ -2542,7 +3187,6 @@
                 ctx.fillStyle = hGrad;
                 ctx.fillRect(0, yCenter - sweepH / 2, width, sweepH);
 
-                // 揮砍巨弧殘影
                 ctx.save();
                 ctx.translate(player.x, groundY - 38);
                 ctx.scale(player.facing, 1);
@@ -2576,6 +3220,18 @@
                 ctx.translate(s.x, s.y);
                 ctx.scale(s.dir, 1);
                 ctx.globalAlpha = alpha;
+                if (s.emilia) {
+                    ctx.strokeStyle = s.fever ? '#f43f5e' : '#c084fc';
+                    ctx.lineWidth = s.step === 3 ? 18 : 11;
+                    ctx.lineCap = 'round';
+                    ctx.beginPath();
+                    if (s.step === 1) ctx.arc(0, 0, 56, 0.9, -1.4, true);
+                    else if (s.step === 2) ctx.arc(0, 0, 62, -1.2, 1.0, false);
+                    else ctx.arc(0, 0, 74, -Math.PI, Math.PI, false);
+                    ctx.stroke();
+                    ctx.restore();
+                    continue;
+                }
                 ctx.strokeStyle = s.fever ? '#fde047' : '#38bdf8';
                 ctx.lineWidth = s.step === 3 ? 16 : 10;
                 ctx.lineCap = 'round';
@@ -2638,7 +3294,6 @@
 
             drawBackground();
 
-            // 殘影
             for (const ai of player.afterimages) {
                 ctx.save();
                 ctx.globalAlpha = ai.alpha * 0.5;
@@ -2680,6 +3335,8 @@
             resize();
             applyLanguage('zh');
             applyDifficulty('normal');
+            applyCharacter('kuroga');
+            drawCharacterPreviews();
             checkSavedGame();
             lastTime = performance.now();
             requestAnimationFrame(gameLoop);
