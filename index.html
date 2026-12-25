@@ -3,178 +3,187 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="黑牙無雙">
-    <meta name="theme-color" content="#0b0d14">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Cpath d='M50 18 L68 58 L50 82 L32 58 Z' fill='%2338bdf8'/%3E%3Ccircle cx='50' cy='52' r='10' fill='%23fde047'/%3E%3C/svg%3E">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#0f172a">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Cpath d='M16 14 L26 26 L16 30 Z' fill='%23e8c697'/%3E%3Cpath d='M48 14 L38 26 L48 30 Z' fill='%23e8c697'/%3E%3Crect x='18' y='22' width='28' height='22' rx='6' fill='%23f7d8b5'/%3E%3Crect x='28' y='20' width='8' height='14' fill='%234c1d95'/%3E%3Ccircle cx='26' cy='35' r='3' fill='%231e1b4b'/%3E%3Ccircle cx='38' cy='35' r='3' fill='%231e1b4b'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Cpath d='M16 14 L26 26 L16 30 Z' fill='%23e8c697'/%3E%3Cpath d='M48 14 L38 26 L48 30 Z' fill='%23e8c697'/%3E%3Crect x='18' y='22' width='28' height='22' rx='6' fill='%23f7d8b5'/%3E%3Crect x='28' y='20' width='8' height='14' fill='%234c1d95'/%3E%3Ccircle cx='26' cy='35' r='3' fill='%231e1b4b'/%3E%3Ccircle cx='38' cy='35' r='3' fill='%231e1b4b'/%3E%3C/svg%3E">
     <title>一劍雙極：黑牙無雙 (OFDP Mode)</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Noto+Sans+JP:wght@500;700;900&display=swap');
+
         * {
-            box-sizing: border-box;
             user-select: none;
             -webkit-user-select: none;
-            touch-action: none;
+            -webkit-touch-callout: none;
+            touch-action: manipulation;
         }
+
         html, body {
             margin: 0;
             padding: 0;
             width: 100%;
             height: 100%;
             overflow: hidden;
+            background: #090d16;
+            font-family: 'Noto Sans TC', 'Noto Sans JP', system-ui, sans-serif;
             overscroll-behavior: none;
-            -webkit-touch-callout: none;
-            -webkit-tap-highlight-color: transparent;
-            background-color: #0b0d14;
-            font-family: 'Noto Sans TC', sans-serif;
-            color: #fff;
         }
-        #hud {
-            padding-top: max(1rem, env(safe-area-inset-top));
-            padding-bottom: max(1rem, env(safe-area-inset-bottom));
-            padding-left: max(1rem, env(safe-area-inset-left));
-            padding-right: max(1rem, env(safe-area-inset-right));
-        }
+
         canvas {
             display: block;
             width: 100%;
             height: 100%;
         }
+
         .hud-glow {
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85), 0 0 18px rgba(251, 191, 36, 0.35);
+            text-shadow: 0 2px 12px rgba(251, 191, 36, 0.45);
         }
+
         .btn-musou {
-            background: linear-gradient(135deg, #f59e0b 0%, #d97706 50%, #b45309 100%);
-            box-shadow: 0 4px 20px rgba(245, 158, 11, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.4);
-            transition: transform 0.1s ease, filter 0.15s ease;
-        }
-        .btn-musou:hover {
-            filter: brightness(1.1);
+            background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 45%, #fde047 100%);
+            box-shadow: 0 6px 24px rgba(245, 158, 11, 0.45), inset 0 2px 0 rgba(255,255,255,0.65);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
         }
         .btn-musou:active {
-            transform: scale(0.96);
+            transform: scale(0.95) translateY(2px);
+            box-shadow: 0 2px 10px rgba(245, 158, 11, 0.4);
         }
-        .btn-side {
-            background: rgba(15, 23, 42, 0.55);
-            border: 2px solid rgba(255, 255, 255, 0.18);
-            backdrop-filter: blur(4px);
-            transition: transform 0.06s ease, background 0.08s ease;
+
+        .btn-strike {
+            backdrop-filter: blur(8px);
+            transition: transform 0.08s ease, background-color 0.08s ease, box-shadow 0.08s ease;
         }
-        .btn-side:active, .btn-side.pressed {
-            transform: scale(0.92);
-            background: rgba(56, 189, 248, 0.35);
-            border-color: rgba(56, 189, 248, 0.9);
+        .btn-strike:active {
+            transform: scale(0.94);
         }
-        .btn-side-right:active, .btn-side-right.pressed {
-            background: rgba(251, 191, 36, 0.35);
-            border-color: rgba(251, 191, 36, 0.9);
-        }
-        @keyframes pulseFever {
-            0%, 100% { filter: brightness(1) drop-shadow(0 0 6px rgba(249, 115, 22, 0.8)); }
-            50% { filter: brightness(1.3) drop-shadow(0 0 16px rgba(253, 224, 71, 1)); }
+
+        @keyframes feverPulse {
+            0%, 100% { filter: brightness(1); box-shadow: 0 0 12px rgba(249, 115, 22, 0.7); }
+            50% { filter: brightness(1.3); box-shadow: 0 0 24px rgba(253, 224, 71, 0.95); }
         }
         .fever-bar-active {
-            animation: pulseFever 0.45s infinite ease-in-out;
+            animation: feverPulse 0.45s ease-in-out infinite;
+        }
+
+        .safe-top {
+            padding-top: max(12px, env(safe-area-inset-top));
+        }
+        .safe-bottom {
+            padding-bottom: max(14px, env(safe-area-inset-bottom));
         }
     </style>
 </head>
-<body class="relative w-full h-full">
+<body class="bg-slate-950 text-white relative">
 
     <!-- 遊戲主畫布 -->
     <canvas id="gameCanvas"></canvas>
 
-    <!-- HUD 資訊層 -->
-    <div id="hud" class="pointer-events-none absolute inset-0 flex flex-col justify-between p-4 sm:p-6">
-        <!-- 上方狀態列 -->
-        <div class="flex items-start justify-between gap-2 w-full">
-            <!-- 左上：波次、血量、鬥氣能量條 -->
-            <div class="flex flex-col gap-2 w-48 sm:w-64">
-                <div class="flex items-center justify-between">
-                    <span id="waveText" class="text-sm sm:text-base font-black tracking-wider text-amber-300 hud-glow">波次 1</span>
-                    <span id="waveProgressText" class="text-xs sm:text-sm font-bold text-slate-300 hud-glow">0 / 15</span>
+    <!-- 頂部 HUD -->
+    <div id="hud" class="pointer-events-none fixed inset-x-0 top-0 z-10 px-3 sm:px-6 safe-top">
+        <div class="max-w-6xl mx-auto flex items-start justify-between gap-2">
+            <!-- 左上：波次、血量、經驗條、鬥氣條 -->
+            <div class="flex flex-col gap-1.5 min-w-[160px] sm:min-w-[230px]">
+                <div class="flex items-center gap-2">
+                    <span id="waveText" class="text-xs sm:text-sm font-black tracking-wider text-amber-300 hud-glow">波次 1</span>
+                    <span id="waveProgressText" class="text-[11px] font-bold text-slate-300">0 / 21</span>
                 </div>
-                <!-- 血量心心 -->
-                <div id="hpContainer" class="flex items-center gap-1.5 h-6"></div>
-
-                <!-- 鬥氣能量條 (Fever Time) -->
-                <div class="mt-1">
-                    <div class="flex items-center justify-between text-[11px] sm:text-xs font-black tracking-wider mb-0.5">
-                        <span id="feverLabel" class="text-orange-300 hud-glow">鬥氣值</span>
-                        <span id="feverPctText" class="text-amber-200 hud-glow">0%</span>
-                    </div>
-                    <div class="w-full h-3 bg-slate-900/80 rounded-full overflow-hidden border border-orange-400/40 shadow-inner">
-                        <div id="feverBarFill" class="h-full w-0 bg-gradient-to-r from-orange-600 via-amber-500 to-yellow-300 transition-all duration-100 rounded-full"></div>
-                    </div>
+                <div class="w-full h-1.5 bg-slate-800/80 rounded-full overflow-hidden border border-white/10">
+                    <div id="waveBarFill" class="h-full bg-gradient-to-r from-sky-400 to-amber-300 transition-all duration-150" style="width: 0%"></div>
+                </div>
+                <!-- 血量 -->
+                <div id="hpContainer" class="flex items-center gap-1 mt-0.5"></div>
+                <!-- 經驗條 -->
+                <div class="flex items-center justify-between text-[10px] sm:text-[11px] font-black mt-0.5">
+                    <span id="levelText" class="text-emerald-300">LV.1</span>
+                    <span id="expText" class="text-emerald-200/80">0 / 80</span>
+                </div>
+                <div class="w-full h-2 bg-slate-800/90 rounded-full overflow-hidden border border-emerald-400/30">
+                    <div id="expBarFill" class="h-full bg-gradient-to-r from-emerald-500 to-lime-300 transition-all duration-150" style="width: 0%"></div>
+                </div>
+                <!-- 鬥氣條 -->
+                <div class="flex items-center justify-between text-[10px] sm:text-[11px] font-black mt-0.5">
+                    <span id="feverLabel" class="text-orange-300 hud-glow">鬥氣值</span>
+                    <span id="feverPctText" class="text-amber-200">0%</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-800/90 rounded-full overflow-hidden border border-orange-400/40">
+                    <div id="feverBarFill" class="h-full bg-gradient-to-r from-orange-500 via-amber-400 to-yellow-300 transition-all duration-100" style="width: 0%"></div>
                 </div>
             </div>
 
             <!-- 中上：分數與擊破數 -->
-            <div class="flex flex-col items-center">
-                <div class="text-xs font-bold tracking-widest text-slate-400 uppercase">SCORE</div>
-                <div id="scoreText" class="text-2xl sm:text-4xl font-black text-white hud-glow leading-none">0</div>
-                <div class="mt-1 text-xs sm:text-sm font-bold text-amber-300 hud-glow">
+            <div class="text-center flex flex-col items-center">
+                <div id="scoreText" class="text-2xl sm:text-4xl font-black tracking-wider text-white hud-glow leading-none">0</div>
+                <div class="text-[11px] sm:text-xs font-bold text-amber-300/90 mt-1">
                     擊破 <span id="koText">0</span>
+                </div>
+                <div id="comboBox" class="hidden mt-1 px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-200 text-xs sm:text-sm font-black">
+                    <span id="comboCount">0</span> <span id="comboRank">一閃</span>
                 </div>
             </div>
 
-            <!-- 右上：音效與重新開始 -->
-            <div class="pointer-events-auto flex items-center gap-2">
-                <button id="muteBtn" class="px-3 py-1.5 rounded-full bg-slate-900/70 border border-white/20 text-xs sm:text-sm font-bold text-slate-200 hover:bg-slate-800">
+            <!-- 右上：音效與重來按鈕 -->
+            <div class="pointer-events-auto flex items-center gap-1.5 sm:gap-2">
+                <button id="muteBtn" class="px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl bg-slate-900/75 hover:bg-slate-800 border border-white/15 text-[11px] sm:text-xs font-bold text-slate-200 cursor-pointer">
                     🔊 音效
                 </button>
-                <button id="restartBtnTop" class="px-3 py-1.5 rounded-full bg-slate-900/70 border border-white/20 text-xs sm:text-sm font-bold text-amber-300 hover:bg-slate-800">
+                <button id="restartBtnTop" class="px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl bg-slate-900/75 hover:bg-slate-800 border border-white/15 text-[11px] sm:text-xs font-bold text-amber-200 cursor-pointer">
                     ↻ 重來
                 </button>
             </div>
         </div>
+    </div>
 
-        <!-- 畫面中央：連擊與稱號 -->
-        <div id="comboBox" class="self-end mr-2 sm:mr-8 -mt-12 flex flex-col items-end opacity-0 transition-opacity duration-150">
-            <div class="flex items-baseline gap-1">
-                <span id="comboNum" class="text-5xl sm:text-7xl font-black italic text-transparent bg-clip-text bg-gradient-to-b from-yellow-200 via-amber-400 to-orange-600 drop-shadow-[0_4px_12px_rgba(0,0,0,0.9)]">0</span>
-                <span class="text-lg sm:text-2xl font-black italic text-amber-300">COMBO</span>
+    <!-- 中央提示橫幅 -->
+    <div id="bannerContainer" class="pointer-events-none fixed inset-x-0 top-24 sm:top-28 flex justify-center z-10 px-4">
+        <div id="bannerText" class="opacity-0 scale-90 transition-all duration-200 px-5 py-2 rounded-2xl bg-slate-950/75 border border-amber-400/50 text-lg sm:text-2xl font-black tracking-wider shadow-2xl"></div>
+    </div>
+
+    <!-- 底部：左右雙鍵操作區 -->
+    <div class="fixed inset-x-0 bottom-0 z-10 px-4 sm:px-8 safe-bottom pointer-events-none">
+        <div class="max-w-3xl mx-auto flex flex-col items-center gap-2">
+            <div id="modeHintText" class="text-[11px] sm:text-xs font-bold text-slate-300/90 text-center bg-slate-950/55 px-3 py-1 rounded-full border border-white/10">
+                三段連擊：上斬 → 下斬 → 突刺 ｜ 集滿鬥氣爆發全螢幕拳擊無雙！
             </div>
-            <span id="comboRank" class="text-sm sm:text-lg font-black tracking-widest text-sky-300 hud-glow">一閃</span>
-        </div>
-
-        <!-- 下方：觸控雙鍵操作提示（行動裝置與滑鼠玩家皆可使用） -->
-        <div class="flex items-end justify-between w-full pb-2 sm:pb-4 px-2 sm:px-8">
-            <button id="leftBtn" class="pointer-events-auto btn-side rounded-2xl w-24 h-20 sm:w-32 sm:h-24 flex flex-col items-center justify-center gap-1">
-                <span class="text-2xl sm:text-3xl font-black text-sky-300">◀</span>
-                <span class="text-[11px] sm:text-xs font-bold text-slate-200 tracking-wider">A / ← 左斬</span>
-            </button>
-
-            <div class="hidden sm:flex flex-col items-center text-center mb-2">
-                <span id="modeHintText" class="text-xs font-bold tracking-widest text-slate-300/80 bg-slate-900/50 px-4 py-1.5 rounded-full border border-white/10">
-                    三段連擊：上斬 → 下斬 → 突刺 ｜ 集滿鬥氣爆發全螢幕拳擊無雙！
-                </span>
+            <div class="w-full flex items-center justify-between gap-4 sm:gap-10 pointer-events-auto">
+                <button id="leftBtn" class="btn-strike flex-1 py-4 sm:py-5 rounded-2xl bg-sky-500/20 hover:bg-sky-500/30 border-2 border-sky-400/60 text-sky-200 flex items-center justify-center gap-2 shadow-lg cursor-pointer">
+                    <span class="text-xl sm:text-2xl">◀</span>
+                    <span class="text-sm sm:text-lg font-black tracking-widest">A / ← 左斬</span>
+                </button>
+                <button id="rightBtn" class="btn-strike flex-1 py-4 sm:py-5 rounded-2xl bg-amber-500/20 hover:bg-amber-500/30 border-2 border-amber-400/60 text-amber-200 flex items-center justify-center gap-2 shadow-lg cursor-pointer">
+                    <span class="text-xl sm:text-2xl">▶</span>
+                    <span class="text-sm sm:text-lg font-black tracking-widest">D / → 右斬</span>
+                </button>
             </div>
-
-            <button id="rightBtn" class="pointer-events-auto btn-side btn-side-right rounded-2xl w-24 h-20 sm:w-32 sm:h-24 flex flex-col items-center justify-center gap-1">
-                <span class="text-2xl sm:text-3xl font-black text-amber-300">▶</span>
-                <span class="text-[11px] sm:text-xs font-bold text-slate-200 tracking-wider">D / → 右斬</span>
-            </button>
         </div>
     </div>
 
     <!-- 開始畫面遮罩 -->
-    <div id="startOverlay" class="absolute inset-0 bg-slate-950/75 backdrop-blur-sm flex flex-col items-center justify-center p-6 z-20">
+    <div id="startOverlay" class="absolute inset-0 bg-slate-950/75 backdrop-blur-sm flex flex-col items-center justify-center p-5 z-20">
         <div class="max-w-md w-full bg-slate-900/90 border border-amber-400/30 rounded-3xl p-6 sm:p-8 text-center shadow-2xl">
+            <!-- 語言切換按鈕 -->
+            <div class="flex items-center justify-center gap-2 mb-4">
+                <button id="langZhBtn" class="px-4 py-1.5 rounded-full text-xs font-black tracking-wider border transition-all cursor-pointer bg-amber-400 text-slate-950 border-amber-300 shadow-[0_0_12px_rgba(251,191,36,0.4)]">
+                    中文
+                </button>
+                <button id="langJaBtn" class="px-4 py-1.5 rounded-full text-xs font-black tracking-wider border transition-all cursor-pointer bg-slate-800/80 text-slate-300 border-white/15 hover:bg-slate-700">
+                    日本語
+                </button>
+            </div>
             <div class="inline-block px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-black tracking-widest mb-3">
                 ONE FINGER DEATH PUNCH MODE
             </div>
-            <h1 class="text-3xl sm:text-4xl font-black text-white tracking-wide mb-2 hud-glow">
+            <h1 id="startTitleEl" class="text-3xl sm:text-4xl font-black text-white tracking-wide mb-2 hud-glow">
                 一劍雙極：<span class="text-amber-400">黑牙無雙</span>
             </h1>
-            <p class="text-sm text-slate-300 mb-6 leading-relaxed">
+            <p id="startDescEl" class="text-sm text-slate-300 mb-6 leading-relaxed">
                 操作左右雙鍵 <strong class="text-sky-300">A / ←</strong> 與 <strong class="text-amber-300">D / →</strong> 斬殺兩側湧來的雜兵！<br>
                 連續命中觸發 <strong class="text-white">上斬 → 下斬 → 突刺</strong> 三連擊，<br>
                 集滿鬥氣爆發 <strong class="text-orange-400">15 秒全螢幕覺醒拳擊</strong>！
             </p>
-            <div class="grid grid-cols-2 gap-2 text-left text-xs text-slate-300 bg-slate-950/60 p-3.5 rounded-2xl mb-6 border border-white/10">
+            <div id="enemyLegendEl" class="grid grid-cols-2 gap-2 text-left text-xs text-slate-300 bg-slate-950/60 p-3.5 rounded-2xl mb-6 border border-white/10">
                 <div><span class="inline-block w-2.5 h-2.5 rounded-sm bg-slate-400 mr-1.5"></span>灰衣兵：1 擊必殺</div>
                 <div><span class="inline-block w-2.5 h-2.5 rounded-sm bg-sky-400 mr-1.5"></span>藍甲兵：2 擊（會翻越換邊）</div>
                 <div><span class="inline-block w-2.5 h-2.5 rounded-sm bg-rose-500 mr-1.5"></span>紅盾兵：3 擊重裝</div>
@@ -189,23 +198,23 @@
     <!-- 遊戲結束遮罩 -->
     <div id="gameOverOverlay" class="hidden absolute inset-0 bg-slate-950/80 backdrop-blur-sm flex flex-col items-center justify-center p-6 z-20">
         <div class="max-w-sm w-full bg-slate-900/95 border border-rose-500/40 rounded-3xl p-6 sm:p-8 text-center shadow-2xl">
-            <h2 class="text-3xl font-black text-rose-400 tracking-wider mb-1">力竭倒下</h2>
-            <p class="text-xs text-slate-400 mb-6">這場無雙斬殺非常精彩！</p>
+            <h2 id="gameOverTitleEl" class="text-3xl font-black text-rose-400 tracking-wider mb-1">力竭倒下</h2>
+            <p id="gameOverSubEl" class="text-xs text-slate-400 mb-6">這場無雙斬殺非常精彩！</p>
             <div class="grid grid-cols-2 gap-3 mb-6">
                 <div class="bg-slate-950/70 rounded-2xl p-3 border border-white/10">
-                    <div class="text-[11px] text-slate-400 font-bold">最終分數</div>
+                    <div id="labelFinalScore" class="text-[11px] text-slate-400 font-bold">最終分數</div>
                     <div id="finalScore" class="text-2xl font-black text-white">0</div>
                 </div>
                 <div class="bg-slate-950/70 rounded-2xl p-3 border border-white/10">
-                    <div class="text-[11px] text-slate-400 font-bold">擊破總數</div>
+                    <div id="labelFinalKO" class="text-[11px] text-slate-400 font-bold">擊破總數</div>
                     <div id="finalKO" class="text-2xl font-black text-amber-300">0</div>
                 </div>
                 <div class="bg-slate-950/70 rounded-2xl p-3 border border-white/10">
-                    <div class="text-[11px] text-slate-400 font-bold">最高連擊</div>
+                    <div id="labelFinalMaxCombo" class="text-[11px] text-slate-400 font-bold">最高連擊</div>
                     <div id="finalMaxCombo" class="text-2xl font-black text-sky-300">0</div>
                 </div>
                 <div class="bg-slate-950/70 rounded-2xl p-3 border border-white/10">
-                    <div class="text-[11px] text-slate-400 font-bold">抵達波次</div>
+                    <div id="labelFinalWave" class="text-[11px] text-slate-400 font-bold">抵達波次</div>
                     <div id="finalWave" class="text-2xl font-black text-purple-300">1</div>
                 </div>
             </div>
@@ -215,69 +224,204 @@
         </div>
     </div>
 
+    <!-- 升級三選一增益遮罩 -->
+    <div id="levelUpOverlay" class="hidden absolute inset-0 bg-slate-950/80 backdrop-blur-sm flex flex-col items-center justify-center p-4 sm:p-6 z-30">
+        <div class="max-w-2xl w-full text-center">
+            <div class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-xs font-black tracking-widest mb-2">
+                LEVEL UP!
+            </div>
+            <h2 id="levelUpTitleEl" class="text-2xl sm:text-4xl font-black text-white tracking-wider mb-2 hud-glow">
+                升級！選擇一項<span class="text-emerald-400">局內增益</span>
+            </h2>
+            <p id="levelUpSubEl" class="text-xs sm:text-sm text-slate-300 mb-6">點擊卡片立即強化黑牙並繼續戰鬥</p>
+            <div id="buffChoicesContainer" class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4"></div>
+        </div>
+    </div>
+
     <script>
         // ============================================================
-        // 1. 畫布與環境初始化
+        // 1. 畫布與 DOM 初始化
         // ============================================================
         const canvas = document.getElementById('gameCanvas');
         const ctx = canvas.getContext('2d');
 
-        let width = window.innerWidth;
-        let height = window.innerHeight;
-        let centerX = width / 2;
-        let groundY = height * 0.72;
-        let strikeRange = Math.min(280, width * 0.34);
-
-        function resizeCanvas() {
-            const dpr = window.devicePixelRatio || 1;
-            width = window.innerWidth;
-            height = window.innerHeight;
-            canvas.width = Math.floor(width * dpr);
-            canvas.height = Math.floor(height * dpr);
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            centerX = width / 2;
-            groundY = height * 0.72;
-            strikeRange = Math.min(290, Math.max(150, width * 0.34));
-        }
-        window.addEventListener('resize', resizeCanvas);
-        resizeCanvas();
-
-        // ============================================================
-        // 2. HUD DOM 參照
-        // ============================================================
         const waveTextEl = document.getElementById('waveText');
         const waveProgressTextEl = document.getElementById('waveProgressText');
+        const waveBarFillEl = document.getElementById('waveBarFill');
         const hpContainerEl = document.getElementById('hpContainer');
+        const levelTextEl = document.getElementById('levelText');
+        const expTextEl = document.getElementById('expText');
+        const expBarFillEl = document.getElementById('expBarFill');
         const feverLabelEl = document.getElementById('feverLabel');
         const feverPctTextEl = document.getElementById('feverPctText');
         const feverBarFillEl = document.getElementById('feverBarFill');
         const scoreTextEl = document.getElementById('scoreText');
         const koTextEl = document.getElementById('koText');
         const comboBoxEl = document.getElementById('comboBox');
-        const comboNumEl = document.getElementById('comboNum');
+        const comboCountEl = document.getElementById('comboCount');
         const comboRankEl = document.getElementById('comboRank');
         const modeHintTextEl = document.getElementById('modeHintText');
+        const bannerTextEl = document.getElementById('bannerText');
+
         const startOverlay = document.getElementById('startOverlay');
         const gameOverOverlay = document.getElementById('gameOverOverlay');
+        const levelUpOverlay = document.getElementById('levelUpOverlay');
+        const buffChoicesContainer = document.getElementById('buffChoicesContainer');
+
         const startBtn = document.getElementById('startBtn');
         const restartBtn = document.getElementById('restartBtn');
         const restartBtnTop = document.getElementById('restartBtnTop');
         const muteBtn = document.getElementById('muteBtn');
         const leftBtn = document.getElementById('leftBtn');
         const rightBtn = document.getElementById('rightBtn');
+        const langZhBtn = document.getElementById('langZhBtn');
+        const langJaBtn = document.getElementById('langJaBtn');
 
         // ============================================================
-        // 3. Web Audio 合成音效系統
+        // 2. 多國語言字典 (中文 / 日本語)
         // ============================================================
-        let audioCtx = null;
+        let currentLang = 'zh';
+        const I18N = {
+            zh: {
+                docTitle: '一劍雙極：黑牙無雙 (OFDP Mode)',
+                wave: (w) => `波次 ${w}`,
+                koLabel: '擊破',
+                feverLabel: '鬥氣值',
+                feverActiveLabel: (t) => `鬥氣覺醒 ${t}s`,
+                feverActiveText: '全螢幕拳擊！',
+                hintNormal: '三段連擊：上斬 → 下斬 → 突刺 ｜ 集滿鬥氣爆發全螢幕拳擊無雙！',
+                hintFever: '🔥 FEVER TIME！全螢幕攻擊距離・刺拳 → 上鉤拳 → 雙倍下鉤拳！',
+                leftBtnText: 'A / ← 左斬',
+                rightBtnText: 'D / → 右斬',
+                muteOn: '🔊 音效',
+                muteOff: '🔇 靜音',
+                restartTop: '↻ 重來',
+                startTitle: '一劍雙極：<span class="text-amber-400">黑牙無雙</span>',
+                startDesc: '操作左右雙鍵 <strong class="text-sky-300">A / ←</strong> 與 <strong class="text-amber-300">D / →</strong> 斬殺兩側湧來的雜兵！<br>連續命中觸發 <strong class="text-white">上斬 → 下斬 → 突刺</strong> 三連擊，<br>集滿鬥氣爆發 <strong class="text-orange-400">15 秒全螢幕覺醒拳擊</strong>！',
+                legend: [
+                    '灰衣兵：1 擊必殺',
+                    '藍甲兵：2 擊（會翻越換邊）',
+                    '紅盾兵：3 擊重裝',
+                    '紫影兵：高速突進'
+                ],
+                startBtn: '拔劍開斬！',
+                gameOverTitle: '力竭倒下',
+                gameOverSub: '這場無雙斬殺非常精彩！',
+                finalScore: '最終分數',
+                finalKO: '擊破總數',
+                finalMaxCombo: '最高連擊',
+                finalWave: '抵達波次',
+                restartBtn: '再戰一場！',
+                levelUpTitle: '升級！選擇一項<span class="text-emerald-400">局內增益</span>',
+                levelUpSub: '點擊卡片立即強化黑牙並繼續戰鬥',
+                bannerWaveStart: (w) => `波次 ${w} 開始！`,
+                bannerWaveNext: (w) => `波次 ${w}！`,
+                bannerBuff: (t) => `獲得：${t}`,
+                bannerFever: '🔥 鬥氣覺醒！全螢幕拳擊無雙！',
+                bannerFeverEnd: '鬥氣消散',
+                floatMiss: '揮空！',
+                floatPunch3: '下鉤拳・破甲！',
+                floatFlip: '換位！',
+                floatShield: (hp) => `護盾 ${hp}`,
+                ranks: ['一閃', '連擊', '疾風怒濤', '鬼神連斬', '黑牙亂舞', '破軍無雙']
+            },
+            ja: {
+                docTitle: '一剣双極：黒牙無双 (OFDP Mode)',
+                wave: (w) => `WAVE ${w}`,
+                koLabel: '撃破',
+                feverLabel: '闘気ゲージ',
+                feverActiveLabel: (t) => `闘気覚醒 ${t}s`,
+                feverActiveText: '全画面拳撃！',
+                hintNormal: '3連撃：斬り上げ → 斬り下ろし → 突き ｜ 闘気満タンで全画面無双！',
+                hintFever: '🔥 FEVER TIME！全画面攻撃・ジャブ → アッパー → 2倍フック！',
+                leftBtnText: 'A / ← 左斬',
+                rightBtnText: 'D / → 右斬',
+                muteOn: '🔊 効果音',
+                muteOff: '🔇 消音',
+                restartTop: '↻ やり直し',
+                startTitle: '一剣双極：<span class="text-amber-400">黒牙無双</span>',
+                startDesc: '左右キー <strong class="text-sky-300">A / ←</strong> と <strong class="text-amber-300">D / →</strong> で迫り来る敵を斬り伏せろ！<br>連続命中で <strong class="text-white">斬り上げ → 斬り下ろし → 突き</strong> の3連撃、<br>闘気満タンで <strong class="text-orange-400">15秒間・全画面覚醒拳撃</strong>！',
+                legend: [
+                    '灰兵：1撃で撃破',
+                    '青鎧兵：2撃（回り込み）',
+                    '紅盾兵：3撃・重装',
+                    '紫影兵：高速突進'
+                ],
+                startBtn: '抜刀・開戦！',
+                gameOverTitle: '力尽きた…',
+                gameOverSub: '見事な無双の戦いだった！',
+                finalScore: '最終スコア',
+                finalKO: '総撃破数',
+                finalMaxCombo: '最大コンボ',
+                finalWave: '到達ウェーブ',
+                restartBtn: 'もう一度戦う！',
+                levelUpTitle: 'レベルアップ！<span class="text-emerald-400">強化を1つ選択</span>',
+                levelUpSub: 'カードをタップして黒牙を強化し戦闘続行',
+                bannerWaveStart: (w) => `WAVE ${w} 開始！`,
+                bannerWaveNext: (w) => `WAVE ${w}！`,
+                bannerBuff: (t) => `獲得：${t}`,
+                bannerFever: '🔥 闘気覚醒！全画面拳撃無双！',
+                bannerFeverEnd: '闘気が消えた',
+                floatMiss: '空振り！',
+                floatPunch3: '剛腕フック・破甲！',
+                floatFlip: '回り込み！',
+                floatShield: (hp) => `盾 ${hp}`,
+                ranks: ['一閃', '連撃', '疾風怒濤', '鬼神連斬', '黒牙乱舞', '破軍無双']
+            }
+        };
+
         let isMuted = false;
 
-        function initAudio() {
-            if (!audioCtx) {
-                const AudioContext = window.AudioContext || window.webkitAudioContext;
-                if (AudioContext) audioCtx = new AudioContext();
+        function applyLanguage(lang) {
+            currentLang = lang;
+            const t = I18N[lang];
+            document.title = t.docTitle;
+
+            if (lang === 'zh') {
+                langZhBtn.className = 'px-4 py-1.5 rounded-full text-xs font-black tracking-wider border transition-all cursor-pointer bg-amber-400 text-slate-950 border-amber-300 shadow-[0_0_12px_rgba(251,191,36,0.4)]';
+                langJaBtn.className = 'px-4 py-1.5 rounded-full text-xs font-black tracking-wider border transition-all cursor-pointer bg-slate-800/80 text-slate-300 border-white/15 hover:bg-slate-700';
+            } else {
+                langJaBtn.className = 'px-4 py-1.5 rounded-full text-xs font-black tracking-wider border transition-all cursor-pointer bg-amber-400 text-slate-950 border-amber-300 shadow-[0_0_12px_rgba(251,191,36,0.4)]';
+                langZhBtn.className = 'px-4 py-1.5 rounded-full text-xs font-black tracking-wider border transition-all cursor-pointer bg-slate-800/80 text-slate-300 border-white/15 hover:bg-slate-700';
             }
-            if (audioCtx && audioCtx.state === 'suspended') {
+
+            document.getElementById('startTitleEl').innerHTML = t.startTitle;
+            document.getElementById('startDescEl').innerHTML = t.startDesc;
+            document.getElementById('enemyLegendEl').innerHTML = `
+                <div><span class="inline-block w-2.5 h-2.5 rounded-sm bg-slate-400 mr-1.5"></span>${t.legend[0]}</div>
+                <div><span class="inline-block w-2.5 h-2.5 rounded-sm bg-sky-400 mr-1.5"></span>${t.legend[1]}</div>
+                <div><span class="inline-block w-2.5 h-2.5 rounded-sm bg-rose-500 mr-1.5"></span>${t.legend[2]}</div>
+                <div><span class="inline-block w-2.5 h-2.5 rounded-sm bg-purple-400 mr-1.5"></span>${t.legend[3]}</div>
+            `;
+            startBtn.textContent = t.startBtn;
+            document.getElementById('gameOverTitleEl').textContent = t.gameOverTitle;
+            document.getElementById('gameOverSubEl').textContent = t.gameOverSub;
+            document.getElementById('labelFinalScore').textContent = t.finalScore;
+            document.getElementById('labelFinalKO').textContent = t.finalKO;
+            document.getElementById('labelFinalMaxCombo').textContent = t.finalMaxCombo;
+            document.getElementById('labelFinalWave').textContent = t.finalWave;
+            restartBtn.textContent = t.restartBtn;
+            document.getElementById('levelUpTitleEl').innerHTML = t.levelUpTitle;
+            document.getElementById('levelUpSubEl').textContent = t.levelUpSub;
+            restartBtnTop.textContent = t.restartTop;
+            muteBtn.textContent = isMuted ? t.muteOff : t.muteOn;
+            leftBtn.querySelectorAll('span')[1].textContent = t.leftBtnText;
+            rightBtn.querySelectorAll('span')[1].textContent = t.rightBtnText;
+            updateHUD();
+        }
+
+        langZhBtn.addEventListener('click', () => applyLanguage('zh'));
+        langJaBtn.addEventListener('click', () => applyLanguage('ja'));
+
+        // ============================================================
+        // 3. 合成音效引擎 (Web Audio API)
+        // ============================================================
+        let audioCtx = null;
+        function ensureAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
                 audioCtx.resume();
             }
         }
@@ -285,137 +429,157 @@
         function playSound(type) {
             if (isMuted || !audioCtx) return;
             const now = audioCtx.currentTime;
-            try {
-                if (type === 'slash' || type === 'punch') {
-                    const osc = audioCtx.createOscillator();
-                    const gain = audioCtx.createGain();
-                    osc.type = type === 'punch' ? 'triangle' : 'sawtooth';
-                    const startFreq = type === 'punch' ? 240 : 420;
-                    osc.frequency.setValueAtTime(startFreq + Math.random() * 80, now);
-                    osc.frequency.exponentialRampToValueAtTime(55, now + 0.11);
-                    gain.gain.setValueAtTime(0.16, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
-                    osc.connect(gain);
-                    gain.connect(audioCtx.destination);
-                    osc.start(now);
-                    osc.stop(now + 0.12);
-                } else if (type === 'hit' || type === 'heavy') {
-                    const osc = audioCtx.createOscillator();
-                    const gain = audioCtx.createGain();
-                    osc.type = 'square';
-                    osc.frequency.setValueAtTime(type === 'heavy' ? 140 : 190, now);
-                    osc.frequency.exponentialRampToValueAtTime(38, now + (type === 'heavy' ? 0.18 : 0.1));
-                    gain.gain.setValueAtTime(type === 'heavy' ? 0.25 : 0.18, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + (type === 'heavy' ? 0.19 : 0.11));
-                    osc.connect(gain);
-                    gain.connect(audioCtx.destination);
-                    osc.start(now);
-                    osc.stop(now + (type === 'heavy' ? 0.2 : 0.12));
-                } else if (type === 'miss') {
-                    const osc = audioCtx.createOscillator();
-                    const gain = audioCtx.createGain();
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(160, now);
-                    osc.frequency.linearRampToValueAtTime(90, now + 0.09);
-                    gain.gain.setValueAtTime(0.12, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
-                    osc.connect(gain);
-                    gain.connect(audioCtx.destination);
-                    osc.start(now);
-                    osc.stop(now + 0.1);
-                } else if (type === 'fever') {
-                    const freqs = [261.6, 329.6, 392.0, 523.2];
-                    freqs.forEach((f, idx) => {
-                        const osc = audioCtx.createOscillator();
-                        const gain = audioCtx.createGain();
-                        osc.type = 'sawtooth';
-                        osc.frequency.setValueAtTime(f, now + idx * 0.05);
-                        osc.frequency.exponentialRampToValueAtTime(f * 1.5, now + idx * 0.05 + 0.28);
-                        gain.gain.setValueAtTime(0.11, now + idx * 0.05);
-                        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.05 + 0.35);
-                        osc.connect(gain);
-                        gain.connect(audioCtx.destination);
-                        osc.start(now + idx * 0.05);
-                        osc.stop(now + idx * 0.05 + 0.36);
-                    });
-                } else if (type === 'hurt') {
-                    const osc = audioCtx.createOscillator();
-                    const gain = audioCtx.createGain();
-                    osc.type = 'sawtooth';
-                    osc.frequency.setValueAtTime(120, now);
-                    osc.frequency.linearRampToValueAtTime(45, now + 0.22);
-                    gain.gain.setValueAtTime(0.24, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
-                    osc.connect(gain);
-                    gain.connect(audioCtx.destination);
-                    osc.start(now);
-                    osc.stop(now + 0.25);
-                }
-            } catch (err) {
-                // 忽略音效異常
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            if (type === 'slash1' || type === 'slash2') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(type === 'slash1' ? 320 : 240, now);
+                osc.frequency.exponentialRampToValueAtTime(70, now + 0.12);
+                gain.gain.setValueAtTime(0.16, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+                osc.start(now);
+                osc.stop(now + 0.13);
+            } else if (type === 'thrust') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(560, now);
+                osc.frequency.exponentialRampToValueAtTime(90, now + 0.16);
+                gain.gain.setValueAtTime(0.22, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+                osc.start(now);
+                osc.stop(now + 0.17);
+            } else if (type === 'punch') {
+                osc.type = 'square';
+                osc.frequency.setValueAtTime(190, now);
+                osc.frequency.exponentialRampToValueAtTime(45, now + 0.11);
+                gain.gain.setValueAtTime(0.22, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+                osc.start(now);
+                osc.stop(now + 0.12);
+            } else if (type === 'kill') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(420, now);
+                osc.frequency.exponentialRampToValueAtTime(160, now + 0.08);
+                gain.gain.setValueAtTime(0.12, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+                osc.start(now);
+                osc.stop(now + 0.1);
+            } else if (type === 'miss') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(140, now);
+                osc.frequency.exponentialRampToValueAtTime(60, now + 0.15);
+                gain.gain.setValueAtTime(0.12, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+                osc.start(now);
+                osc.stop(now + 0.16);
+            } else if (type === 'hurt') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(160, now);
+                osc.frequency.linearRampToValueAtTime(55, now + 0.25);
+                gain.gain.setValueAtTime(0.25, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+                osc.start(now);
+                osc.stop(now + 0.26);
+            } else if (type === 'fever') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(300, now);
+                osc.frequency.exponentialRampToValueAtTime(900, now + 0.35);
+                gain.gain.setValueAtTime(0.2, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+                osc.start(now);
+                osc.stop(now + 0.4);
             }
         }
 
         muteBtn.addEventListener('click', () => {
             isMuted = !isMuted;
-            muteBtn.textContent = isMuted ? '🔇 靜音' : '🔊 音效';
+            muteBtn.textContent = isMuted ? I18N[currentLang].muteOff : I18N[currentLang].muteOn;
         });
 
         // ============================================================
-        // 4. 遊戲狀態與變數
+        // 4. 視窗大小與座標系統
         // ============================================================
-        let gameState = 'start'; // 'start' | 'playing' | 'gameover'
-        let lastTime = 0;
-        let globalTime = 0;
+        let width = window.innerWidth;
+        let height = window.innerHeight;
+        let centerX = width / 2;
+        let groundY = height * 0.68;
+        let strikeRange = Math.min(260, width * 0.36);
 
-        // 玩家（黑牙）
-        const player = {
-            x: centerX,
-            y: groundY,
-            dir: 1, // 1: 右, -1: 左
-            hp: 5,
-            maxHp: 5,
-            invulnTimer: 0,
-            whiffTimer: 0,
-            attackAnimTimer: 0,
-            attackDuration: 0.18,
-            // 三段式連擊循環: 0=待命, 1=上斬/直拳, 2=下斬/勾拳, 3=突刺/重拳
-            comboStep: 0,
-            comboResetTimer: 0,
-            holdRaisedPose: false
-        };
+        function resize() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = Math.floor(width * dpr);
+            canvas.height = Math.floor(height * dpr);
+            canvas.style.width = width + 'px';
+            canvas.style.height = height + 'px';
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            centerX = width / 2;
+            groundY = height * 0.66;
+            strikeRange = Math.min(260, width * 0.36);
+            if (player) player.x = centerX;
+        }
+        window.addEventListener('resize', resize);
 
-        // Fever Time (鬥氣覺醒・拳擊模式)
-        let feverEnergy = 0;
-        const MAX_FEVER = 100;
-        let feverActive = false;
-        let feverTimer = 0;
-        const FEVER_DURATION = 15.0;
-
-        // 分數與波次
+        // ============================================================
+        // 5. 遊戲狀態與數值
+        // ============================================================
+        let gameState = 'start'; // start | playing | levelup | gameover
         let score = 0;
         let koCount = 0;
         let combo = 0;
         let maxCombo = 0;
-        let comboDisplayTimer = 0;
         let wave = 1;
         let waveKills = 0;
-        let waveTarget = 15;
+        let waveTarget = 21;
         let spawnTimer = 0;
-
-        // 電影感演出：頓幀、慢動作、震動、縮放
-        let hitstopTimer = 0;
+        let timeScale = 1;
         let slowMoTimer = 0;
-        let shakeMag = 0;
-        let zoomLevel = 1;
-        let bannerText = '';
-        let bannerColor = '#fbbf24';
+        let screenShake = 0;
+        let flashAlpha = 0;
         let bannerTimer = 0;
+        let bannerTimeout = null;
+
+        // 經驗與等級 (肉鴿成長)
+        let level = 1;
+        let exp = 0;
+        let expToNext = 80;
+        let rangeBonus = 0;
+        let feverGainMult = 1;
+        let feverDuration = 15.0;
+        let finisherBonusDmg = 0;
+        let scoreMult = 1;
+        let lifestealActive = false;
+        let lifestealCounter = 0;
+        let whiffMult = 1;
+
+        // Fever Time (鬥氣覺醒 · 拳擊模式)
+        let feverEnergy = 0;
+        const MAX_FEVER = 100;
+        let feverActive = false;
+        let feverTimer = 0;
+
+        // 玩家「黑牙」狀態
+        const player = {
+            x: centerX,
+            facing: 1, // 1: 右, -1: 左
+            hp: 5,
+            maxHp: 5,
+            animState: 'idle', // idle | attack | whiff | hurt
+            animTimer: 0,
+            attackDuration: 0.24,
+            comboStep: 0, // 1, 2, 3
+            comboResetTimer: 0,
+            dashOffset: 0,
+            auraPhase: 0,
+            afterimages: []
+        };
 
         // 實體集合
         let enemies = [];
         let ragdolls = [];
-        let afterimages = [];
         let slashArcs = [];
         let shockwaves = [];
         let particles = [];
@@ -423,134 +587,295 @@
         let leftInRange = false;
         let rightInRange = false;
 
-        // 背景漂浮餘燼
-        const embers = Array.from({ length: 28 }, () => ({
-            x: Math.random(),
-            y: Math.random(),
-            size: 1.5 + Math.random() * 2.5,
-            speed: 0.02 + Math.random() * 0.05,
-            drift: (Math.random() - 0.5) * 0.02
-        }));
+        const BUFF_POOL = [
+            {
+                id: 'range',
+                title: '劍氣延長',
+                titleJa: '剣気延長',
+                desc: '大劍攻擊範圍 +15%',
+                descJa: '大剣の攻撃範囲 +15%',
+                icon: '🗡️',
+                color: 'from-sky-500/20 to-slate-900 border-sky-400/50 hover:border-sky-300',
+                apply: () => { rangeBonus += 0.15; }
+            },
+            {
+                id: 'feverGain',
+                title: '鬥氣加速',
+                titleJa: '闘気加速',
+                desc: '鬥氣能量累積速度 +25%',
+                descJa: '闘気ゲージ上昇速度 +25%',
+                icon: '🔥',
+                color: 'from-orange-500/20 to-slate-900 border-orange-400/50 hover:border-orange-300',
+                apply: () => { feverGainMult += 0.25; }
+            },
+            {
+                id: 'feverTime',
+                title: '狂熱延長',
+                titleJa: '覚醒延長',
+                desc: 'Fever Time 持續時間 +3 秒',
+                descJa: 'FEVER TIME 持続時間 +3秒',
+                icon: '⏳',
+                color: 'from-amber-500/20 to-slate-900 border-amber-400/50 hover:border-amber-300',
+                apply: () => { feverDuration += 3.0; }
+            },
+            {
+                id: 'finisher',
+                title: '破甲重擊',
+                titleJa: '破甲重撃',
+                desc: '第三擊（突刺/下鉤拳）傷害 +1',
+                descJa: '3撃目（突き／フック）威力 +1',
+                icon: '💥',
+                color: 'from-rose-500/20 to-slate-900 border-rose-400/50 hover:border-rose-300',
+                apply: () => { finisherBonusDmg += 1; }
+            },
+            {
+                id: 'score',
+                title: '疾風連擊',
+                titleJa: '疾風連撃',
+                desc: '分數獲得量 +25%',
+                descJa: 'スコア獲得量 +25%',
+                icon: '✨',
+                color: 'from-yellow-500/20 to-slate-900 border-yellow-400/50 hover:border-yellow-300',
+                apply: () => { scoreMult += 0.25; }
+            },
+            {
+                id: 'heal',
+                title: '生機回復',
+                titleJa: '生気回復',
+                desc: '回復 1 點血量（滿血則上限 +1）',
+                descJa: 'HP +1回復（満タン時は上限 +1）',
+                icon: '💖',
+                color: 'from-pink-500/20 to-slate-900 border-pink-400/50 hover:border-pink-300',
+                apply: () => {
+                    if (player.hp < player.maxHp) player.hp++;
+                    else { player.maxHp++; player.hp++; }
+                }
+            },
+            {
+                id: 'lifesteal',
+                title: '嗜血戰意',
+                titleJa: '吸血の戦意',
+                desc: '每擊破 20 隻敵人回復 1 點血量',
+                descJa: '敵20体撃破ごとに HP +1回復',
+                icon: '🩸',
+                color: 'from-red-500/20 to-slate-900 border-red-400/50 hover:border-red-300',
+                apply: () => { lifestealActive = true; }
+            },
+            {
+                id: 'whiff',
+                title: '寬恕護體',
+                titleJa: '見切り軽減',
+                desc: '揮空硬直時間縮短 30%',
+                descJa: '空振り時の硬直時間を 30%短縮',
+                icon: '🛡️',
+                color: 'from-emerald-500/20 to-slate-900 border-emerald-400/50 hover:border-emerald-300',
+                apply: () => { whiffMult *= 0.7; }
+            }
+        ];
 
         // ============================================================
-        // 5. 輔助與 HUD 更新
+        // 6. UI 與輔助函式
         // ============================================================
         function getComboRank(c) {
-            if (c >= 40) return '破軍無雙';
-            if (c >= 25) return '黑牙亂舞';
-            if (c >= 15) return '鬼神連斬';
-            if (c >= 8) return '疾風怒濤';
-            if (c >= 4) return '連擊';
-            return '一閃';
+            const ranks = I18N[currentLang].ranks;
+            if (c >= 40) return ranks[5];
+            if (c >= 25) return ranks[4];
+            if (c >= 15) return ranks[3];
+            if (c >= 8) return ranks[2];
+            if (c >= 4) return ranks[1];
+            return ranks[0];
+        }
+
+        function showBanner(text, color = '#fde047', duration = 1.2) {
+            bannerTextEl.textContent = text;
+            bannerTextEl.style.color = color;
+            bannerTextEl.style.opacity = '1';
+            bannerTextEl.style.transform = 'scale(1)';
+            if (bannerTimeout) clearTimeout(bannerTimeout);
+            bannerTimeout = setTimeout(() => {
+                bannerTextEl.style.opacity = '0';
+                bannerTextEl.style.transform = 'scale(0.9)';
+            }, duration * 1000);
         }
 
         function updateHUD() {
-            waveTextEl.textContent = `波次 ${wave}`;
+            const t = I18N[currentLang];
+            waveTextEl.textContent = t.wave(wave);
             waveProgressTextEl.textContent = `${waveKills} / ${waveTarget}`;
+            waveBarFillEl.style.width = `${Math.min(100, (waveKills / waveTarget) * 100)}%`;
             scoreTextEl.textContent = score.toLocaleString();
-            koTextEl.textContent = koCount;
-
-            // 血量
-            hpContainerEl.innerHTML = '';
-            for (let i = 0; i < player.maxHp; i++) {
-                const heart = document.createElement('div');
-                heart.className = `w-4 h-4 sm:w-5 sm:h-5 rounded-sm rotate-45 border transition-all ${
-                    i < player.hp
-                        ? 'bg-gradient-to-br from-rose-400 to-rose-600 border-rose-200 shadow-[0_0_8px_rgba(244,63,94,0.7)]'
-                        : 'bg-slate-900/70 border-slate-700'
-                }`;
-                hpContainerEl.appendChild(heart);
+            const koParent = koTextEl.parentElement;
+            if (koParent) {
+                koParent.innerHTML = `${t.koLabel} <span id="koText">${koCount}</span>`;
             }
 
-            // 鬥氣能量條
+            // 血量愛心
+            let hpHtml = '';
+            for (let i = 0; i < player.maxHp; i++) {
+                hpHtml += i < player.hp
+                    ? `<span class="inline-block w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-sm bg-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.65)] border border-rose-200/70"></span>`
+                    : `<span class="inline-block w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-sm bg-slate-800/80 border border-white/10"></span>`;
+            }
+            hpContainerEl.innerHTML = hpHtml;
+
+            // 經驗條
+            levelTextEl.textContent = `LV.${level}`;
+            expTextEl.textContent = `${exp} / ${expToNext}`;
+            expBarFillEl.style.width = `${Math.min(100, (exp / expToNext) * 100)}%`;
+
+            // 連擊
+            if (combo >= 2) {
+                comboBoxEl.classList.remove('hidden');
+                comboCountEl.textContent = combo;
+                comboRankEl.textContent = getComboRank(combo);
+            } else {
+                comboBoxEl.classList.add('hidden');
+            }
+
+            // 鬥氣條
             const pct = feverActive
-                ? Math.max(0, Math.min(100, (feverTimer / FEVER_DURATION) * 100))
-                : Math.max(0, Math.min(100, (feverEnergy / MAX_FEVER) * 100));
+                ? Math.max(0, (feverTimer / feverDuration) * 100)
+                : Math.min(100, (feverEnergy / MAX_FEVER) * 100);
             feverBarFillEl.style.width = `${pct}%`;
 
             if (feverActive) {
-                feverLabelEl.textContent = `鬥氣覺醒 ${feverTimer.toFixed(1)}s`;
+                feverLabelEl.textContent = t.feverActiveLabel(feverTimer.toFixed(1));
                 feverLabelEl.className = 'text-yellow-300 hud-glow font-black';
-                feverPctTextEl.textContent = '全螢幕拳擊！';
+                feverPctTextEl.textContent = t.feverActiveText;
                 feverBarFillEl.classList.add('fever-bar-active');
-                modeHintTextEl.textContent = '🔥 FEVER TIME！全螢幕攻擊距離・刺拳 → 上鉤拳 → 雙倍下鉤拳！';
+                modeHintTextEl.textContent = t.hintFever;
             } else {
-                feverLabelEl.textContent = '鬥氣值';
+                feverLabelEl.textContent = t.feverLabel;
                 feverLabelEl.className = 'text-orange-300 hud-glow';
                 feverPctTextEl.textContent = `${Math.floor(pct)}%`;
                 feverBarFillEl.classList.remove('fever-bar-active');
-                modeHintTextEl.textContent = '三段連擊：上斬 → 下斬 → 突刺 ｜ 集滿鬥氣爆發全螢幕拳擊無雙！';
+                modeHintTextEl.textContent = t.hintNormal;
             }
-
-            // 連擊
-            if (combo > 1 && comboDisplayTimer > 0) {
-                comboBoxEl.style.opacity = '1';
-                comboNumEl.textContent = combo;
-                comboRankEl.textContent = getComboRank(combo);
-            } else {
-                comboBoxEl.style.opacity = '0';
-            }
-        }
-
-        function showBanner(text, color = '#fbbf24', duration = 1.2) {
-            bannerText = text;
-            bannerColor = color;
-            bannerTimer = duration;
         }
 
         function addFloatingText(x, y, text, color = '#fff', size = 20) {
-            floatingTexts.push({
-                x, y, text, color, size,
-                vy: -75 - Math.random() * 25,
-                life: 0.75,
-                maxLife: 0.75
-            });
+            floatingTexts.push({ x, y, text, color, size, life: 0.75, maxLife: 0.75, vy: -70 });
         }
 
+        function addParticles(x, y, count, color, speed = 260) {
+            for (let i = 0; i < count; i++) {
+                const ang = Math.random() * Math.PI * 2;
+                const sp = (0.3 + Math.random() * 0.8) * speed;
+                particles.push({
+                    x, y,
+                    vx: Math.cos(ang) * sp,
+                    vy: Math.sin(ang) * sp - 60,
+                    size: 3 + Math.random() * 5,
+                    color,
+                    life: 0.35 + Math.random() * 0.25,
+                    maxLife: 0.6
+                });
+            }
+        }
+
+        function addShockwave(x, y, color = '#fde047', maxRadius = 110) {
+            shockwaves.push({ x, y, radius: 12, maxRadius, color, life: 0.32, maxLife: 0.32 });
+        }
+
+        // ============================================================
+        // 7. 遊戲流程控制 (開始 / 升級 / 結束)
+        // ============================================================
         function resetGame() {
-            gameState = 'playing';
             score = 0;
             koCount = 0;
             combo = 0;
             maxCombo = 0;
-            comboDisplayTimer = 0;
             wave = 1;
             waveKills = 0;
-            waveTarget = 15;
-            spawnTimer = 0.25;
+            waveTarget = 21;
+            spawnTimer = 0.2;
+            timeScale = 1;
+            slowMoTimer = 0;
+            screenShake = 0;
+            flashAlpha = 0;
+
+            level = 1;
+            exp = 0;
+            expToNext = 80;
+            rangeBonus = 0;
+            feverGainMult = 1;
+            feverDuration = 15.0;
+            finisherBonusDmg = 0;
+            scoreMult = 1;
+            lifestealActive = false;
+            lifestealCounter = 0;
+            whiffMult = 1;
 
             feverEnergy = 0;
             feverActive = false;
             feverTimer = 0;
 
             player.x = centerX;
-            player.y = groundY;
-            player.dir = 1;
-            player.hp = player.maxHp;
-            player.invulnTimer = 0;
-            player.whiffTimer = 0;
-            player.attackAnimTimer = 0;
+            player.facing = 1;
+            player.hp = 5;
+            player.maxHp = 5;
+            player.animState = 'idle';
+            player.animTimer = 0;
             player.comboStep = 0;
             player.comboResetTimer = 0;
-            player.holdRaisedPose = false;
-
-            hitstopTimer = 0;
-            slowMoTimer = 0;
-            shakeMag = 0;
-            zoomLevel = 1;
+            player.dashOffset = 0;
+            player.afterimages = [];
 
             enemies = [];
             ragdolls = [];
-            afterimages = [];
             slashArcs = [];
             shockwaves = [];
             particles = [];
             floatingTexts = [];
 
+            gameState = 'playing';
             startOverlay.classList.add('hidden');
             gameOverOverlay.classList.add('hidden');
-            showBanner('波次 1 開始！', '#fde047', 1.1);
+            levelUpOverlay.classList.add('hidden');
+            showBanner(I18N[currentLang].bannerWaveStart(1), '#fde047', 1.1);
             updateHUD();
+        }
+
+        function gainExp(amount) {
+            exp += amount;
+            while (exp >= expToNext) {
+                exp -= expToNext;
+                level++;
+                // 明顯的線性＋指數遞增曲線
+                expToNext = Math.floor((expToNext + 40) * 1.35);
+                openLevelUp();
+                break;
+            }
+        }
+
+        function openLevelUp() {
+            gameState = 'levelup';
+            playSound('fever');
+            buffChoicesContainer.innerHTML = '';
+
+            const shuffled = [...BUFF_POOL].sort(() => Math.random() - 0.5).slice(0, 3);
+            shuffled.forEach((buff) => {
+                const bTitle = currentLang === 'ja' ? buff.titleJa : buff.title;
+                const bDesc = currentLang === 'ja' ? buff.descJa : buff.desc;
+                const card = document.createElement('button');
+                card.className = `pointer-events-auto bg-gradient-to-b ${buff.color} border-2 rounded-2xl p-5 text-left transition-transform hover:-translate-y-1 active:scale-95 cursor-pointer shadow-xl flex flex-col gap-2`;
+                card.innerHTML = `
+                    <div class="text-3xl">${buff.icon}</div>
+                    <div class="text-lg font-black text-white tracking-wide">${bTitle}</div>
+                    <div class="text-xs sm:text-sm font-bold text-slate-300 leading-relaxed">${bDesc}</div>
+                `;
+                card.addEventListener('click', () => {
+                    buff.apply();
+                    levelUpOverlay.classList.add('hidden');
+                    gameState = 'playing';
+                    lastTime = performance.now();
+                    showBanner(I18N[currentLang].bannerBuff(bTitle), '#34d399', 1.1);
+                    updateHUD();
+                });
+                buffChoicesContainer.appendChild(card);
+            });
+
+            levelUpOverlay.classList.remove('hidden');
         }
 
         function triggerGameOver() {
@@ -562,104 +887,79 @@
             gameOverOverlay.classList.remove('hidden');
         }
 
+        function triggerFever() {
+            feverActive = true;
+            feverTimer = feverDuration;
+            feverEnergy = MAX_FEVER;
+            slowMoTimer = 0.28;
+            screenShake = 18;
+            flashAlpha = 0.65;
+            addShockwave(player.x, groundY - 40, '#fde047', 280);
+            addParticles(player.x, groundY - 40, 32, '#fb923c', 380);
+            playSound('fever');
+            showBanner(I18N[currentLang].bannerFever, '#fde047', 1.6);
+        }
+
         // ============================================================
-        // 6. 敵人生成與 Fever 爆發
+        // 8. 敵人生成與戰鬥判定
         // ============================================================
         function spawnEnemy() {
             const side = Math.random() < 0.5 ? -1 : 1;
-            const spawnX = side < 0 ? -45 : width + 45;
+            const spawnX = side < 0 ? -40 : width + 40;
             const r = Math.random();
-
-            let type = 'grunt'; // 灰衣 1 擊
+            let type = 'grey';
             let hp = 1;
-            let speed = 155 + wave * 12;
+            let speed = 115 + wave * 12;
+            let expReward = 15;
             let color = '#94a3b8';
 
-            if (wave >= 2 && r > 0.78) {
-                type = 'assassin'; // 紫影高速
+            if (wave >= 2 && r > 0.72) {
+                type = 'purple';
                 hp = 1;
-                speed = 275 + wave * 16;
+                speed = 195 + wave * 16;
+                expReward = 20;
                 color = '#c084fc';
-            } else if (wave >= 2 && r > 0.56) {
-                type = 'heavy'; // 紅盾 3 擊
+            } else if (wave >= 3 && r > 0.55) {
+                type = 'red';
                 hp = 3;
-                speed = 115 + wave * 8;
+                speed = 88 + wave * 8;
+                expReward = 40;
                 color = '#f43f5e';
             } else if (r > 0.35) {
-                type = 'knight'; // 藍甲 2 擊（會翻越換邊）
+                type = 'blue';
                 hp = 2;
-                speed = 140 + wave * 10;
+                speed = 128 + wave * 10;
+                expReward = 25;
                 color = '#38bdf8';
             }
 
             enemies.push({
                 x: spawnX,
-                y: groundY,
                 side,
                 type,
                 hp,
                 maxHp: hp,
                 speed,
+                expReward,
                 color,
-                hitFlash: 0,
                 flipping: false,
-                flipTimer: 0,
-                flipStartX: 0,
-                flipTargetX: 0,
-                walkPhase: Math.random() * Math.PI * 2
+                flipProgress: 0,
+                flipStartX: spawnX,
+                flipTargetX: spawnX,
+                wobble: Math.random() * Math.PI * 2
             });
         }
 
-        function activateFever() {
-            feverActive = true;
-            feverTimer = FEVER_DURATION;
-            feverEnergy = MAX_FEVER;
-            slowMoTimer = 0.25;
-            shakeMag = 18;
-            zoomLevel = 1.12;
-            playSound('fever');
-            showBanner('🔥 鬥氣覺醒！全螢幕拳擊無雙！', '#fde047', 1.6);
-
-            shockwaves.push({
-                x: player.x,
-                y: groundY - 40,
-                r: 20,
-                maxR: Math.max(width, height) * 0.7,
-                color: '#f59e0b',
-                life: 0.45,
-                maxLife: 0.45
-            });
-            for (let i = 0; i < 42; i++) {
-                const ang = Math.random() * Math.PI * 2;
-                const spd = 160 + Math.random() * 420;
-                particles.push({
-                    x: player.x,
-                    y: groundY - 40,
-                    vx: Math.cos(ang) * spd,
-                    vy: Math.sin(ang) * spd - 80,
-                    size: 3 + Math.random() * 5,
-                    color: i % 2 === 0 ? '#fde047' : '#f97316',
-                    life: 0.5 + Math.random() * 0.4,
-                    maxLife: 0.9,
-                    gravity: 320
-                });
-            }
-        }
-
-        // ============================================================
-        // 7. 核心攻擊邏輯（左右雙鍵 + 三連擊 + 全螢幕 Fever 拳擊）
-        // ============================================================
-        function performAttack(dir) {
+        function performStrike(dir) {
             if (gameState !== 'playing') return;
-            initAudio();
+            ensureAudio();
+            if (player.animState === 'whiff' && player.animTimer > 0.06) return;
 
-            // 揮空硬直中不可動作
-            if (player.whiffTimer > 0) return;
+            player.facing = dir;
+            const currentRange = strikeRange * (1 + rangeBonus);
+            const effectiveRange = feverActive ? width : currentRange + 18;
 
-            player.dir = dir;
-
-            // 尋找該方向攻擊範圍內「最靠近中央」的敵人（Fever Time 期間覆蓋全螢幕）
-            const effectiveRange = feverActive ? width : strikeRange + 18;
+            // 尋找該方向最近敵人
             let target = null;
             let bestDist = Infinity;
             for (const e of enemies) {
@@ -674,466 +974,362 @@
                 }
             }
 
+            // 揮空判定
             if (!target) {
-                // 揮空懲罰
-                player.whiffTimer = 0.28;
+                player.animState = 'whiff';
+                player.animTimer = 0.24 * whiffMult;
                 player.comboStep = 0;
-                player.holdRaisedPose = false;
                 combo = 0;
                 playSound('miss');
-                addFloatingText(player.x + dir * 40, groundY - 95, '揮空！', '#94a3b8', 18);
+                addFloatingText(player.x + dir * 40, groundY - 95, I18N[currentLang].floatMiss, '#94a3b8', 18);
+                updateHUD();
                 return;
             }
 
-            // 推進三段連擊步驟：1 → 2 → 3 → 1
+            // 命中！推進三段連擊 (1 -> 2 -> 3 -> 1)
             player.comboStep = (player.comboStep % 3) + 1;
-            player.comboResetTimer = 1.1;
-            player.attackAnimTimer = 0.19;
-            player.attackDuration = 0.19;
-            player.holdRaisedPose = (!feverActive && player.comboStep === 1);
+            player.comboResetTimer = 0.72;
+            player.animState = 'attack';
+            player.attackDuration = feverActive ? 0.16 : 0.21;
+            player.animTimer = player.attackDuration;
 
-            // 瞬移殘影：從目前位置閃現至敵人前方
-            const oldX = player.x;
-            const targetStopX = Math.max(48, Math.min(width - 48, target.x - dir * 52));
-            const steps = 4;
-            for (let i = 0; i < steps; i++) {
-                const t = i / steps;
-                afterimages.push({
-                    x: oldX + (targetStopX - oldX) * t,
-                    y: groundY,
-                    dir,
-                    comboStep: player.comboStep,
-                    fever: feverActive,
-                    life: 0.22 - i * 0.03,
-                    maxLife: 0.22
-                });
-            }
-            player.x = targetStopX;
+            // 殘影與衝刺感
+            const hitX = target.x;
+            const dashDist = Math.min(Math.abs(hitX - centerX) * 0.45, 220);
+            player.afterimages.push({
+                x: player.x,
+                facing: player.facing,
+                alpha: 0.6,
+                fever: feverActive
+            });
+            player.dashOffset = dir * dashDist;
 
-            // 計算傷害：Fever 第三拳（重拳）造成雙倍傷害！
-            const isHeavyFinisher = (player.comboStep === 3);
-            const damage = (feverActive && isHeavyFinisher) ? 2 : 1;
-            target.hp -= damage;
-            target.hitFlash = 0.14;
-
-            // 連擊與分數
-            combo++;
-            if (combo > maxCombo) maxCombo = combo;
-            comboDisplayTimer = 2.0;
-            score += (feverActive ? 200 : 100) + combo * 15;
-
-            // 累積鬥氣（非覺醒時）
-            if (!feverActive) {
-                feverEnergy = Math.min(MAX_FEVER, feverEnergy + (target.hp <= 0 ? 9 : 5));
-                if (feverEnergy >= MAX_FEVER) {
-                    activateFever();
-                }
+            // 計算傷害
+            let dmg = 1;
+            if (player.comboStep === 3) {
+                dmg += finisherBonusDmg;
+                if (feverActive) dmg += 1; // 覺醒下鉤拳雙倍破甲
             }
 
-            // 刀光 / 拳風特效
+            // 音效與特效
             if (feverActive) {
                 playSound('punch');
                 slashArcs.push({
-                    x: target.x,
-                    y: groundY - 46,
+                    x: hitX,
+                    y: groundY - 38,
                     dir,
-                    type: 'punch',
                     step: player.comboStep,
+                    fever: true,
+                    life: 0.2,
+                    maxLife: 0.2
+                });
+                if (player.comboStep === 3) {
+                    addFloatingText(target.x, groundY - 105, I18N[currentLang].floatPunch3, '#fde047', 24);
+                    addShockwave(hitX, groundY - 38, '#fb923c', 140);
+                }
+            } else {
+                if (player.comboStep === 1) playSound('slash1');
+                else if (player.comboStep === 2) playSound('slash2');
+                else playSound('thrust');
+                slashArcs.push({
+                    x: hitX,
+                    y: groundY - 38,
+                    dir,
+                    step: player.comboStep,
+                    fever: false,
                     life: 0.22,
                     maxLife: 0.22
                 });
-                const punchNames = ['刺拳！', '上鉤拳！', '下鉤拳・破甲！'];
-                if (player.comboStep === 3) {
-                    addFloatingText(target.x, groundY - 105, punchNames[2], '#fde047', 24);
-                }
-            } else {
-                playSound('slash');
-                slashArcs.push({
-                    x: target.x - dir * 18,
-                    y: groundY - 46,
-                    dir,
-                    type: 'sword',
-                    step: player.comboStep,
-                    life: 0.24,
-                    maxLife: 0.24
-                });
             }
 
-            // 火花與震盪波
-            const sparkCount = isHeavyFinisher ? 22 : 13;
-            for (let i = 0; i < sparkCount; i++) {
-                const ang = (dir > 0 ? 0 : Math.PI) + (Math.random() - 0.5) * 1.4;
-                const spd = 180 + Math.random() * 380;
-                particles.push({
-                    x: target.x,
-                    y: groundY - 45,
-                    vx: Math.cos(ang) * spd,
-                    vy: Math.sin(ang) * spd - 90,
-                    size: 2.5 + Math.random() * 4,
-                    color: feverActive
-                        ? (i % 2 === 0 ? '#fde047' : '#fb923c')
-                        : (i % 2 === 0 ? '#38bdf8' : '#fef08a'),
-                    life: 0.35 + Math.random() * 0.25,
-                    maxLife: 0.6,
-                    gravity: 520
-                });
-            }
-            shockwaves.push({
-                x: target.x,
-                y: groundY - 45,
-                r: 8,
-                maxR: isHeavyFinisher ? 110 : 72,
-                color: feverActive ? '#fb923c' : '#fde047',
-                life: 0.22,
-                maxLife: 0.22
-            });
+            target.hp -= dmg;
+            screenShake = Math.max(screenShake, feverActive ? 11 : 7);
+            addParticles(hitX, groundY - 38, feverActive ? 16 : 10, feverActive ? '#fbbf24' : '#38bdf8', 280);
 
-            // 擊破 vs 未擊破
             if (target.hp <= 0) {
-                playSound(isHeavyFinisher ? 'heavy' : 'hit');
-                hitstopTimer = isHeavyFinisher ? 0.065 : 0.038;
-                shakeMag = isHeavyFinisher ? 12 : 7;
-                zoomLevel = isHeavyFinisher ? 1.07 : 1.03;
+                // 擊殺
+                enemies = enemies.filter(e => e !== target);
+                koCount++;
+                combo++;
+                if (combo > maxCombo) maxCombo = combo;
+                waveKills++;
+                score += Math.floor((100 + combo * 10) * scoreMult);
 
-                // 加入飛出布娃娃
                 ragdolls.push({
                     x: target.x,
                     y: groundY - 30,
-                    vx: dir * (480 + Math.random() * 240),
-                    vy: -260 - Math.random() * 140,
+                    vx: dir * (360 + Math.random() * 220),
+                    vy: -240 - Math.random() * 180,
                     rot: 0,
-                    vrot: dir * (12 + Math.random() * 8),
+                    vRot: dir * (8 + Math.random() * 10),
                     color: target.color,
-                    type: target.type,
-                    life: 0.85,
-                    maxLife: 0.85
+                    life: 0.8
                 });
 
-                enemies = enemies.filter(e => e !== target);
-                koCount++;
-                waveKills++;
+                playSound('kill');
 
-                // 檢查波次最後一隻 → 慢動作特寫！
+                // 嗜血戰意回復
+                if (lifestealActive) {
+                    lifestealCounter++;
+                    if (lifestealCounter >= 20) {
+                        lifestealCounter = 0;
+                        if (player.hp < player.maxHp) player.hp++;
+                    }
+                }
+
+                // 累積鬥氣
+                if (!feverActive) {
+                    feverEnergy = Math.min(MAX_FEVER, feverEnergy + (8 + (target.type === 'red' ? 6 : 2)) * feverGainMult);
+                    if (feverEnergy >= MAX_FEVER) {
+                        triggerFever();
+                    }
+                }
+
+                // 獲得經驗
+                gainExp(target.expReward);
+
+                // 波次推進
                 if (waveKills >= waveTarget) {
-                    slowMoTimer = 0.45;
                     wave++;
                     waveKills = 0;
                     waveTarget = Math.floor(15 + wave * 6);
-                    showBanner(`波次 ${wave}！`, '#38bdf8', 1.2);
-                } else if (combo % 15 === 0) {
-                    slowMoTimer = 0.2;
+                    showBanner(I18N[currentLang].bannerWaveNext(wave), '#38bdf8', 1.2);
                 }
             } else {
-                playSound('hit');
-                hitstopTimer = 0.035;
-                shakeMag = 6;
-
-                // 藍甲兵第一擊後翻越換到另一側！
-                if (target.type === 'knight') {
+                // 尚未擊殺：藍甲兵翻越換邊 / 紅盾兵擊退
+                combo++;
+                if (combo > maxCombo) maxCombo = combo;
+                if (!feverActive) {
+                    feverEnergy = Math.min(MAX_FEVER, feverEnergy + 4 * feverGainMult);
+                }
+                if (target.type === 'blue') {
                     target.flipping = true;
-                    target.flipTimer = 0.36;
+                    target.flipProgress = 0;
                     target.flipStartX = target.x;
-                    target.side = -dir;
+                    target.side *= -1;
                     target.flipTargetX = centerX + target.side * Math.min(200, width * 0.24);
-                    addFloatingText(target.x, groundY - 90, '換位！', '#38bdf8', 17);
+                    addFloatingText(target.x, groundY - 90, I18N[currentLang].floatFlip, '#38bdf8', 17);
                 } else {
-                    // 重盾兵擊退
                     target.x += dir * 65;
-                    addFloatingText(target.x, groundY - 90, `護盾 ${target.hp}`, '#fb7185', 16);
+                    addFloatingText(target.x, groundY - 90, I18N[currentLang].floatShield(target.hp), '#fb7185', 16);
                 }
             }
 
             updateHUD();
         }
 
-        // ============================================================
-        // 8. 輸入監聽（鍵盤 + 觸控/滑鼠雙鍵）
-        // ============================================================
+        // 鍵盤與觸控綁定
         window.addEventListener('keydown', (e) => {
             if (e.repeat) return;
             if (e.key === 'a' || e.key === 'A' || e.key === 'ArrowLeft') {
-                leftBtn.classList.add('pressed');
-                performAttack(-1);
+                performStrike(-1);
             } else if (e.key === 'd' || e.key === 'D' || e.key === 'ArrowRight') {
-                rightBtn.classList.add('pressed');
-                performAttack(1);
-            }
-        });
-        window.addEventListener('keyup', (e) => {
-            if (e.key === 'a' || e.key === 'A' || e.key === 'ArrowLeft') {
-                leftBtn.classList.remove('pressed');
-            } else if (e.key === 'd' || e.key === 'D' || e.key === 'ArrowRight') {
-                rightBtn.classList.remove('pressed');
+                performStrike(1);
             }
         });
 
-        leftBtn.addEventListener('pointerdown', (e) => {
-            e.preventDefault();
-            performAttack(-1);
-        });
-        rightBtn.addEventListener('pointerdown', (e) => {
-            e.preventDefault();
-            performAttack(1);
-        });
+        leftBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); performStrike(-1); });
+        rightBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); performStrike(1); });
+        startBtn.addEventListener('click', () => { ensureAudio(); resetGame(); });
+        restartBtn.addEventListener('click', () => { ensureAudio(); resetGame(); });
+        restartBtnTop.addEventListener('click', () => { ensureAudio(); resetGame(); });
 
-        // 點擊畫布左右半邊也可直接攻擊
-        canvas.addEventListener('pointerdown', (e) => {
+        // ============================================================
+        // 9. 更新迴圈
+        // ============================================================
+        function update(dt) {
             if (gameState !== 'playing') return;
-            const rect = canvas.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            if (x < width / 2) performAttack(-1);
-            else performAttack(1);
-        });
 
-        startBtn.addEventListener('click', () => {
-            initAudio();
-            resetGame();
-        });
-        restartBtn.addEventListener('click', () => {
-            initAudio();
-            resetGame();
-        });
-        restartBtnTop.addEventListener('click', () => {
-            initAudio();
-            resetGame();
-        });
+            if (slowMoTimer > 0) {
+                slowMoTimer -= dt;
+                timeScale = 0.28;
+            } else {
+                timeScale = 1;
+            }
+            const sdt = dt * timeScale;
 
-        // ============================================================
-        // 9. 更新邏輯 Update
-        // ============================================================
-        function update(rawDt) {
-            const dt = Math.min(rawDt, 0.05);
-            globalTime += dt;
+            player.auraPhase += dt * 12;
+            player.dashOffset *= Math.pow(0.001, dt);
 
-            // 背景餘燼永遠流動
-            for (const em of embers) {
-                em.y -= em.speed * dt;
-                em.x += em.drift * dt;
-                if (em.y < 0) {
-                    em.y = 1;
-                    em.x = Math.random();
+            if (player.animTimer > 0) {
+                player.animTimer -= dt;
+                if (player.animTimer <= 0) {
+                    player.animState = 'idle';
                 }
             }
 
-            if (gameState !== 'playing') return;
-
-            // 頓幀暫停
-            if (hitstopTimer > 0) {
-                hitstopTimer -= dt;
-                return;
+            if (player.comboResetTimer > 0) {
+                player.comboResetTimer -= dt;
+                if (player.comboResetTimer <= 0 && player.animState === 'idle') {
+                    player.comboStep = 0;
+                }
             }
-
-            // 慢動作縮放
-            const timeScale = slowMoTimer > 0 ? 0.35 : 1.0;
-            if (slowMoTimer > 0) slowMoTimer -= dt;
-            const sdt = dt * timeScale;
-
-            // 鏡頭震動與縮放回復
-            shakeMag = Math.max(0, shakeMag - dt * 42);
-            zoomLevel += (1 - zoomLevel) * Math.min(1, dt * 8);
-
-            // 橫幅倒數
-            if (bannerTimer > 0) bannerTimer -= dt;
 
             // Fever Time 倒數
             if (feverActive) {
                 feverTimer -= dt;
-                if (Math.random() < 0.7) {
+                if (Math.random() < 0.65) {
                     particles.push({
                         x: player.x + (Math.random() - 0.5) * 44,
                         y: groundY - Math.random() * 68,
                         vx: (Math.random() - 0.5) * 40,
-                        vy: -120 - Math.random() * 110,
-                        size: 3 + Math.random() * 4,
-                        color: Math.random() < 0.5 ? '#fde047' : '#f97316',
+                        vy: -90 - Math.random() * 120,
+                        size: 3 + Math.random() * 5,
+                        color: Math.random() < 0.5 ? '#fb923c' : '#fde047',
                         life: 0.35,
-                        maxLife: 0.35,
-                        gravity: -60
+                        maxLife: 0.35
                     });
                 }
                 if (feverTimer <= 0) {
                     feverActive = false;
                     feverTimer = 0;
                     feverEnergy = 0;
-                    showBanner('鬥氣消散', '#94a3b8', 0.9);
+                    showBanner(I18N[currentLang].bannerFeverEnd, '#94a3b8', 0.9);
                 }
             }
 
-            // 玩家慢慢滑回畫面中央（保留打擊瞬移感）
-            player.x += (centerX - player.x) * Math.min(1, dt * 5.2);
-
-            if (player.invulnTimer > 0) player.invulnTimer -= dt;
-            if (player.whiffTimer > 0) player.whiffTimer -= dt;
-            if (player.attackAnimTimer > 0) player.attackAnimTimer -= dt;
-            if (player.comboResetTimer > 0) {
-                player.comboResetTimer -= dt;
-                if (player.comboResetTimer <= 0) {
-                    player.comboStep = 0;
-                    player.holdRaisedPose = false;
-                }
-            }
-            if (comboDisplayTimer > 0) {
-                comboDisplayTimer -= dt;
-                if (comboDisplayTimer <= 0) combo = 0;
-            }
+            // 殘影淡出
+            for (const ai of player.afterimages) ai.alpha -= dt * 2.8;
+            player.afterimages = player.afterimages.filter(ai => ai.alpha > 0);
 
             // 生成敵人
             spawnTimer -= sdt;
-            const maxOnScreen = Math.min(10, 4 + wave);
-            if (spawnTimer <= 0 && enemies.length < maxOnScreen) {
+            if (spawnTimer <= 0) {
                 spawnEnemy();
-                const baseInterval = Math.max(0.32, 0.92 - wave * 0.055);
+                const baseInterval = Math.max(0.32, 1.05 - wave * 0.08);
                 spawnTimer = baseInterval * (0.75 + Math.random() * 0.5);
             }
 
-            // 更新敵人並檢查指示燈
+            // 更新敵人與範圍提示
             leftInRange = false;
             rightInRange = false;
-            const indicatorRange = feverActive ? width : strikeRange + 18;
+            const currentRange = strikeRange * (1 + rangeBonus);
+            const indicatorRange = feverActive ? width : currentRange + 18;
 
             for (let i = enemies.length - 1; i >= 0; i--) {
                 const e = enemies[i];
-                if (e.hitFlash > 0) e.hitFlash -= dt;
-
+                e.wobble += sdt * 8;
                 if (e.flipping) {
-                    e.flipTimer -= sdt;
-                    const t = 1 - Math.max(0, e.flipTimer / 0.36);
-                    e.x = e.flipStartX + (e.flipTargetX - e.flipStartX) * t;
-                    e.y = groundY - Math.sin(t * Math.PI) * 140;
-                    if (e.flipTimer <= 0) {
+                    e.flipProgress += sdt * 2.8;
+                    if (e.flipProgress >= 1) {
                         e.flipping = false;
-                        e.y = groundY;
+                        e.x = e.flipTargetX;
+                    } else {
+                        e.x = e.flipStartX + (e.flipTargetX - e.flipStartX) * e.flipProgress;
                     }
                     continue;
                 }
 
-                e.walkPhase += sdt * 10;
-                const dirToCenter = Math.sign(centerX - e.x);
-                e.x += dirToCenter * e.speed * sdt;
-
+                e.x += -e.side * e.speed * sdt;
                 const dist = Math.abs(e.x - centerX);
                 if (dist <= indicatorRange) {
                     if (e.x < centerX) leftInRange = true;
                     else rightInRange = true;
                 }
 
-                // 敵人撞到玩家
-                if (dist < 34) {
-                    if (player.invulnTimer <= 0) {
-                        player.hp--;
-                        player.invulnTimer = 0.75;
-                        combo = 0;
-                        shakeMag = 14;
-                        playSound('hurt');
-                        addFloatingText(centerX, groundY - 100, '-1 HP', '#fb7185', 24);
-                        if (player.hp <= 0) {
-                            updateHUD();
-                            triggerGameOver();
-                            return;
-                        }
-                    }
-                    // 彈開敵人
+                // 敵人撞到主角
+                if (dist < 28) {
                     enemies.splice(i, 1);
+                    player.hp--;
+                    combo = 0;
+                    screenShake = 16;
+                    flashAlpha = 0.45;
+                    playSound('hurt');
+                    addParticles(centerX, groundY - 35, 18, '#f43f5e', 260);
+                    if (player.hp <= 0) {
+                        player.hp = 0;
+                        updateHUD();
+                        triggerGameOver();
+                        return;
+                    }
                 }
             }
 
-            // 更新布娃娃、殘影、刀光、震盪波、粒子、浮字
-            for (let i = ragdolls.length - 1; i >= 0; i--) {
-                const r = ragdolls[i];
+            // 更新布娃娃飛出
+            for (const r of ragdolls) {
                 r.x += r.vx * sdt;
                 r.y += r.vy * sdt;
-                r.vy += 980 * sdt;
-                r.rot += r.vrot * sdt;
-                if (r.y > groundY - 14) {
-                    r.y = groundY - 14;
-                    r.vy *= -0.35;
-                    r.vx *= 0.72;
-                }
-                r.life -= dt;
-                if (r.life <= 0) ragdolls.splice(i, 1);
+                r.vy += 880 * sdt;
+                r.rot += r.vRot * sdt;
+                r.life -= sdt;
             }
+            ragdolls = ragdolls.filter(r => r.life > 0);
 
-            for (let i = afterimages.length - 1; i >= 0; i--) {
-                afterimages[i].life -= dt;
-                if (afterimages[i].life <= 0) afterimages.splice(i, 1);
-            }
+            // 更新刀光
+            for (const s of slashArcs) s.life -= dt;
+            slashArcs = slashArcs.filter(s => s.life > 0);
 
-            for (let i = slashArcs.length - 1; i >= 0; i--) {
-                slashArcs[i].life -= dt;
-                if (slashArcs[i].life <= 0) slashArcs.splice(i, 1);
-            }
-
-            for (let i = shockwaves.length - 1; i >= 0; i--) {
-                const sw = shockwaves[i];
+            // 更新震盪波
+            for (const sw of shockwaves) {
                 sw.life -= dt;
-                const t = 1 - Math.max(0, sw.life / sw.maxLife);
-                sw.r = sw.maxR * t;
-                if (sw.life <= 0) shockwaves.splice(i, 1);
+                const p = 1 - sw.life / sw.maxLife;
+                sw.radius = 12 + (sw.maxRadius - 12) * p;
             }
+            shockwaves = shockwaves.filter(sw => sw.life > 0);
 
-            for (let i = particles.length - 1; i >= 0; i--) {
-                const p = particles[i];
+            // 更新粒子
+            for (const p of particles) {
                 p.x += p.vx * sdt;
                 p.y += p.vy * sdt;
-                p.vy += p.gravity * sdt;
+                p.vy += 320 * sdt;
                 p.life -= dt;
-                if (p.life <= 0) particles.splice(i, 1);
             }
+            particles = particles.filter(p => p.life > 0);
 
-            for (let i = floatingTexts.length - 1; i >= 0; i--) {
-                const ft = floatingTexts[i];
+            // 更新浮動文字
+            for (const ft of floatingTexts) {
                 ft.y += ft.vy * dt;
                 ft.life -= dt;
-                if (ft.life <= 0) floatingTexts.splice(i, 1);
             }
+            floatingTexts = floatingTexts.filter(ft => ft.life > 0);
+
+            if (screenShake > 0) screenShake *= Math.pow(0.001, dt);
+            if (flashAlpha > 0) flashAlpha = Math.max(0, flashAlpha - dt * 2.2);
 
             updateHUD();
         }
 
         // ============================================================
-        // 10. 繪圖函式 Draw
+        // 10. 繪圖系統 (背景、範圍區、黑牙、雜兵、特效)
         // ============================================================
         function drawBackground() {
-            // 黃昏戰場天空漸層（覺醒時染上熾金紅暈）
-            const sky = ctx.createLinearGradient(0, 0, 0, groundY);
+            const bgGrad = ctx.createLinearGradient(0, 0, 0, height);
             if (feverActive) {
-                sky.addColorStop(0, '#2a0f12');
-                sky.addColorStop(0.55, '#591c1c');
-                sky.addColorStop(1, '#9a3412');
+                bgGrad.addColorStop(0, '#1c0f0a');
+                bgGrad.addColorStop(0.65, '#3b150e');
+                bgGrad.addColorStop(1, '#0f0707');
             } else {
-                sky.addColorStop(0, '#0f172a');
-                sky.addColorStop(0.55, '#1e1b4b');
-                sky.addColorStop(1, '#4c1d3d');
+                bgGrad.addColorStop(0, '#090d16');
+                bgGrad.addColorStop(0.65, '#131d33');
+                bgGrad.addColorStop(1, '#070b12');
             }
-            ctx.fillStyle = sky;
-            ctx.fillRect(0, 0, width, groundY);
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, width, height);
 
-            // 殘月 / 戰場光輪
+            // 月亮
+            const moonX = centerX;
+            const moonY = height * 0.25;
+            const moonR = Math.min(width, height) * 0.14;
             ctx.save();
-            const moonR = Math.min(82, width * 0.12);
-            const moonGrad = ctx.createRadialGradient(centerX, groundY * 0.42, 10, centerX, groundY * 0.42, moonR * 1.9);
-            moonGrad.addColorStop(0, feverActive ? 'rgba(253,224,71,0.9)' : 'rgba(254,243,199,0.8)');
-            moonGrad.addColorStop(0.5, feverActive ? 'rgba(249,115,22,0.35)' : 'rgba(251,191,36,0.22)');
-            moonGrad.addColorStop(1, 'rgba(0,0,0,0)');
-            ctx.fillStyle = moonGrad;
+            ctx.fillStyle = feverActive ? 'rgba(251, 146, 60, 0.22)' : 'rgba(253, 224, 71, 0.12)';
             ctx.beginPath();
-            ctx.arc(centerX, groundY * 0.42, moonR * 1.9, 0, Math.PI * 2);
+            ctx.arc(moonX, moonY, moonR * 1.4, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = feverActive ? '#fdba74' : '#fef08a';
+            ctx.beginPath();
+            ctx.arc(moonX, moonY, moonR, 0, Math.PI * 2);
             ctx.fill();
             ctx.restore();
 
             // 地面
-            const groundGrad = ctx.createLinearGradient(0, groundY, 0, height);
-            groundGrad.addColorStop(0, '#1e293b');
-            groundGrad.addColorStop(1, '#090d16');
-            ctx.fillStyle = groundGrad;
+            ctx.fillStyle = '#0f172a';
             ctx.fillRect(0, groundY, width, height - groundY);
+            ctx.fillStyle = feverActive ? '#f97316' : '#334155';
+            ctx.fillRect(0, groundY, width, 3);
 
-            // 地面基準線
-            ctx.fillStyle = feverActive ? 'rgba(253, 224, 71, 0.5)' : 'rgba(255, 255, 255, 0.16)';
-            ctx.fillRect(0, groundY, width, 2);
-
-            // 左右攻擊範圍指示光區 (OFDP 核心視覺，Fever Time 延展至全螢幕)
-            const activeRange = feverActive ? centerX + 120 : strikeRange;
+            // 左右攻擊範圍光區
+            const currentRange = strikeRange * (1 + rangeBonus);
+            const activeRange = feverActive ? centerX + 120 : currentRange;
             const drawZone = (side, active, colorRgb) => {
                 const x1 = side < 0 ? centerX - activeRange : centerX + 24;
                 const x2 = side < 0 ? centerX - 24 : centerX + activeRange;
@@ -1144,227 +1340,164 @@
                 ctx.fillStyle = grad;
                 ctx.fillRect(x1, groundY - 4, w, 14);
             };
-            drawZone(-1, leftInRange, feverActive ? '249, 115, 22' : '56, 189, 248');   // 左：青藍（覺醒：金橘）
-            drawZone(1, rightInRange, feverActive ? '253, 224, 71' : '251, 191, 36');   // 右：耀金（覺醒：熾金）
-
-            // 漂浮餘燼
-            for (const em of embers) {
-                ctx.fillStyle = feverActive ? 'rgba(253,224,71,0.55)' : 'rgba(251,146,60,0.4)';
-                ctx.fillRect(em.x * width, em.y * height, em.size, em.size);
-            }
+            drawZone(-1, leftInRange, feverActive ? '249, 115, 22' : '56, 189, 248');
+            drawZone(1, rightInRange, feverActive ? '253, 224, 71' : '251, 191, 36');
         }
 
-        // 繪製主角「黑牙」（像素風方塊美術 + 三段式大劍連擊 / Fever 拳擊）
-        function drawPlayerCharacter(x, y, dir, comboStep, isFever, alpha = 1) {
+        function drawPlayerCharacter(x, y, facing, isGhost = false, isFever = false) {
             ctx.save();
-            ctx.globalAlpha = alpha;
             ctx.translate(x, y);
-            ctx.scale(dir, 1);
+            ctx.scale(facing, 1);
 
-            const bob = Math.sin(globalTime * 7) * 2;
-            const lean = player.attackAnimTimer > 0 ? 0.18 : 0;
-            ctx.rotate(lean);
+            const bob = Math.sin(player.auraPhase * 0.5) * 2.5;
+            const isAtk = player.animState === 'attack' && !isGhost;
 
-            // 覺醒鬥氣光環
-            if (isFever && alpha === 1) {
-                const auraR = 54 + Math.sin(globalTime * 18) * 6;
-                const aura = ctx.createRadialGradient(0, -40, 10, 0, -40, auraR);
-                aura.addColorStop(0, 'rgba(253, 224, 71, 0.55)');
-                aura.addColorStop(0.6, 'rgba(249, 115, 22, 0.25)');
-                aura.addColorStop(1, 'rgba(249, 115, 22, 0)');
-                ctx.fillStyle = aura;
+            // Fever 鬥氣火焰光環
+            if (isFever && !isGhost) {
+                const pulse = 1 + Math.sin(player.auraPhase * 1.4) * 0.12;
+                ctx.save();
+                ctx.fillStyle = 'rgba(249, 115, 22, 0.25)';
                 ctx.beginPath();
-                ctx.arc(0, -40, auraR, 0, Math.PI * 2);
+                ctx.ellipse(0, -34, 34 * pulse, 48 * pulse, 0, 0, Math.PI * 2);
                 ctx.fill();
+                ctx.strokeStyle = 'rgba(253, 224, 71, 0.7)';
+                ctx.lineWidth = 3;
+                ctx.stroke();
+                ctx.restore();
             }
 
-            // 貓尾巴
-            ctx.strokeStyle = '#18181b';
+            // 貓尾
+            ctx.strokeStyle = '#1e1b4b';
             ctx.lineWidth = 5;
             ctx.lineCap = 'round';
             ctx.beginPath();
-            ctx.moveTo(-10, -24 + bob);
-            ctx.quadraticCurveTo(-30, -30 + Math.sin(globalTime * 9) * 8, -32, -52 + bob);
+            ctx.moveTo(-10, -18 + bob);
+            ctx.quadraticCurveTo(-28, -26 + bob, -22, -44 + bob);
             ctx.stroke();
 
-            // 紫色內襯披風
-            ctx.fillStyle = '#6d28d9';
+            // 披風（外黑內紫）
+            ctx.fillStyle = '#1e1b4b';
             ctx.beginPath();
-            ctx.moveTo(-10, -52 + bob);
-            ctx.lineTo(-36 - Math.sin(globalTime * 10) * 6, -12 + bob);
-            ctx.lineTo(-8, -16 + bob);
+            ctx.moveTo(-10, -40 + bob);
+            ctx.lineTo(-28, -10 + bob);
+            ctx.lineTo(2, -12 + bob);
             ctx.closePath();
             ctx.fill();
-            ctx.fillStyle = '#1e1b4b';
-            ctx.fillRect(-16, -54 + bob, 14, 16);
+            ctx.fillStyle = '#6d28d9';
+            ctx.beginPath();
+            ctx.moveTo(-8, -36 + bob);
+            ctx.lineTo(-22, -14 + bob);
+            ctx.lineTo(-2, -16 + bob);
+            ctx.closePath();
+            ctx.fill();
 
-            // 長靴與雙腿
-            ctx.fillStyle = '#fde6d5';
-            ctx.fillRect(-9, -22, 6, 12);
-            ctx.fillRect(3, -22, 6, 12);
-            ctx.fillStyle = '#18181b';
-            ctx.fillRect(-10, -12, 8, 12);
-            ctx.fillRect(2, -12, 9, 12);
+            // 雙腿與長靴
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(-10, -14, 7, 14);
+            ctx.fillRect(4, -14, 7, 14);
 
-            // 黑色短裙裝與白襯衫
-            ctx.fillStyle = '#18181b';
-            ctx.fillRect(-15, -36 + bob, 30, 16);
+            // 身體（黑色短裙裝）
+            ctx.fillStyle = '#1e293b';
+            ctx.fillRect(-13, -38 + bob, 26, 26);
+            // 白色上衣領口
             ctx.fillStyle = '#f8fafc';
-            ctx.fillRect(-11, -54 + bob, 22, 20);
-            ctx.fillStyle = '#27272a';
-            ctx.fillRect(-12, -40 + bob, 24, 6);
-
+            ctx.fillRect(-11, -38 + bob, 22, 10);
             // 紅色臂章
-            ctx.fillStyle = '#dc2626';
-            ctx.fillRect(-14, -50 + bob, 6, 8);
+            ctx.fillStyle = '#e11d48';
+            ctx.fillRect(-14, -34 + bob, 6, 8);
 
-            // 頭部與金髮紫挑染
-            ctx.fillStyle = '#fde6d5';
-            ctx.fillRect(-12, -76 + bob, 24, 22);
-            // 金髮
-            ctx.fillStyle = '#f3d098';
-            ctx.fillRect(-14, -80 + bob, 28, 10);
-            ctx.fillRect(-16, -74 + bob, 6, 20);
-            ctx.fillRect(10, -74 + bob, 6, 14);
+            // 頭部
+            ctx.fillStyle = '#fde68a'; // 金髮
+            ctx.fillRect(-16, -64 + bob, 32, 26);
+            ctx.fillStyle = '#f7d8b5'; // 臉部
+            ctx.fillRect(-12, -56 + bob, 24, 18);
             // 紫色挑染
-            ctx.fillStyle = '#581c87';
-            ctx.fillRect(-2, -78 + bob, 6, 16);
-
+            ctx.fillStyle = '#4c1d95';
+            ctx.fillRect(-3, -64 + bob, 6, 15);
             // 貓耳
-            ctx.fillStyle = '#f3d098';
+            ctx.fillStyle = '#e8c697';
             ctx.beginPath();
-            ctx.moveTo(-12, -78 + bob);
-            ctx.lineTo(-14, -94 + bob);
-            ctx.lineTo(-2, -80 + bob);
+            ctx.moveTo(-14, -62 + bob);
+            ctx.lineTo(-10, -76 + bob);
+            ctx.lineTo(-2, -62 + bob);
             ctx.fill();
             ctx.beginPath();
-            ctx.moveTo(4, -80 + bob);
-            ctx.lineTo(14, -94 + bob);
-            ctx.lineTo(12, -78 + bob);
+            ctx.moveTo(2, -62 + bob);
+            ctx.lineTo(10, -76 + bob);
+            ctx.lineTo(14, -62 + bob);
             ctx.fill();
-            ctx.fillStyle = '#18181b';
-            ctx.fillRect(-12, -88 + bob, 4, 6);
-            ctx.fillRect(8, -88 + bob, 4, 6);
-
             // 眼睛
-            ctx.fillStyle = '#312e81';
-            ctx.fillRect(-5, -67 + bob, 4, 6);
-            ctx.fillRect(5, -67 + bob, 4, 6);
-            ctx.fillStyle = '#fff';
-            ctx.fillRect(-4, -66 + bob, 2, 2);
-            ctx.fillRect(6, -66 + bob, 2, 2);
+            ctx.fillStyle = '#1e1b4b';
+            ctx.fillRect(-6, -50 + bob, 4, 5);
+            ctx.fillRect(6, -50 + bob, 4, 5);
 
-            // 武器 / 拳頭繪製
+            // 武器 / 拳頭
             if (isFever) {
-                // Fever Time：赤手空拳・鬥氣拳頭三連擊（1=刺拳、2=上鉤拳、3=下鉤拳）
-                if (player.attackAnimTimer > 0) {
-                    let fistExtend = 10;
-                    let fistY = -44 + bob;
-                    let fistRadius = 11;
+                if (isAtk) {
+                    const step = player.comboStep;
+                    let fx = 28;
+                    let fy = -34 + bob;
+                    if (step === 1) { fx = 38; fy = -36 + bob; } // 刺拳
+                    else if (step === 2) { fx = 24; fy = -64 + bob; } // 上鉤拳
+                    else { fx = 34; fy = -18 + bob; } // 下鉤拳
 
-                    if (comboStep === 1) {
-                        // 1. 刺拳 (Jab)：筆直快速突刺向前
-                        fistExtend = 34;
-                        fistY = -48 + bob;
-                        fistRadius = 11;
-                    } else if (comboStep === 2) {
-                        // 2. 上鉤拳 (Uppercut)：由下往上高高轟起
-                        fistExtend = 22;
-                        fistY = -74 + bob;
-                        fistRadius = 14;
-                    } else {
-                        // 3. 下鉤拳 (Downward Hook)：從高處重錘砸下
-                        fistExtend = 28;
-                        fistY = -28 + bob;
-                        fistRadius = 18;
-                    }
-
-                    ctx.fillStyle = '#f8fafc';
-                    ctx.fillRect(8 + fistExtend, fistY, 13, 11);
-                    ctx.fillStyle = comboStep === 3 ? '#fde047' : '#f97316';
-                    ctx.globalAlpha = alpha * 0.85;
+                    ctx.fillStyle = '#fde047';
+                    ctx.shadowColor = '#f97316';
+                    ctx.shadowBlur = 16;
                     ctx.beginPath();
-                    ctx.arc(16 + fistExtend, fistY + 5, fistRadius, 0, Math.PI * 2);
+                    ctx.arc(fx, fy, 11, 0, Math.PI * 2);
                     ctx.fill();
+                    ctx.shadowBlur = 0;
                 } else {
-                    // Fever 待機姿勢：雙拳高舉散發金橘色鬥氣光芒！
-                    const guardBob = Math.sin(globalTime * 12) * 3;
-                    const drawGlowingFist = (fx, fy, glowR) => {
-                        const glow = ctx.createRadialGradient(fx + 6, fy + 5, 2, fx + 6, fy + 5, glowR);
-                        glow.addColorStop(0, 'rgba(253, 224, 71, 0.95)');
-                        glow.addColorStop(0.5, 'rgba(249, 115, 22, 0.55)');
-                        glow.addColorStop(1, 'rgba(249, 115, 22, 0)');
-                        ctx.fillStyle = glow;
-                        ctx.beginPath();
-                        ctx.arc(fx + 6, fy + 5, glowR, 0, Math.PI * 2);
-                        ctx.fill();
-
-                        ctx.fillStyle = '#f8fafc';
-                        ctx.fillRect(fx, fy, 12, 11);
-                        ctx.fillStyle = '#fde047';
-                        ctx.fillRect(fx + 2, fy + 2, 8, 7);
-                    };
-
-                    // 後手拳（偏左高舉）
-                    drawGlowingFist(-18, -68 + bob + guardBob, 18);
-                    // 前手拳（偏右高舉）
-                    drawGlowingFist(14, -64 + bob - guardBob * 0.8, 20);
+                    // Fever 待機：舉起雙發光拳頭
+                    const glowBob = Math.sin(player.auraPhase * 0.9) * 3;
+                    ctx.fillStyle = '#fde047';
+                    ctx.shadowColor = '#f97316';
+                    ctx.shadowBlur = 14;
+                    ctx.beginPath();
+                    ctx.arc(16, -42 + bob + glowBob, 8, 0, Math.PI * 2);
+                    ctx.arc(24, -36 + bob - glowBob, 8, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.shadowBlur = 0;
                 }
             } else {
                 // 大劍三段式連擊姿勢
-                let swordAngle = -0.35; // 待機斜扛
-                let gripX = 10;
-                let gripY = -44 + bob;
+                let swordAngle = -0.35;
+                let swordX = 12;
+                let swordY = -28 + bob;
 
-                if (player.holdRaisedPose && player.attackAnimTimer <= 0) {
-                    // 第一擊上斬後停在舉劍過頂姿勢，準備接第二擊下斬
-                    swordAngle = -2.35;
-                    gripX = 4;
-                    gripY = -72 + bob;
-                } else if (player.attackAnimTimer > 0) {
-                    if (comboStep === 1) {
-                        swordAngle = -2.25; // 上斬
-                        gripY = -68 + bob;
-                    } else if (comboStep === 2) {
-                        swordAngle = 0.72; // 下斬
-                        gripX = 18;
-                        gripY = -36 + bob;
-                    } else {
-                        swordAngle = 0; // 突刺
-                        gripX = 28;
-                        gripY = -46 + bob;
-                    }
+                if (isAtk) {
+                    if (player.comboStep === 1) { swordAngle = -1.45; swordY = -44 + bob; } // 上斬舉劍
+                    else if (player.comboStep === 2) { swordAngle = 0.65; swordY = -22 + bob; } // 下斬
+                    else { swordAngle = 0.0; swordX = 28; swordY = -30 + bob; } // 突刺
+                } else if (player.comboStep === 1) {
+                    swordAngle = -1.35; swordY = -44 + bob;
                 }
 
                 ctx.save();
-                ctx.translate(gripX, gripY);
+                ctx.translate(swordX, swordY);
                 ctx.rotate(swordAngle);
-
-                // 劍柄
-                ctx.fillStyle = '#18181b';
-                ctx.fillRect(-14, -4, 16, 8);
-                // 護手
-                ctx.fillStyle = '#e2e8f0';
-                ctx.fillRect(0, -13, 7, 26);
-                // 藍色寶石
+                // 劍柄與護手
+                ctx.fillStyle = '#0f172a';
+                ctx.fillRect(-10, -4, 14, 8);
+                ctx.fillStyle = '#94a3b8';
+                ctx.fillRect(4, -10, 6, 20);
+                // 藍寶石
                 ctx.fillStyle = '#38bdf8';
                 ctx.beginPath();
-                ctx.arc(3.5, 0, 4.5, 0, Math.PI * 2);
+                ctx.arc(7, 0, 4, 0, Math.PI * 2);
                 ctx.fill();
-                // 巨型劍身
-                ctx.fillStyle = '#334155';
+                // 巨劍劍身
+                ctx.fillStyle = '#1e293b';
+                ctx.fillRect(10, -7, 46, 14);
+                ctx.fillStyle = '#e2e8f0';
+                ctx.fillRect(10, -7, 46, 4);
                 ctx.beginPath();
-                ctx.moveTo(7, -10);
-                ctx.lineTo(74, -8);
-                ctx.lineTo(90, 0);
-                ctx.lineTo(74, 8);
-                ctx.lineTo(7, 10);
+                ctx.moveTo(56, -7);
+                ctx.lineTo(68, 0);
+                ctx.lineTo(56, 7);
                 ctx.closePath();
                 ctx.fill();
-                // 劍刃高光
-                ctx.fillStyle = '#e2e8f0';
-                ctx.fillRect(7, -10, 66, 3);
-                ctx.fillRect(7, 7, 66, 3);
                 ctx.restore();
             }
 
@@ -1373,43 +1506,41 @@
 
         function drawEnemies() {
             for (const e of enemies) {
+                const lift = e.flipping ? Math.sin(e.flipProgress * Math.PI) * 95 : 0;
+                const y = groundY - lift + Math.sin(e.wobble) * 2;
                 ctx.save();
-                ctx.translate(e.x, e.y);
-                const bounce = e.flipping ? 0 : Math.abs(Math.sin(e.walkPhase)) * 5;
-                if (e.flipping) {
-                    ctx.rotate((1 - e.flipTimer / 0.36) * Math.PI * 2);
-                }
+                ctx.translate(e.x, y);
+                ctx.scale(-e.side, 1);
 
                 // 陰影
-                ctx.fillStyle = 'rgba(0,0,0,0.45)';
+                ctx.fillStyle = 'rgba(0,0,0,0.35)';
                 ctx.beginPath();
-                ctx.ellipse(0, 0, 18, 5, 0, 0, Math.PI * 2);
+                ctx.ellipse(0, lift, 18, 5, 0, 0, Math.PI * 2);
                 ctx.fill();
 
                 // 身體
-                ctx.fillStyle = e.hitFlash > 0 ? '#ffffff' : e.color;
-                ctx.fillRect(-13, -48 - bounce, 26, 38);
-                // 頭部
-                ctx.fillRect(-10, -68 - bounce, 20, 18);
-                // 眼睛
+                ctx.fillStyle = e.color;
+                ctx.fillRect(-13, -44, 26, 36);
                 ctx.fillStyle = '#0f172a';
-                ctx.fillRect(e.x < centerX ? 2 : -8, -62 - bounce, 5, 4);
+                ctx.fillRect(-10, -10, 8, 10);
+                ctx.fillRect(3, -10, 8, 10);
+                // 頭盔與紅眼
+                ctx.fillStyle = '#1e293b';
+                ctx.fillRect(-11, -60, 22, 18);
+                ctx.fillStyle = '#ef4444';
+                ctx.fillRect(2, -52, 6, 4);
 
-                // 重盾標記
-                if (e.type === 'heavy') {
-                    ctx.fillStyle = '#881337';
-                    ctx.fillRect(e.x < centerX ? 10 : -20, -48 - bounce, 10, 34);
+                // 盾牌提示 (紅盾兵)
+                if (e.type === 'red') {
+                    ctx.fillStyle = '#fda4af';
+                    ctx.fillRect(10, -44, 6, 30);
                 }
 
-                // 血條（多血量敵人）
-                if (e.maxHp > 1) {
-                    const bw = 32;
-                    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-                    ctx.fillRect(-bw / 2, -80 - bounce, bw, 5);
-                    ctx.fillStyle = e.color;
-                    ctx.fillRect(-bw / 2, -80 - bounce, bw * (e.hp / e.maxHp), 5);
+                // 頭上血量點
+                for (let h = 0; h < e.maxHp; h++) {
+                    ctx.fillStyle = h < e.hp ? '#fde047' : 'rgba(15,23,42,0.7)';
+                    ctx.fillRect(-e.maxHp * 5 + h * 10, -70, 8, 5);
                 }
-
                 ctx.restore();
             }
         }
@@ -1417,89 +1548,47 @@
         function drawRagdolls() {
             for (const r of ragdolls) {
                 ctx.save();
-                ctx.globalAlpha = Math.max(0, r.life / r.maxLife);
+                ctx.globalAlpha = Math.max(0, r.life / 0.8);
                 ctx.translate(r.x, r.y);
                 ctx.rotate(r.rot);
                 ctx.fillStyle = r.color;
-                ctx.fillRect(-13, -24, 26, 38);
-                ctx.fillRect(-10, -42, 20, 16);
+                ctx.fillRect(-12, -18, 24, 36);
                 ctx.restore();
             }
         }
 
         function drawSlashArcs() {
             for (const s of slashArcs) {
-                const t = 1 - s.life / s.maxLife;
+                const alpha = Math.max(0, s.life / s.maxLife);
                 ctx.save();
-                ctx.globalAlpha = Math.max(0, 1 - t);
                 ctx.translate(s.x, s.y);
                 ctx.scale(s.dir, 1);
-
-                if (s.type === 'punch') {
-                    // 鬥氣拳風衝擊波（1=刺拳直擊、2=上鉤拳升弧、3=下鉤拳重砸弧）
-                    if (s.step === 1) {
-                        const grad = ctx.createLinearGradient(-10, 0, 120, 0);
-                        grad.addColorStop(0, 'rgba(253,224,71,0.95)');
-                        grad.addColorStop(1, 'rgba(249,115,22,0)');
-                        ctx.fillStyle = grad;
-                        ctx.beginPath();
-                        ctx.moveTo(-10, -16);
-                        ctx.lineTo(105 + t * 50, 0);
-                        ctx.lineTo(-10, 16);
-                        ctx.closePath();
-                        ctx.fill();
-                    } else if (s.step === 2) {
-                        // 上鉤拳：由下往上勾出的火焰弧光
-                        ctx.strokeStyle = '#fb923c';
-                        ctx.lineWidth = 26 * (1 - t * 0.6);
-                        ctx.lineCap = 'round';
-                        ctx.beginPath();
-                        ctx.arc(-8, 16, 86, Math.PI * 0.42, -Math.PI * 0.55, true);
-                        ctx.stroke();
-                    } else {
-                        // 下鉤拳：從上往下重轟的金熾巨弧
-                        ctx.strokeStyle = '#fde047';
-                        ctx.lineWidth = 34 * (1 - t * 0.55);
-                        ctx.lineCap = 'round';
-                        ctx.beginPath();
-                        ctx.arc(-8, -22, 98, -Math.PI * 0.65, Math.PI * 0.45, false);
-                        ctx.stroke();
-                    }
-                } else if (s.step === 3) {
-                    // 第三擊突刺：長槍型穿透劍氣
-                    ctx.fillStyle = '#fef08a';
-                    ctx.beginPath();
-                    ctx.moveTo(-25, -18 * (1 - t * 0.5));
-                    ctx.lineTo(135 + t * 40, 0);
-                    ctx.lineTo(-25, 18 * (1 - t * 0.5));
-                    ctx.closePath();
-                    ctx.fill();
+                ctx.globalAlpha = alpha;
+                ctx.strokeStyle = s.fever ? '#fde047' : '#38bdf8';
+                ctx.lineWidth = s.step === 3 ? 16 : 10;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                if (s.step === 1) {
+                    ctx.arc(0, 0, 48, 0.7, -1.2, true);
+                } else if (s.step === 2) {
+                    ctx.arc(0, 0, 52, -1.1, 0.9, false);
                 } else {
-                    // 上斬 / 下斬 弧形巨型刀光
-                    ctx.strokeStyle = s.step === 1 ? '#38bdf8' : '#fbbf24';
-                    ctx.lineWidth = (28 * (1 - t * 0.6));
-                    ctx.lineCap = 'round';
-                    ctx.beginPath();
-                    if (s.step === 1) {
-                        ctx.arc(0, 10, 95, Math.PI * 0.35, -Math.PI * 0.55, true);
-                    } else {
-                        ctx.arc(0, -10, 105, -Math.PI * 0.65, Math.PI * 0.3, false);
-                    }
-                    ctx.stroke();
+                    ctx.moveTo(-45, 0);
+                    ctx.lineTo(65, 0);
                 }
+                ctx.stroke();
                 ctx.restore();
             }
         }
 
         function drawShockwaves() {
             for (const sw of shockwaves) {
-                const alpha = Math.max(0, sw.life / sw.maxLife);
                 ctx.save();
+                ctx.globalAlpha = Math.max(0, sw.life / sw.maxLife);
                 ctx.strokeStyle = sw.color;
-                ctx.globalAlpha = alpha * 0.8;
-                ctx.lineWidth = 6 * alpha;
+                ctx.lineWidth = 4;
                 ctx.beginPath();
-                ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
+                ctx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2);
                 ctx.stroke();
                 ctx.restore();
             }
@@ -1519,71 +1608,64 @@
             for (const ft of floatingTexts) {
                 ctx.save();
                 ctx.globalAlpha = Math.max(0, ft.life / ft.maxLife);
-                ctx.font = `900 ${ft.size}px "Noto Sans TC", sans-serif`;
+                ctx.font = `900 ${ft.size}px 'Noto Sans TC', 'Noto Sans JP', sans-serif`;
                 ctx.textAlign = 'center';
+                ctx.fillStyle = '#0f172a';
+                ctx.fillText(ft.text, ft.x + 2, ft.y + 2);
                 ctx.fillStyle = ft.color;
                 ctx.fillText(ft.text, ft.x, ft.y);
-                ctx.restore();
-            }
-
-            // 中央波次 / 覺醒橫幅
-            if (bannerTimer > 0) {
-                ctx.save();
-                ctx.globalAlpha = Math.min(1, bannerTimer * 2);
-                ctx.font = '900 34px "Noto Sans TC", sans-serif';
-                ctx.textAlign = 'center';
-                ctx.shadowColor = 'rgba(0,0,0,0.9)';
-                ctx.shadowBlur = 14;
-                ctx.fillStyle = bannerColor;
-                ctx.fillText(bannerText, centerX, height * 0.34);
                 ctx.restore();
             }
         }
 
         function render() {
             ctx.save();
-            // 動態縮放與螢幕震動
-            const sx = (Math.random() - 0.5) * shakeMag;
-            const sy = (Math.random() - 0.5) * shakeMag;
-            ctx.translate(centerX + sx, groundY - 40 + sy);
-            ctx.scale(zoomLevel, zoomLevel);
-            ctx.translate(-centerX, -(groundY - 40));
+            if (screenShake > 0.5) {
+                ctx.translate((Math.random() - 0.5) * screenShake, (Math.random() - 0.5) * screenShake);
+            }
 
             drawBackground();
-            drawShockwaves();
-            drawRagdolls();
 
             // 殘影
-            for (const a of afterimages) {
-                drawPlayerCharacter(a.x, a.y, a.dir, a.comboStep, a.fever, (a.life / a.maxLife) * 0.45);
+            for (const ai of player.afterimages) {
+                ctx.save();
+                ctx.globalAlpha = ai.alpha * 0.5;
+                drawPlayerCharacter(ai.x, groundY, ai.facing, true, ai.fever);
+                ctx.restore();
             }
 
             drawEnemies();
-
-            // 主角（受傷閃爍）
-            if (player.invulnTimer <= 0 || Math.floor(globalTime * 20) % 2 === 0) {
-                drawPlayerCharacter(player.x, player.y, player.dir, player.comboStep, feverActive, 1);
-            }
-
+            drawPlayerCharacter(player.x + player.dashOffset, groundY, player.facing, false, feverActive);
+            drawRagdolls();
             drawSlashArcs();
+            drawShockwaves();
             drawParticles();
             drawFloatingTexts();
+
+            if (flashAlpha > 0) {
+                ctx.fillStyle = `rgba(255, 255, 255, ${flashAlpha})`;
+                ctx.fillRect(0, 0, width, height);
+            }
 
             ctx.restore();
         }
 
-        function gameLoop(timestamp) {
-            if (!lastTime) lastTime = timestamp;
-            const dt = (timestamp - lastTime) / 1000;
-            lastTime = timestamp;
-
+        // ============================================================
+        // 11. 主動畫迴圈
+        // ============================================================
+        let lastTime = performance.now();
+        function gameLoop(now) {
+            const dt = Math.min(0.05, (now - lastTime) / 1000);
+            lastTime = now;
             update(dt);
             render();
             requestAnimationFrame(gameLoop);
         }
 
-        updateHUD();
-        window.onload = function () {
+        window.onload = () => {
+            resize();
+            applyLanguage('zh');
+            lastTime = performance.now();
             requestAnimationFrame(gameLoop);
         };
     </script>
