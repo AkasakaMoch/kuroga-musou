@@ -197,11 +197,20 @@
                 每 <strong class="text-yellow-300">20 連擊</strong> 觸發 <strong class="text-amber-200">誓約勝利・沖天光柱清場</strong>，<br>
                 每擊破 <strong class="text-rose-400">30 名敵人</strong> 將迎戰 <strong class="text-rose-300">Boss 連段拼刀</strong>！
             </p>
-            <div id="enemyLegendEl" class="grid grid-cols-2 gap-2 text-left text-xs text-slate-300 bg-slate-950/60 p-3.5 rounded-2xl mb-6 border border-white/10">
+            <div id="enemyLegendEl" class="grid grid-cols-2 gap-2 text-left text-xs text-slate-300 bg-slate-950/60 p-3.5 rounded-2xl mb-4 border border-white/10">
                 <div><span class="inline-block w-2.5 h-2.5 rounded-sm bg-slate-400 mr-1.5"></span>灰衣兵：1 擊必殺</div>
                 <div><span class="inline-block w-2.5 h-2.5 rounded-sm bg-sky-400 mr-1.5"></span>藍甲兵：2 擊（會翻越換邊）</div>
                 <div><span class="inline-block w-2.5 h-2.5 rounded-sm bg-rose-500 mr-1.5"></span>紅盾兵：3 擊重裝</div>
                 <div><span class="inline-block w-2.5 h-2.5 rounded-sm bg-purple-400 mr-1.5"></span>紫影兵：高速突進</div>
+            </div>
+            <!-- 難度選擇按鈕 -->
+            <div class="flex items-center justify-center gap-2 mb-5">
+                <button id="diffEasyBtn" class="flex-1 py-2.5 rounded-xl text-xs sm:text-sm font-black tracking-wider border-2 transition-all cursor-pointer bg-slate-800/80 text-slate-300 border-white/15 hover:bg-slate-700">
+                    🌱 簡單模式
+                </button>
+                <button id="diffNormalBtn" class="flex-1 py-2.5 rounded-xl text-xs sm:text-sm font-black tracking-wider border-2 transition-all cursor-pointer bg-amber-400 text-slate-950 border-amber-300 shadow-[0_0_12px_rgba(251,191,36,0.4)]">
+                    ⚔️ 普通模式
+                </button>
             </div>
             <button id="startBtn" class="w-full py-3.5 rounded-2xl btn-musou text-lg font-black text-slate-950 tracking-widest cursor-pointer">
                 拔劍開斬！
@@ -296,6 +305,14 @@
         const rightBtn = document.getElementById('rightBtn');
         const langZhBtn = document.getElementById('langZhBtn');
         const langJaBtn = document.getElementById('langJaBtn');
+        const diffEasyBtn = document.getElementById('diffEasyBtn');
+        const diffNormalBtn = document.getElementById('diffNormalBtn');
+
+        // 難度設定 ('normal' | 'easy')
+        let difficulty = 'normal';
+        function getExcaliburInterval() { return difficulty === 'easy' ? 5 : 20; }
+        function getEnemySpeedMult() { return difficulty === 'easy' ? 0.5 : 1.0; }
+        function getBaseRangeMult() { return difficulty === 'easy' ? 1.35 : 1.0; }
 
         // ============================================================
         // 2. 多國語言字典 (中文 / 日本語)
@@ -309,15 +326,17 @@
                 feverLabel: '鬥氣值',
                 feverActiveLabel: (t) => `鬥氣覺醒 ${t}s`,
                 feverActiveText: '全螢幕拳擊！',
-                hintNormal: '三段連擊：上斬 → 下斬 → 突刺 ｜ 每 20 連擊釋放沖天光柱！',
+                hintNormal: (n) => `三段連擊：上斬 → 下斬 → 突刺 ｜ 每 ${n} 連擊釋放沖天光柱！`,
                 hintFever: '🔥 FEVER TIME！全螢幕攻擊距離・刺拳 → 上鉤拳 → 雙倍下鉤拳！',
                 leftBtnText: 'A / ← 左斬',
                 rightBtnText: 'D / → 右斬',
                 muteOn: '🔊 音效',
                 muteOff: '🔇 靜音',
                 restartTop: '↻ 重來',
+                diffEasy: '🌱 簡單模式',
+                diffNormal: '⚔️ 普通模式',
                 startTitle: '一劍雙極：<span class="text-amber-400">黑牙無雙</span>',
-                startDesc: '操作左右雙鍵 <strong class="text-sky-300">A / ←</strong> 與 <strong class="text-amber-300">D / →</strong> 斬殺兩側湧來的雜兵！<br>每 <strong class="text-yellow-300">20 連擊</strong> 觸發 <strong class="text-amber-200">誓約勝利・沖天光柱清場</strong>，<br>每擊破 <strong class="text-rose-400">30 名敵人</strong> 將迎戰 <strong class="text-rose-300">Boss 連段拼刀</strong>！',
+                startDesc: (n) => `操作左右雙鍵 <strong class="text-sky-300">A / ←</strong> 與 <strong class="text-amber-300">D / →</strong> 斬殺兩側湧來的雜兵！<br>每 <strong class="text-yellow-300">${n} 連擊</strong> 觸發 <strong class="text-amber-200">誓約勝利・沖天光柱清場</strong>，<br>每擊破 <strong class="text-rose-400">30 名敵人</strong> 將迎戰 <strong class="text-rose-300">Boss 連段拼刀</strong>！`,
                 legend: [
                     '灰衣兵：1 擊必殺',
                     '藍甲兵：2 擊（會翻越換邊）',
@@ -359,15 +378,17 @@
                 feverLabel: '闘気ゲージ',
                 feverActiveLabel: (t) => `闘気覚醒 ${t}s`,
                 feverActiveText: '全画面拳撃！',
-                hintNormal: '3連撃：斬り上げ → 斬り下ろし → 突き ｜ 20連撃ごとに光柱発動！',
+                hintNormal: (n) => `3連撃：斬り上げ → 斬り下ろし → 突き ｜ ${n}連撃ごとに光柱発動！`,
                 hintFever: '🔥 FEVER TIME！全画面攻撃・ジャブ → アッパー → 2倍フック！',
                 leftBtnText: 'A / ← 左斬',
                 rightBtnText: 'D / → 右斬',
                 muteOn: '🔊 効果音',
                 muteOff: '🔇 消音',
                 restartTop: '↻ やり直し',
+                diffEasy: '🌱 イージー',
+                diffNormal: '⚔️ ノーマル',
                 startTitle: '一剣双極：<span class="text-amber-400">黒牙無双</span>',
-                startDesc: '左右キー <strong class="text-sky-300">A / ←</strong> と <strong class="text-amber-300">D / →</strong> で迫り来る敵を斬り伏せろ！<br><span class="text-yellow-300 font-bold">20連撃ごと</span> に <strong class="text-amber-200">約束された勝利の光柱</strong> を発動、<br><strong class="text-rose-400">30体撃破ごと</strong> に <strong class="text-rose-300">BOSS 連撃対決</strong> が発生！',
+                startDesc: (n) => `左右キー <strong class="text-sky-300">A / ←</strong> と <strong class="text-amber-300">D / →</strong> で迫り来る敵を斬り伏せろ！<br><span class="text-yellow-300 font-bold">${n}連撃ごと</span> に <strong class="text-amber-200">約束された勝利の光柱</strong> を発動、<br><strong class="text-rose-400">30体撃破ごと</strong> に <strong class="text-rose-300">BOSS 連撃対決</strong> が発生！`,
                 legend: [
                     '灰兵：1撃で撃破',
                     '青鎧兵：2撃（回り込み）',
@@ -406,6 +427,24 @@
 
         let isMuted = false;
 
+        function applyDifficulty(mode) {
+            difficulty = mode;
+            const activeEasy = 'flex-1 py-2.5 rounded-xl text-xs sm:text-sm font-black tracking-wider border-2 transition-all cursor-pointer bg-emerald-400 text-slate-950 border-emerald-300 shadow-[0_0_12px_rgba(52,211,153,0.45)]';
+            const activeNormal = 'flex-1 py-2.5 rounded-xl text-xs sm:text-sm font-black tracking-wider border-2 transition-all cursor-pointer bg-amber-400 text-slate-950 border-amber-300 shadow-[0_0_12px_rgba(251,191,36,0.4)]';
+            const inactive = 'flex-1 py-2.5 rounded-xl text-xs sm:text-sm font-black tracking-wider border-2 transition-all cursor-pointer bg-slate-800/80 text-slate-300 border-white/15 hover:bg-slate-700';
+
+            if (mode === 'easy') {
+                diffEasyBtn.className = activeEasy;
+                diffNormalBtn.className = inactive;
+            } else {
+                diffEasyBtn.className = inactive;
+                diffNormalBtn.className = activeNormal;
+            }
+            const t = I18N[currentLang];
+            document.getElementById('startDescEl').innerHTML = t.startDesc(getExcaliburInterval());
+            updateHUD();
+        }
+
         function applyLanguage(lang) {
             currentLang = lang;
             const t = I18N[lang];
@@ -419,8 +458,10 @@
                 langZhBtn.className = 'px-4 py-1.5 rounded-full text-xs font-black tracking-wider border transition-all cursor-pointer bg-slate-800/80 text-slate-300 border-white/15 hover:bg-slate-700';
             }
 
+            diffEasyBtn.textContent = t.diffEasy;
+            diffNormalBtn.textContent = t.diffNormal;
             document.getElementById('startTitleEl').innerHTML = t.startTitle;
-            document.getElementById('startDescEl').innerHTML = t.startDesc;
+            document.getElementById('startDescEl').innerHTML = t.startDesc(getExcaliburInterval());
             document.getElementById('enemyLegendEl').innerHTML = `
                 <div><span class="inline-block w-2.5 h-2.5 rounded-sm bg-slate-400 mr-1.5"></span>${t.legend[0]}</div>
                 <div><span class="inline-block w-2.5 h-2.5 rounded-sm bg-sky-400 mr-1.5"></span>${t.legend[1]}</div>
@@ -447,8 +488,8 @@
 
         langZhBtn.addEventListener('click', () => applyLanguage('zh'));
         langJaBtn.addEventListener('click', () => applyLanguage('ja'));
-
-        // ============================================================
+        diffEasyBtn.addEventListener('click', () => applyDifficulty('easy'));
+        diffNormalBtn.addEventListener('click', () => applyDifficulty('normal'));
         // 3. 合成音效引擎 (Web Audio API)
         // ============================================================
         let audioCtx = null;
@@ -810,7 +851,7 @@
                 feverLabelEl.className = 'text-orange-300 hud-glow';
                 feverPctTextEl.textContent = `${Math.floor(pct)}%`;
                 feverBarFillEl.classList.remove('fever-bar-active');
-                modeHintTextEl.textContent = t.hintNormal;
+                modeHintTextEl.textContent = t.hintNormal(getExcaliburInterval());
             }
         }
 
@@ -1174,7 +1215,7 @@
                 type,
                 hp,
                 maxHp: hp,
-                speed,
+                speed: speed * getEnemySpeedMult(),
                 expReward,
                 color,
                 flipping: false,
@@ -1196,7 +1237,7 @@
             if (player.animState === 'whiff' && player.animTimer > 0.06) return;
 
             player.facing = dir;
-            const currentRange = strikeRange * (1 + rangeBonus);
+            const currentRange = strikeRange * getBaseRangeMult() * (1 + rangeBonus);
             const effectiveRange = feverActive ? width : currentRange + 18;
 
             let target = null;
@@ -1347,9 +1388,9 @@
                     addFloatingText(target.x, groundY - 90, I18N[currentLang].floatShield(target.hp), '#fb7185', 16);
                 }
             }
-
-            // 每 20 連擊自動觸發 Saber 風格沖天光柱清場大絕
-            if (combo > 0 && combo % 20 === 0 && combo !== lastExcaliburCombo && !bossActive) {
+            // 依難度連擊數自動觸發 Saber 風格沖天光柱清場大絕 (簡單 5 / 普通 20)
+            const exInterval = getExcaliburInterval();
+            if (combo > 0 && combo % exInterval === 0 && combo !== lastExcaliburCombo && !bossActive) {
                 lastExcaliburCombo = combo;
                 triggerExcalibur();
             }
@@ -1480,7 +1521,7 @@
 
                 leftInRange = false;
                 rightInRange = false;
-                const currentRange = strikeRange * (1 + rangeBonus);
+                const currentRange = strikeRange * getBaseRangeMult() * (1 + rangeBonus);
                 const indicatorRange = feverActive ? width : currentRange + 18;
 
                 for (let i = enemies.length - 1; i >= 0; i--) {
@@ -1601,7 +1642,7 @@
             ctx.fillRect(0, groundY, width, 3);
 
             // 左右攻擊範圍光區
-            const currentRange = strikeRange * (1 + rangeBonus);
+            const currentRange = strikeRange * getBaseRangeMult() * (1 + rangeBonus);
             const activeRange = feverActive ? centerX + 120 : currentRange;
             const drawZone = (side, active, colorRgb) => {
                 const x1 = side < 0 ? centerX - activeRange : centerX + 24;
@@ -2045,6 +2086,7 @@
         window.onload = () => {
             resize();
             applyLanguage('zh');
+            applyDifficulty('normal');
             lastTime = performance.now();
             requestAnimationFrame(gameLoop);
         };
