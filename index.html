@@ -141,11 +141,25 @@
         <div id="bannerText" class="opacity-0 scale-90 transition-all duration-200 px-5 py-2 rounded-2xl bg-slate-950/75 border border-amber-400/50 text-lg sm:text-2xl font-black tracking-wider shadow-2xl"></div>
     </div>
 
+    <!-- Boss 連段拼刀 UI -->
+    <div id="bossOverlay" class="pointer-events-none fixed inset-x-0 top-36 sm:top-40 z-20 hidden px-4">
+        <div class="max-w-lg mx-auto bg-slate-950/85 border border-rose-500/60 rounded-2xl p-3 sm:p-4 shadow-2xl backdrop-blur-sm">
+            <div class="flex items-center justify-between mb-2">
+                <span id="bossNameText" class="text-sm sm:text-base font-black text-rose-400 hud-glow">暗黑大將軍 Lv.1</span>
+                <span id="bossTimeText" class="text-xs font-black text-amber-300 tabular-nums">6.0s</span>
+            </div>
+            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden mb-3 border border-white/10">
+                <div id="bossTimerBar" class="h-full bg-gradient-to-r from-rose-500 to-amber-400 transition-all duration-75" style="width:100%"></div>
+            </div>
+            <div id="bossSeqContainer" class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2"></div>
+        </div>
+    </div>
+
     <!-- 底部：左右雙鍵操作區 -->
     <div class="fixed inset-x-0 bottom-0 z-10 px-4 sm:px-8 safe-bottom pointer-events-none">
         <div class="max-w-3xl mx-auto flex flex-col items-center gap-2">
             <div id="modeHintText" class="text-[11px] sm:text-xs font-bold text-slate-300/90 text-center bg-slate-950/55 px-3 py-1 rounded-full border border-white/10">
-                三段連擊：上斬 → 下斬 → 突刺 ｜ 集滿鬥氣爆發全螢幕拳擊無雙！
+                三段連擊：上斬 → 下斬 → 突刺 ｜ 每 20 連擊釋放沖天光柱！
             </div>
             <div class="w-full flex items-center justify-between gap-4 sm:gap-10 pointer-events-auto">
                 <button id="leftBtn" class="btn-strike flex-1 py-4 sm:py-5 rounded-2xl bg-sky-500/20 hover:bg-sky-500/30 border-2 border-sky-400/60 text-sky-200 flex items-center justify-center gap-2 shadow-lg cursor-pointer">
@@ -180,8 +194,8 @@
             </h1>
             <p id="startDescEl" class="text-sm text-slate-300 mb-6 leading-relaxed">
                 操作左右雙鍵 <strong class="text-sky-300">A / ←</strong> 與 <strong class="text-amber-300">D / →</strong> 斬殺兩側湧來的雜兵！<br>
-                連續命中觸發 <strong class="text-white">上斬 → 下斬 → 突刺</strong> 三連擊，<br>
-                集滿鬥氣爆發 <strong class="text-orange-400">15 秒全螢幕覺醒拳擊</strong>！
+                每 <strong class="text-yellow-300">20 連擊</strong> 觸發 <strong class="text-amber-200">誓約勝利・沖天光柱清場</strong>，<br>
+                每擊破 <strong class="text-rose-400">30 名敵人</strong> 將迎戰 <strong class="text-rose-300">Boss 連段拼刀</strong>！
             </p>
             <div id="enemyLegendEl" class="grid grid-cols-2 gap-2 text-left text-xs text-slate-300 bg-slate-950/60 p-3.5 rounded-2xl mb-6 border border-white/10">
                 <div><span class="inline-block w-2.5 h-2.5 rounded-sm bg-slate-400 mr-1.5"></span>灰衣兵：1 擊必殺</div>
@@ -263,6 +277,12 @@
         const modeHintTextEl = document.getElementById('modeHintText');
         const bannerTextEl = document.getElementById('bannerText');
 
+        const bossOverlay = document.getElementById('bossOverlay');
+        const bossNameTextEl = document.getElementById('bossNameText');
+        const bossTimeTextEl = document.getElementById('bossTimeText');
+        const bossTimerBarEl = document.getElementById('bossTimerBar');
+        const bossSeqContainer = document.getElementById('bossSeqContainer');
+
         const startOverlay = document.getElementById('startOverlay');
         const gameOverOverlay = document.getElementById('gameOverOverlay');
         const levelUpOverlay = document.getElementById('levelUpOverlay');
@@ -289,7 +309,7 @@
                 feverLabel: '鬥氣值',
                 feverActiveLabel: (t) => `鬥氣覺醒 ${t}s`,
                 feverActiveText: '全螢幕拳擊！',
-                hintNormal: '三段連擊：上斬 → 下斬 → 突刺 ｜ 集滿鬥氣爆發全螢幕拳擊無雙！',
+                hintNormal: '三段連擊：上斬 → 下斬 → 突刺 ｜ 每 20 連擊釋放沖天光柱！',
                 hintFever: '🔥 FEVER TIME！全螢幕攻擊距離・刺拳 → 上鉤拳 → 雙倍下鉤拳！',
                 leftBtnText: 'A / ← 左斬',
                 rightBtnText: 'D / → 右斬',
@@ -297,7 +317,7 @@
                 muteOff: '🔇 靜音',
                 restartTop: '↻ 重來',
                 startTitle: '一劍雙極：<span class="text-amber-400">黑牙無雙</span>',
-                startDesc: '操作左右雙鍵 <strong class="text-sky-300">A / ←</strong> 與 <strong class="text-amber-300">D / →</strong> 斬殺兩側湧來的雜兵！<br>連續命中觸發 <strong class="text-white">上斬 → 下斬 → 突刺</strong> 三連擊，<br>集滿鬥氣爆發 <strong class="text-orange-400">15 秒全螢幕覺醒拳擊</strong>！',
+                startDesc: '操作左右雙鍵 <strong class="text-sky-300">A / ←</strong> 與 <strong class="text-amber-300">D / →</strong> 斬殺兩側湧來的雜兵！<br>每 <strong class="text-yellow-300">20 連擊</strong> 觸發 <strong class="text-amber-200">誓約勝利・沖天光柱清場</strong>，<br>每擊破 <strong class="text-rose-400">30 名敵人</strong> 將迎戰 <strong class="text-rose-300">Boss 連段拼刀</strong>！',
                 legend: [
                     '灰衣兵：1 擊必殺',
                     '藍甲兵：2 擊（會翻越換邊）',
@@ -320,10 +340,17 @@
                 bannerFever: '🔥 鬥氣覺醒！全螢幕拳擊無雙！',
                 bannerFeverEnd: '鬥氣消散',
                 floatMiss: '揮空！',
+                floatHit: '命中！',
                 floatPunch3: '下鉤拳・破甲！',
                 floatFlip: '換位！',
                 floatShield: (hp) => `護盾 ${hp}`,
-                ranks: ['一閃', '連擊', '疾風怒濤', '鬼神連斬', '黑牙亂舞', '破軍無雙']
+                ranks: ['一閃', '連擊', '疾風怒濤', '鬼神連斬', '黑牙亂舞', '破軍無雙'],
+                bossBanner: '⚠ 強敵來襲！BOSS 連段對決！',
+                bossName: (n) => `暗黑大將軍 Lv.${n}`,
+                bossWin: '💥 處決成功！鬥氣全滿！',
+                bossFail: '被震退了！',
+                bossWrong: '按錯！',
+                excaliburBanner: '✨ 誓約勝利・破曉光柱！'
             },
             ja: {
                 docTitle: '一剣双極：黒牙無双 (OFDP Mode)',
@@ -332,7 +359,7 @@
                 feverLabel: '闘気ゲージ',
                 feverActiveLabel: (t) => `闘気覚醒 ${t}s`,
                 feverActiveText: '全画面拳撃！',
-                hintNormal: '3連撃：斬り上げ → 斬り下ろし → 突き ｜ 闘気満タンで全画面無双！',
+                hintNormal: '3連撃：斬り上げ → 斬り下ろし → 突き ｜ 20連撃ごとに光柱発動！',
                 hintFever: '🔥 FEVER TIME！全画面攻撃・ジャブ → アッパー → 2倍フック！',
                 leftBtnText: 'A / ← 左斬',
                 rightBtnText: 'D / → 右斬',
@@ -340,7 +367,7 @@
                 muteOff: '🔇 消音',
                 restartTop: '↻ やり直し',
                 startTitle: '一剣双極：<span class="text-amber-400">黒牙無双</span>',
-                startDesc: '左右キー <strong class="text-sky-300">A / ←</strong> と <strong class="text-amber-300">D / →</strong> で迫り来る敵を斬り伏せろ！<br>連続命中で <strong class="text-white">斬り上げ → 斬り下ろし → 突き</strong> の3連撃、<br>闘気満タンで <strong class="text-orange-400">15秒間・全画面覚醒拳撃</strong>！',
+                startDesc: '左右キー <strong class="text-sky-300">A / ←</strong> と <strong class="text-amber-300">D / →</strong> で迫り来る敵を斬り伏せろ！<br><span class="text-yellow-300 font-bold">20連撃ごと</span> に <strong class="text-amber-200">約束された勝利の光柱</strong> を発動、<br><strong class="text-rose-400">30体撃破ごと</strong> に <strong class="text-rose-300">BOSS 連撃対決</strong> が発生！',
                 legend: [
                     '灰兵：1撃で撃破',
                     '青鎧兵：2撃（回り込み）',
@@ -363,10 +390,17 @@
                 bannerFever: '🔥 闘気覚醒！全画面拳撃無双！',
                 bannerFeverEnd: '闘気が消えた',
                 floatMiss: '空振り！',
+                floatHit: 'ヒット！',
                 floatPunch3: '剛腕フック・破甲！',
                 floatFlip: '回り込み！',
                 floatShield: (hp) => `盾 ${hp}`,
-                ranks: ['一閃', '連撃', '疾風怒濤', '鬼神連斬', '黒牙乱舞', '破軍無双']
+                ranks: ['一閃', '連撃', '疾風怒濤', '鬼神連斬', '黒牙乱舞', '破軍無双'],
+                bossBanner: '⚠ 強敵襲来！BOSS 連撃対決！',
+                bossName: (n) => `暗黒大将軍 Lv.${n}`,
+                bossWin: '💥 処刑成功！闘気MAX！',
+                bossFail: '弾き飛ばされた！',
+                bossWrong: 'ミス！',
+                excaliburBanner: '✨ 約束された勝利の剣・光柱！'
             }
         };
 
@@ -407,6 +441,7 @@
             muteBtn.textContent = isMuted ? t.muteOff : t.muteOn;
             leftBtn.querySelectorAll('span')[1].textContent = t.leftBtnText;
             rightBtn.querySelectorAll('span')[1].textContent = t.rightBtnText;
+            if (bossActive) renderBossUI();
             updateHUD();
         }
 
@@ -482,11 +517,19 @@
                 gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
                 osc.start(now);
                 osc.stop(now + 0.26);
-            } else if (type === 'fever') {
+            } else if (type === 'fever' || type === 'excalibur') {
                 osc.type = 'triangle';
                 osc.frequency.setValueAtTime(300, now);
-                osc.frequency.exponentialRampToValueAtTime(900, now + 0.35);
-                gain.gain.setValueAtTime(0.2, now);
+                osc.frequency.exponentialRampToValueAtTime(920, now + 0.42);
+                gain.gain.setValueAtTime(0.22, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
+                osc.start(now);
+                osc.stop(now + 0.5);
+            } else if (type === 'boss') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(110, now);
+                osc.frequency.exponentialRampToValueAtTime(50, now + 0.36);
+                gain.gain.setValueAtTime(0.24, now);
                 gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
                 osc.start(now);
                 osc.stop(now + 0.4);
@@ -539,7 +582,6 @@
         let slowMoTimer = 0;
         let screenShake = 0;
         let flashAlpha = 0;
-        let bannerTimer = 0;
         let bannerTimeout = null;
 
         // 經驗與等級 (肉鴿成長)
@@ -561,13 +603,32 @@
         let feverActive = false;
         let feverTimer = 0;
 
+        // Saber 風格沖天光柱清場大絕 (每 20 連擊觸發)
+        let excaliburActive = false;
+        let excaliburTimer = 0;
+        const EXCALIBUR_DURATION = 1.65;
+        let lastExcaliburCombo = 0;
+        let excaliburSlashed = false;
+        // Boss 連段拼刀對決 (每 30 擊破觸發)
+        let bossCount = 0;
+        let nextBossKO = 30;
+        let bossActive = false;
+        let bossSide = 1;
+        let bossX = 0;
+        let bossHitFlash = 0;
+        let bossKnockback = 0;
+        let bossSequence = [];
+        let bossStep = 0;
+        let bossTimer = 0;
+        let bossMaxTimer = 6.0;
+
         // 玩家「黑牙」狀態
         const player = {
             x: centerX,
             facing: 1, // 1: 右, -1: 左
             hp: 5,
             maxHp: 5,
-            animState: 'idle', // idle | attack | whiff | hurt
+            animState: 'idle', // idle | attack | whiff | hurt | excalibur
             animTimer: 0,
             attackDuration: 0.24,
             comboStep: 0, // 1, 2, 3
@@ -778,7 +839,7 @@
         }
 
         // ============================================================
-        // 7. 遊戲流程控制 (開始 / 升級 / 結束)
+        // 7. 遊戲流程控制 (開始 / 升級 / 結束 / 大絕 / Boss戰)
         // ============================================================
         function resetGame() {
             score = 0;
@@ -809,6 +870,19 @@
             feverEnergy = 0;
             feverActive = false;
             feverTimer = 0;
+
+            excaliburActive = false;
+            excaliburTimer = 0;
+            lastExcaliburCombo = 0;
+
+            bossCount = 0;
+            nextBossKO = 30;
+            bossActive = false;
+            bossSequence = [];
+            bossStep = 0;
+            bossHitFlash = 0;
+            bossKnockback = 0;
+            bossOverlay.classList.add('hidden');
 
             player.x = centerX;
             player.facing = 1;
@@ -841,7 +915,6 @@
             while (exp >= expToNext) {
                 exp -= expToNext;
                 level++;
-                // 明顯的線性＋指數遞增曲線
                 expToNext = Math.floor((expToNext + 40) * 1.35);
                 openLevelUp();
                 break;
@@ -880,6 +953,7 @@
 
         function triggerGameOver() {
             gameState = 'gameover';
+            bossOverlay.classList.add('hidden');
             document.getElementById('finalScore').textContent = score.toLocaleString();
             document.getElementById('finalKO').textContent = koCount;
             document.getElementById('finalMaxCombo').textContent = maxCombo;
@@ -900,6 +974,167 @@
             showBanner(I18N[currentLang].bannerFever, '#fde047', 1.6);
         }
 
+        function triggerExcalibur() {
+            excaliburActive = true;
+            excaliburTimer = EXCALIBUR_DURATION;
+            excaliburSlashed = false;
+            player.animState = 'excalibur';
+            player.dashOffset = 0;
+            slowMoTimer = 0.26;
+            screenShake = 22;
+            flashAlpha = 0.85;
+            playSound('excalibur');
+            showBanner(I18N[currentLang].excaliburBanner, '#fef08a', 1.55);
+
+            for (const e of enemies) {
+                ragdolls.push({
+                    x: e.x,
+                    y: groundY - 35,
+                    vx: Math.sign(e.x - centerX || 1) * (460 + Math.random() * 220),
+                    vy: -340 - Math.random() * 180,
+                    rot: 0,
+                    vRot: (Math.random() < 0.5 ? -1 : 1) * 14,
+                    color: e.color,
+                    life: 0.85
+                });
+                koCount++;
+                waveKills++;
+                score += Math.floor(200 * scoreMult);
+            }
+            enemies = [];
+            addShockwave(centerX, groundY - 60, '#fef08a', 420);
+            addParticles(centerX, groundY - 110, 44, '#fde047', 420);
+            updateHUD();
+        }
+
+        function startBossBattle() {
+            bossActive = true;
+            bossCount++;
+            nextBossKO += 30;
+            bossSide = Math.random() < 0.5 ? -1 : 1;
+            bossX = centerX + bossSide * Math.min(250, width * 0.32);
+            bossHitFlash = 0;
+            bossKnockback = 0;
+
+            const len = 5 + bossCount;
+            bossSequence = [];
+            for (let i = 0; i < len; i++) {
+                bossSequence.push(Math.random() < 0.5 ? -1 : 1);
+            }
+            bossStep = 0;
+            bossMaxTimer = Math.max(3.8, 6.2 - bossCount * 0.25);
+            bossTimer = bossMaxTimer;
+
+            for (const e of enemies) {
+                ragdolls.push({
+                    x: e.x,
+                    y: groundY - 30,
+                    vx: Math.sign(e.x - centerX || 1) * 400,
+                    vy: -260,
+                    rot: 0,
+                    vRot: 12,
+                    color: e.color,
+                    life: 0.7
+                });
+            }
+            enemies = [];
+            slowMoTimer = 0.22;
+            screenShake = 18;
+            flashAlpha = 0.5;
+            playSound('boss');
+            showBanner(I18N[currentLang].bossBanner, '#fb7185', 1.55);
+            renderBossUI();
+            bossOverlay.classList.remove('hidden');
+        }
+
+        function renderBossUI() {
+            bossNameTextEl.textContent = I18N[currentLang].bossName(bossCount);
+            bossTimeTextEl.textContent = `${Math.max(0, bossTimer).toFixed(1)}s`;
+            bossTimerBarEl.style.width = `${Math.max(0, (bossTimer / bossMaxTimer) * 100)}%`;
+            bossSeqContainer.innerHTML = '';
+            bossSequence.forEach((d, idx) => {
+                const pill = document.createElement('span');
+                const isLeft = d < 0;
+                const arrow = isLeft ? '←' : '→';
+                if (idx < bossStep) {
+                    pill.className = 'w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-emerald-500/25 border border-emerald-400/70 text-emerald-300 flex items-center justify-center font-black opacity-75';
+                    pill.textContent = '✓';
+                } else if (idx === bossStep) {
+                    pill.className = isLeft
+                        ? 'w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-sky-400 text-slate-950 border-2 border-white flex items-center justify-center font-black text-lg scale-110 shadow-[0_0_18px_rgba(56,189,248,0.85)]'
+                        : 'w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-amber-400 text-slate-950 border-2 border-white flex items-center justify-center font-black text-lg scale-110 shadow-[0_0_18px_rgba(251,191,36,0.85)]';
+                    pill.textContent = arrow;
+                } else {
+                    pill.className = isLeft
+                        ? 'w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-sky-500/20 border border-sky-400/60 text-sky-300 flex items-center justify-center font-black'
+                        : 'w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-amber-500/20 border border-amber-400/60 text-amber-300 flex items-center justify-center font-black';
+                    pill.textContent = arrow;
+                }
+                bossSeqContainer.appendChild(pill);
+            });
+        }
+
+        function handleBossInput(dir) {
+            if (!bossActive) return;
+            const expected = bossSequence[bossStep];
+            if (dir === expected) {
+                bossStep++;
+                player.facing = bossSide;
+                player.afterimages.push({
+                    x: player.x + player.dashOffset,
+                    facing: player.facing,
+                    alpha: 0.65,
+                    fever: feverActive
+                });
+                player.dashOffset = bossSide * Math.min(180, Math.abs(bossX - centerX) - 56);
+                player.comboStep = (player.comboStep % 3) + 1;
+                player.animState = 'attack';
+                player.attackDuration = 0.18;
+                player.animTimer = 0.18;
+
+                bossHitFlash = 0.18;
+                bossKnockback = bossSide * 26;
+                slowMoTimer = 0.04;
+                screenShake = 11;
+                playSound(feverActive ? 'punch' : (player.comboStep === 3 ? 'thrust' : 'slash1'));
+                addParticles(bossX, groundY - 64, 16, '#fde047', 310);
+                addShockwave(bossX, groundY - 64, '#fb7185', 95);
+                addFloatingText(bossX, groundY - 125, I18N[currentLang].floatHit, '#fef08a', 22);
+
+                if (bossStep >= bossSequence.length) {
+                    bossActive = false;
+                    bossOverlay.classList.add('hidden');
+                    ragdolls.push({
+                        x: bossX,
+                        y: groundY - 56,
+                        vx: bossSide * 560,
+                        vy: -380,
+                        rot: 0,
+                        vRot: bossSide * 14,
+                        color: '#be123c',
+                        life: 1.0
+                    });
+                    score += Math.floor(3000 * scoreMult);
+                    feverEnergy = MAX_FEVER;
+                    if (player.hp < player.maxHp) player.hp++;
+                    slowMoTimer = 0.28;
+                    flashAlpha = 0.7;
+                    screenShake = 20;
+                    playSound('fever');
+                    showBanner(I18N[currentLang].bossWin, '#fde047', 1.65);
+                    gainExp(120);
+                } else {
+                    renderBossUI();
+                }
+            } else {
+                bossTimer = Math.max(0.1, bossTimer - 0.55);
+                screenShake = 8;
+                playSound('miss');
+                addFloatingText(centerX, groundY - 115, I18N[currentLang].bossWrong, '#fb7185', 20);
+                renderBossUI();
+            }
+        }
+
         // ============================================================
         // 8. 敵人生成與戰鬥判定
         // ============================================================
@@ -909,26 +1144,26 @@
             const r = Math.random();
             let type = 'grey';
             let hp = 1;
-            let speed = 115 + wave * 12;
+            let speed = 155 + wave * 18;
             let expReward = 15;
             let color = '#94a3b8';
 
             if (wave >= 2 && r > 0.72) {
                 type = 'purple';
                 hp = 1;
-                speed = 195 + wave * 16;
+                speed = 250 + wave * 22;
                 expReward = 20;
                 color = '#c084fc';
             } else if (wave >= 3 && r > 0.55) {
                 type = 'red';
                 hp = 3;
-                speed = 88 + wave * 8;
+                speed = 122 + wave * 13;
                 expReward = 40;
                 color = '#f43f5e';
             } else if (r > 0.35) {
                 type = 'blue';
                 hp = 2;
-                speed = 128 + wave * 10;
+                speed = 172 + wave * 16;
                 expReward = 25;
                 color = '#38bdf8';
             }
@@ -953,13 +1188,17 @@
         function performStrike(dir) {
             if (gameState !== 'playing') return;
             ensureAudio();
+            if (excaliburActive) return;
+            if (bossActive) {
+                handleBossInput(dir);
+                return;
+            }
             if (player.animState === 'whiff' && player.animTimer > 0.06) return;
 
             player.facing = dir;
             const currentRange = strikeRange * (1 + rangeBonus);
             const effectiveRange = feverActive ? width : currentRange + 18;
 
-            // 尋找該方向最近敵人
             let target = null;
             let bestDist = Infinity;
             for (const e of enemies) {
@@ -974,26 +1213,24 @@
                 }
             }
 
-            // 揮空判定
             if (!target) {
                 player.animState = 'whiff';
                 player.animTimer = 0.24 * whiffMult;
                 player.comboStep = 0;
                 combo = 0;
+                lastExcaliburCombo = 0;
                 playSound('miss');
                 addFloatingText(player.x + dir * 40, groundY - 95, I18N[currentLang].floatMiss, '#94a3b8', 18);
                 updateHUD();
                 return;
             }
 
-            // 命中！推進三段連擊 (1 -> 2 -> 3 -> 1)
             player.comboStep = (player.comboStep % 3) + 1;
             player.comboResetTimer = 0.72;
             player.animState = 'attack';
             player.attackDuration = feverActive ? 0.16 : 0.21;
             player.animTimer = player.attackDuration;
 
-            // 殘影與衝刺感
             const hitX = target.x;
             const dashDist = Math.min(Math.abs(hitX - centerX) * 0.45, 220);
             player.afterimages.push({
@@ -1004,14 +1241,12 @@
             });
             player.dashOffset = dir * dashDist;
 
-            // 計算傷害
             let dmg = 1;
             if (player.comboStep === 3) {
                 dmg += finisherBonusDmg;
-                if (feverActive) dmg += 1; // 覺醒下鉤拳雙倍破甲
+                if (feverActive) dmg += 1;
             }
 
-            // 音效與特效
             if (feverActive) {
                 playSound('punch');
                 slashArcs.push({
@@ -1047,7 +1282,6 @@
             addParticles(hitX, groundY - 38, feverActive ? 16 : 10, feverActive ? '#fbbf24' : '#38bdf8', 280);
 
             if (target.hp <= 0) {
-                // 擊殺
                 enemies = enemies.filter(e => e !== target);
                 koCount++;
                 combo++;
@@ -1068,7 +1302,6 @@
 
                 playSound('kill');
 
-                // 嗜血戰意回復
                 if (lifestealActive) {
                     lifestealCounter++;
                     if (lifestealCounter >= 20) {
@@ -1077,7 +1310,6 @@
                     }
                 }
 
-                // 累積鬥氣
                 if (!feverActive) {
                     feverEnergy = Math.min(MAX_FEVER, feverEnergy + (8 + (target.type === 'red' ? 6 : 2)) * feverGainMult);
                     if (feverEnergy >= MAX_FEVER) {
@@ -1085,18 +1317,19 @@
                     }
                 }
 
-                // 獲得經驗
                 gainExp(target.expReward);
 
-                // 波次推進
                 if (waveKills >= waveTarget) {
                     wave++;
                     waveKills = 0;
                     waveTarget = Math.floor(15 + wave * 6);
                     showBanner(I18N[currentLang].bannerWaveNext(wave), '#38bdf8', 1.2);
                 }
+
+                if (koCount >= nextBossKO && !bossActive) {
+                    startBossBattle();
+                }
             } else {
-                // 尚未擊殺：藍甲兵翻越換邊 / 紅盾兵擊退
                 combo++;
                 if (combo > maxCombo) maxCombo = combo;
                 if (!feverActive) {
@@ -1113,6 +1346,12 @@
                     target.x += dir * 65;
                     addFloatingText(target.x, groundY - 90, I18N[currentLang].floatShield(target.hp), '#fb7185', 16);
                 }
+            }
+
+            // 每 20 連擊自動觸發 Saber 風格沖天光柱清場大絕
+            if (combo > 0 && combo % 20 === 0 && combo !== lastExcaliburCombo && !bossActive) {
+                lastExcaliburCombo = combo;
+                triggerExcalibur();
             }
 
             updateHUD();
@@ -1151,9 +1390,28 @@
             player.auraPhase += dt * 12;
             player.dashOffset *= Math.pow(0.001, dt);
 
+            if (excaliburActive) {
+                excaliburTimer -= dt;
+                const progress = 1 - excaliburTimer / EXCALIBUR_DURATION;
+                // 進度過半時觸發「重斬落下」瞬間的震動、閃光與橫向衝擊波
+                if (progress >= 0.55 && !excaliburSlashed) {
+                    excaliburSlashed = true;
+                    screenShake = 26;
+                    flashAlpha = 0.75;
+                    playSound('thrust');
+                    addShockwave(player.x + player.facing * 90, groundY - 30, '#fde047', 340);
+                    addParticles(player.x + player.facing * 120, groundY - 25, 36, '#fef08a', 460);
+                }
+                screenShake = Math.max(screenShake, 7);
+                if (excaliburTimer <= 0) {
+                    excaliburActive = false;
+                    player.animState = 'idle';
+                }
+            }
+
             if (player.animTimer > 0) {
                 player.animTimer -= dt;
-                if (player.animTimer <= 0) {
+                if (player.animTimer <= 0 && !excaliburActive) {
                     player.animState = 'idle';
                 }
             }
@@ -1165,7 +1423,6 @@
                 }
             }
 
-            // Fever Time 倒數
             if (feverActive) {
                 feverTimer -= dt;
                 if (Math.random() < 0.65) {
@@ -1188,54 +1445,24 @@
                 }
             }
 
-            // 殘影淡出
             for (const ai of player.afterimages) ai.alpha -= dt * 2.8;
             player.afterimages = player.afterimages.filter(ai => ai.alpha > 0);
 
-            // 生成敵人
-            spawnTimer -= sdt;
-            if (spawnTimer <= 0) {
-                spawnEnemy();
-                const baseInterval = Math.max(0.32, 1.05 - wave * 0.08);
-                spawnTimer = baseInterval * (0.75 + Math.random() * 0.5);
-            }
-
-            // 更新敵人與範圍提示
-            leftInRange = false;
-            rightInRange = false;
-            const currentRange = strikeRange * (1 + rangeBonus);
-            const indicatorRange = feverActive ? width : currentRange + 18;
-
-            for (let i = enemies.length - 1; i >= 0; i--) {
-                const e = enemies[i];
-                e.wobble += sdt * 8;
-                if (e.flipping) {
-                    e.flipProgress += sdt * 2.8;
-                    if (e.flipProgress >= 1) {
-                        e.flipping = false;
-                        e.x = e.flipTargetX;
-                    } else {
-                        e.x = e.flipStartX + (e.flipTargetX - e.flipStartX) * e.flipProgress;
-                    }
-                    continue;
-                }
-
-                e.x += -e.side * e.speed * sdt;
-                const dist = Math.abs(e.x - centerX);
-                if (dist <= indicatorRange) {
-                    if (e.x < centerX) leftInRange = true;
-                    else rightInRange = true;
-                }
-
-                // 敵人撞到主角
-                if (dist < 28) {
-                    enemies.splice(i, 1);
+            if (bossActive) {
+                bossTimer -= dt;
+                if (bossHitFlash > 0) bossHitFlash -= dt;
+                bossKnockback *= Math.pow(0.001, dt);
+                renderBossUI();
+                if (bossTimer <= 0) {
+                    bossActive = false;
+                    bossOverlay.classList.add('hidden');
                     player.hp--;
                     combo = 0;
-                    screenShake = 16;
+                    lastExcaliburCombo = 0;
+                    screenShake = 18;
                     flashAlpha = 0.45;
                     playSound('hurt');
-                    addParticles(centerX, groundY - 35, 18, '#f43f5e', 260);
+                    showBanner(I18N[currentLang].bossFail, '#fb7185', 1.2);
                     if (player.hp <= 0) {
                         player.hp = 0;
                         updateHUD();
@@ -1243,9 +1470,59 @@
                         return;
                     }
                 }
+            } else if (!excaliburActive) {
+                spawnTimer -= sdt;
+                if (spawnTimer <= 0) {
+                    spawnEnemy();
+                    const baseInterval = Math.max(0.28, 0.95 - wave * 0.08);
+                    spawnTimer = baseInterval * (0.75 + Math.random() * 0.5);
+                }
+
+                leftInRange = false;
+                rightInRange = false;
+                const currentRange = strikeRange * (1 + rangeBonus);
+                const indicatorRange = feverActive ? width : currentRange + 18;
+
+                for (let i = enemies.length - 1; i >= 0; i--) {
+                    const e = enemies[i];
+                    e.wobble += sdt * 8;
+                    if (e.flipping) {
+                        e.flipProgress += sdt * 2.8;
+                        if (e.flipProgress >= 1) {
+                            e.flipping = false;
+                            e.x = e.flipTargetX;
+                        } else {
+                            e.x = e.flipStartX + (e.flipTargetX - e.flipStartX) * e.flipProgress;
+                        }
+                        continue;
+                    }
+
+                    e.x += -e.side * e.speed * sdt;
+                    const dist = Math.abs(e.x - centerX);
+                    if (dist <= indicatorRange) {
+                        if (e.x < centerX) leftInRange = true;
+                        else rightInRange = true;
+                    }
+
+                    if (dist < 28) {
+                        enemies.splice(i, 1);
+                        player.hp--;
+                        combo = 0;
+                        lastExcaliburCombo = 0;
+                        screenShake = 16;
+                        flashAlpha = 0.45;
+                        playSound('hurt');
+                        addParticles(centerX, groundY - 35, 18, '#f43f5e', 260);
+                        if (player.hp <= 0) {
+                            player.hp = 0;
+                            updateHUD();
+                            triggerGameOver();
+                            return;
+                        }
+                    }
+                }
             }
 
-            // 更新布娃娃飛出
             for (const r of ragdolls) {
                 r.x += r.vx * sdt;
                 r.y += r.vy * sdt;
@@ -1255,11 +1532,9 @@
             }
             ragdolls = ragdolls.filter(r => r.life > 0);
 
-            // 更新刀光
             for (const s of slashArcs) s.life -= dt;
             slashArcs = slashArcs.filter(s => s.life > 0);
 
-            // 更新震盪波
             for (const sw of shockwaves) {
                 sw.life -= dt;
                 const p = 1 - sw.life / sw.maxLife;
@@ -1267,7 +1542,6 @@
             }
             shockwaves = shockwaves.filter(sw => sw.life > 0);
 
-            // 更新粒子
             for (const p of particles) {
                 p.x += p.vx * sdt;
                 p.y += p.vy * sdt;
@@ -1276,7 +1550,6 @@
             }
             particles = particles.filter(p => p.life > 0);
 
-            // 更新浮動文字
             for (const ft of floatingTexts) {
                 ft.y += ft.vy * dt;
                 ft.life -= dt;
@@ -1290,7 +1563,7 @@
         }
 
         // ============================================================
-        // 10. 繪圖系統 (背景、範圍區、黑牙、雜兵、特效)
+        // 10. 繪圖系統 (保留原本美術風格)
         // ============================================================
         function drawBackground() {
             const bgGrad = ctx.createLinearGradient(0, 0, 0, height);
@@ -1351,6 +1624,7 @@
 
             const bob = Math.sin(player.auraPhase * 0.5) * 2.5;
             const isAtk = player.animState === 'attack' && !isGhost;
+            const isEx = player.animState === 'excalibur' && !isGhost;
 
             // Fever 鬥氣火焰光環
             if (isFever && !isGhost) {
@@ -1407,9 +1681,9 @@
             ctx.fillRect(-14, -34 + bob, 6, 8);
 
             // 頭部
-            ctx.fillStyle = '#fde68a'; // 金髮
+            ctx.fillStyle = '#fde68a';
             ctx.fillRect(-16, -64 + bob, 32, 26);
-            ctx.fillStyle = '#f7d8b5'; // 臉部
+            ctx.fillStyle = '#f7d8b5';
             ctx.fillRect(-12, -56 + bob, 24, 18);
             // 紫色挑染
             ctx.fillStyle = '#4c1d95';
@@ -1432,14 +1706,14 @@
             ctx.fillRect(6, -50 + bob, 4, 5);
 
             // 武器 / 拳頭
-            if (isFever) {
+            if (isFever && !isEx) {
                 if (isAtk) {
                     const step = player.comboStep;
                     let fx = 28;
                     let fy = -34 + bob;
-                    if (step === 1) { fx = 38; fy = -36 + bob; } // 刺拳
-                    else if (step === 2) { fx = 24; fy = -64 + bob; } // 上鉤拳
-                    else { fx = 34; fy = -18 + bob; } // 下鉤拳
+                    if (step === 1) { fx = 38; fy = -36 + bob; }
+                    else if (step === 2) { fx = 24; fy = -64 + bob; }
+                    else { fx = 34; fy = -18 + bob; }
 
                     ctx.fillStyle = '#fde047';
                     ctx.shadowColor = '#f97316';
@@ -1449,7 +1723,6 @@
                     ctx.fill();
                     ctx.shadowBlur = 0;
                 } else {
-                    // Fever 待機：舉起雙發光拳頭
                     const glowBob = Math.sin(player.auraPhase * 0.9) * 3;
                     ctx.fillStyle = '#fde047';
                     ctx.shadowColor = '#f97316';
@@ -1461,15 +1734,29 @@
                     ctx.shadowBlur = 0;
                 }
             } else {
-                // 大劍三段式連擊姿勢
+                // 放大版大劍
                 let swordAngle = -0.35;
                 let swordX = 12;
                 let swordY = -28 + bob;
 
-                if (isAtk) {
-                    if (player.comboStep === 1) { swordAngle = -1.45; swordY = -44 + bob; } // 上斬舉劍
-                    else if (player.comboStep === 2) { swordAngle = 0.65; swordY = -22 + bob; } // 下斬
-                    else { swordAngle = 0.0; swordX = 28; swordY = -30 + bob; } // 突刺
+                if (isEx) {
+                    const progress = 1 - excaliburTimer / EXCALIBUR_DURATION;
+                    if (progress < 0.55) {
+                        // 蓄力：高舉大劍直指天際
+                        swordAngle = -Math.PI / 2;
+                        swordX = 4;
+                        swordY = -66 + bob;
+                    } else {
+                        // 揮砍：順勢重劈而下
+                        const slashT = Math.min(1, (progress - 0.55) / 0.16);
+                        swordAngle = -Math.PI / 2 + slashT * (Math.PI / 2 + 0.35);
+                        swordX = 4 + slashT * 20;
+                        swordY = -66 + bob + slashT * 38;
+                    }
+                } else if (isAtk) {
+                    if (player.comboStep === 1) { swordAngle = -1.45; swordY = -44 + bob; }
+                    else if (player.comboStep === 2) { swordAngle = 0.65; swordY = -22 + bob; }
+                    else { swordAngle = 0.0; swordX = 28; swordY = -30 + bob; }
                 } else if (player.comboStep === 1) {
                     swordAngle = -1.35; swordY = -44 + bob;
                 }
@@ -1477,30 +1764,71 @@
                 ctx.save();
                 ctx.translate(swordX, swordY);
                 ctx.rotate(swordAngle);
+                if (isEx) {
+                    ctx.shadowColor = '#fde047';
+                    ctx.shadowBlur = 28;
+                }
                 // 劍柄與護手
                 ctx.fillStyle = '#0f172a';
-                ctx.fillRect(-10, -4, 14, 8);
+                ctx.fillRect(-14, -5, 18, 10);
                 ctx.fillStyle = '#94a3b8';
-                ctx.fillRect(4, -10, 6, 20);
+                ctx.fillRect(4, -15, 8, 30);
                 // 藍寶石
                 ctx.fillStyle = '#38bdf8';
                 ctx.beginPath();
-                ctx.arc(7, 0, 4, 0, Math.PI * 2);
+                ctx.arc(8, 0, 5.5, 0, Math.PI * 2);
                 ctx.fill();
-                // 巨劍劍身
-                ctx.fillStyle = '#1e293b';
-                ctx.fillRect(10, -7, 46, 14);
-                ctx.fillStyle = '#e2e8f0';
-                ctx.fillRect(10, -7, 46, 4);
+                // 放大版巨劍劍身
+                ctx.fillStyle = isEx ? '#fef9c3' : '#1e293b';
+                ctx.fillRect(12, -11, 66, 22);
+                ctx.fillStyle = isEx ? '#fde047' : '#e2e8f0';
+                ctx.fillRect(12, -11, 66, 6);
                 ctx.beginPath();
-                ctx.moveTo(56, -7);
-                ctx.lineTo(68, 0);
-                ctx.lineTo(56, 7);
+                ctx.moveTo(78, -11);
+                ctx.lineTo(98, 0);
+                ctx.lineTo(78, 11);
                 ctx.closePath();
                 ctx.fill();
+                ctx.shadowBlur = 0;
                 ctx.restore();
             }
 
+            ctx.restore();
+        }
+
+        function drawBoss() {
+            if (!bossActive) return;
+            const bx = bossX + bossKnockback;
+            ctx.save();
+            ctx.translate(bx, groundY);
+            ctx.scale(-bossSide, 1);
+
+            const isFlash = bossHitFlash > 0;
+            // 陰影
+            ctx.fillStyle = 'rgba(0,0,0,0.42)';
+            ctx.beginPath();
+            ctx.ellipse(0, 0, 38, 9, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // 身體與腿
+            ctx.fillStyle = isFlash ? '#ffffff' : '#881337';
+            ctx.fillRect(-30, -104, 60, 84);
+            ctx.fillStyle = isFlash ? '#ffffff' : '#0f172a';
+            ctx.fillRect(-24, -22, 16, 22);
+            ctx.fillRect(8, -22, 16, 22);
+            // 頭盔與雙角
+            ctx.fillStyle = isFlash ? '#ffffff' : '#1e1b4b';
+            ctx.fillRect(-24, -142, 48, 40);
+            ctx.fillStyle = '#fb7185';
+            ctx.fillRect(6, -126, 12, 7);
+            ctx.fillStyle = '#f43f5e';
+            ctx.beginPath();
+            ctx.moveTo(-20, -140); ctx.lineTo(-38, -172); ctx.lineTo(-8, -140); ctx.fill();
+            ctx.beginPath();
+            ctx.moveTo(8, -140); ctx.lineTo(36, -172); ctx.lineTo(20, -140); ctx.fill();
+            // 巨刃
+            ctx.fillStyle = isFlash ? '#ffffff' : '#e11d48';
+            ctx.fillRect(26, -92, 18, 78);
             ctx.restore();
         }
 
@@ -1543,6 +1871,56 @@
                 }
                 ctx.restore();
             }
+        }
+
+        function drawExcaliburBeam() {
+            if (!excaliburActive) return;
+            const progress = 1 - excaliburTimer / EXCALIBUR_DURATION;
+
+            ctx.save();
+            if (progress < 0.55) {
+                // 第一階段：高舉蓄力的沖天光柱
+                const chargeT = progress / 0.55;
+                const beamWidth = Math.sin(chargeT * Math.PI) * 240 + 60;
+                const beamGrad = ctx.createLinearGradient(centerX - beamWidth / 2, 0, centerX + beamWidth / 2, 0);
+                beamGrad.addColorStop(0, 'rgba(251, 191, 36, 0)');
+                beamGrad.addColorStop(0.25, 'rgba(253, 224, 71, 0.72)');
+                beamGrad.addColorStop(0.5, 'rgba(255, 255, 255, 0.96)');
+                beamGrad.addColorStop(0.75, 'rgba(253, 224, 71, 0.72)');
+                beamGrad.addColorStop(1, 'rgba(251, 191, 36, 0)');
+                ctx.fillStyle = beamGrad;
+                ctx.fillRect(centerX - beamWidth / 2, -40, beamWidth, groundY + 40);
+            } else {
+                // 第二階段：揮劍劈落，光柱橫掃全場
+                const slashT = (progress - 0.55) / 0.45;
+                const sweepAlpha = Math.max(0, 1 - slashT * 0.9);
+                const sweepH = (1 - slashT * 0.4) * 150 + 30;
+                const yCenter = groundY - 40;
+                ctx.globalAlpha = sweepAlpha;
+
+                // 橫向貫穿光刃
+                const hGrad = ctx.createLinearGradient(0, yCenter - sweepH / 2, 0, yCenter + sweepH / 2);
+                hGrad.addColorStop(0, 'rgba(251, 191, 36, 0)');
+                hGrad.addColorStop(0.3, 'rgba(253, 224, 71, 0.85)');
+                hGrad.addColorStop(0.5, 'rgba(255, 255, 255, 0.98)');
+                hGrad.addColorStop(0.7, 'rgba(253, 224, 71, 0.85)');
+                hGrad.addColorStop(1, 'rgba(251, 191, 36, 0)');
+                ctx.fillStyle = hGrad;
+                ctx.fillRect(0, yCenter - sweepH / 2, width, sweepH);
+
+                // 揮砍巨弧殘影
+                ctx.save();
+                ctx.translate(player.x, groundY - 38);
+                ctx.scale(player.facing, 1);
+                ctx.strokeStyle = '#fef9c3';
+                ctx.lineWidth = Math.max(4, 34 * (1 - slashT));
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.arc(0, 0, 115 + slashT * 50, -Math.PI * 0.55, Math.PI * 0.12, false);
+                ctx.stroke();
+                ctx.restore();
+            }
+            ctx.restore();
         }
 
         function drawRagdolls() {
@@ -1635,7 +2013,9 @@
             }
 
             drawEnemies();
+            drawBoss();
             drawPlayerCharacter(player.x + player.dashOffset, groundY, player.facing, false, feverActive);
+            drawExcaliburBeam();
             drawRagdolls();
             drawSlashArcs();
             drawShockwaves();
