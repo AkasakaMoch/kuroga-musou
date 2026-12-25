@@ -178,16 +178,19 @@
     <div id="startOverlay" class="absolute inset-0 bg-slate-950/75 backdrop-blur-sm flex flex-col items-center justify-center p-5 z-20">
         <div class="max-w-md w-full bg-slate-900/90 border border-amber-400/30 rounded-3xl p-6 sm:p-8 text-center shadow-2xl">
             <!-- 語言切換按鈕 -->
-            <div class="flex items-center justify-center gap-2 mb-4">
-                <button id="langZhBtn" class="px-4 py-1.5 rounded-full text-xs font-black tracking-wider border transition-all cursor-pointer bg-amber-400 text-slate-950 border-amber-300 shadow-[0_0_12px_rgba(251,191,36,0.4)]">
-                    中文
+            <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 mb-4">
+                <button id="langZhBtn" class="px-3 py-1.5 rounded-full text-xs font-black tracking-wider border transition-all cursor-pointer bg-amber-400 text-slate-950 border-amber-300 shadow-[0_0_12px_rgba(251,191,36,0.4)]">
+                    繁中
                 </button>
-                <button id="langJaBtn" class="px-4 py-1.5 rounded-full text-xs font-black tracking-wider border transition-all cursor-pointer bg-slate-800/80 text-slate-300 border-white/15 hover:bg-slate-700">
+                <button id="langZhCnBtn" class="px-3 py-1.5 rounded-full text-xs font-black tracking-wider border transition-all cursor-pointer bg-slate-800/80 text-slate-300 border-white/15 hover:bg-slate-700">
+                    简中
+                </button>
+                <button id="langJaBtn" class="px-3 py-1.5 rounded-full text-xs font-black tracking-wider border transition-all cursor-pointer bg-slate-800/80 text-slate-300 border-white/15 hover:bg-slate-700">
                     日本語
                 </button>
-            </div>
-            <div class="inline-block px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-black tracking-widest mb-3">
-                ONE FINGER DEATH PUNCH MODE
+                <button id="langEnBtn" class="px-3 py-1.5 rounded-full text-xs font-black tracking-wider border transition-all cursor-pointer bg-slate-800/80 text-slate-300 border-white/15 hover:bg-slate-700">
+                    EN
+                </button>
             </div>
             <h1 id="startTitleEl" class="text-3xl sm:text-4xl font-black text-white tracking-wide mb-2 hud-glow">
                 一劍雙極：<span class="text-amber-400">黑牙無雙</span>
@@ -304,7 +307,9 @@
         const leftBtn = document.getElementById('leftBtn');
         const rightBtn = document.getElementById('rightBtn');
         const langZhBtn = document.getElementById('langZhBtn');
+        const langZhCnBtn = document.getElementById('langZhCnBtn');
         const langJaBtn = document.getElementById('langJaBtn');
+        const langEnBtn = document.getElementById('langEnBtn');
         const diffEasyBtn = document.getElementById('diffEasyBtn');
         const diffNormalBtn = document.getElementById('diffNormalBtn');
 
@@ -371,6 +376,58 @@
                 bossWrong: '按錯！',
                 excaliburBanner: '✨ 誓約勝利・破曉光柱！'
             },
+            'zh-CN': {
+                docTitle: '一剑双极：黑牙无双 (OFDP Mode)',
+                wave: (w) => `波次 ${w}`,
+                koLabel: '击破',
+                feverLabel: '斗气值',
+                feverActiveLabel: (t) => `斗气觉醒 ${t}s`,
+                feverActiveText: '全屏拳击！',
+                hintNormal: (n) => `三段连击：上斩 → 下斩 → 突刺 ｜ 每 ${n} 连击释放冲天光柱！`,
+                hintFever: '🔥 FEVER TIME！全屏攻击距离・刺拳 → 上勾拳 → 双倍下勾拳！',
+                leftBtnText: 'A / ← 左斩',
+                rightBtnText: 'D / → 右斩',
+                muteOn: '🔊 音效',
+                muteOff: '🔇 静音',
+                restartTop: '↻ 重来',
+                diffEasy: '🌱 简单模式',
+                diffNormal: '⚔️ 普通模式',
+                startTitle: '一剑双极：<span class="text-amber-400">黑牙无双</span>',
+                startDesc: (n) => `操作左右双键 <strong class="text-sky-300">A / ←</strong> 与 <strong class="text-amber-300">D / →</strong> 斩杀两侧涌来的杂兵！<br>每 <strong class="text-yellow-300">${n} 连击</strong> 触发 <strong class="text-amber-200">誓约胜利・冲天光柱清场</strong>，<br>每击破 <strong class="text-rose-400">30 名敌人</strong> 将迎战 <strong class="text-rose-300">Boss 连段拼刀</strong>！`,
+                legend: [
+                    '灰衣兵：1 击必杀',
+                    '蓝甲兵：2 击（会翻越换边）',
+                    '红盾兵：3 击重装',
+                    '紫影兵：高速突进'
+                ],
+                startBtn: '拔剑开斩！',
+                gameOverTitle: '力竭倒下',
+                gameOverSub: '这场无双斩杀非常精彩！',
+                finalScore: '最终分数',
+                finalKO: '击破总数',
+                finalMaxCombo: '最高连击',
+                finalWave: '抵达波次',
+                restartBtn: '再战一场！',
+                levelUpTitle: '升级！选择一项<span class="text-emerald-400">局内增益</span>',
+                levelUpSub: '点击卡片立即强化黑牙并继续战斗',
+                bannerWaveStart: (w) => `波次 ${w} 开始！`,
+                bannerWaveNext: (w) => `波次 ${w}！`,
+                bannerBuff: (t) => `获得：${t}`,
+                bannerFever: '🔥 斗气觉醒！全屏拳击无双！',
+                bannerFeverEnd: '斗气消散',
+                floatMiss: '挥空！',
+                floatHit: '命中！',
+                floatPunch3: '下勾拳・破甲！',
+                floatFlip: '换位！',
+                floatShield: (hp) => `护盾 ${hp}`,
+                ranks: ['一闪', '连击', '疾风怒涛', '鬼神连斩', '黑牙乱舞', '破军无双'],
+                bossBanner: '⚠ 强敌来袭！BOSS 连段对决！',
+                bossName: (n) => `暗黑大将军 Lv.${n}`,
+                bossWin: '💥 处决成功！斗气全满！',
+                bossFail: '被震退了！',
+                bossWrong: '按错！',
+                excaliburBanner: '✨ 誓约胜利・破晓光柱！'
+            },
             ja: {
                 docTitle: '一剣双極：黒牙無双 (OFDP Mode)',
                 wave: (w) => `WAVE ${w}`,
@@ -422,6 +479,58 @@
                 bossFail: '弾き飛ばされた！',
                 bossWrong: 'ミス！',
                 excaliburBanner: '✨ 約束された勝利の剣・光柱！'
+            },
+            en: {
+                docTitle: 'Dual Polarity: Kuroga Musou (OFDP Mode)',
+                wave: (w) => `WAVE ${w}`,
+                koLabel: 'K.O.',
+                feverLabel: 'FEVER',
+                feverActiveLabel: (t) => `FEVER ${t}s`,
+                feverActiveText: 'FULLSCREEN!',
+                hintNormal: (n) => `3-Hit Combo: Slash Up → Down → Thrust | Light Beam every ${n} hits!`,
+                hintFever: '🔥 FEVER TIME! Fullscreen Range・Jab → Uppercut → 2x Hook!',
+                leftBtnText: 'A / ← LEFT',
+                rightBtnText: 'D / → RIGHT',
+                muteOn: '🔊 SFX',
+                muteOff: '🔇 MUTE',
+                restartTop: '↻ RETRY',
+                diffEasy: '🌱 EASY',
+                diffNormal: '⚔️ NORMAL',
+                startTitle: 'Dual Polarity: <span class="text-amber-400">Kuroga Musou</span>',
+                startDesc: (n) => `Tap <strong class="text-sky-300">A / ←</strong> & <strong class="text-amber-300">D / →</strong> to slash enemies from both sides!<br>Every <strong class="text-yellow-300">${n} hits</strong> unleash the <strong class="text-amber-200">Dawn Light Beam</strong>,<br>Every <strong class="text-rose-400">30 K.O.s</strong> face the <strong class="text-rose-300">Boss Clash</strong>!`,
+                legend: [
+                    'Grey: 1-hit K.O.',
+                    'Blue: 2 hits (flips side)',
+                    'Red: 3-hit heavy shield',
+                    'Purple: Fast dash'
+                ],
+                startBtn: 'DRAW & SLASH!',
+                gameOverTitle: 'DEFEATED',
+                gameOverSub: 'What an incredible Musou rampage!',
+                finalScore: 'SCORE',
+                finalKO: 'TOTAL K.O.',
+                finalMaxCombo: 'MAX COMBO',
+                finalWave: 'WAVE',
+                restartBtn: 'PLAY AGAIN!',
+                levelUpTitle: 'LEVEL UP! Choose a <span class="text-emerald-400">BUFF</span>',
+                levelUpSub: 'Tap a card to power up Kuroga and continue',
+                bannerWaveStart: (w) => `WAVE ${w} START!`,
+                bannerWaveNext: (w) => `WAVE ${w}!`,
+                bannerBuff: (t) => `GOT: ${t}`,
+                bannerFever: '🔥 FEVER AWAKENED! FULLSCREEN BRAWL!',
+                bannerFeverEnd: 'FEVER ENDED',
+                floatMiss: 'MISS!',
+                floatHit: 'HIT!',
+                floatPunch3: 'GUARD BREAK!',
+                floatFlip: 'FLIP!',
+                floatShield: (hp) => `SHIELD ${hp}`,
+                ranks: ['FLASH', 'COMBO', 'TEMPEST', 'DEMON SLASH', 'KUROGA DANCE', 'MUSOU'],
+                bossBanner: '⚠ BOSS INCOMING! CLASH TIME!',
+                bossName: (n) => `Dark General Lv.${n}`,
+                bossWin: '💥 EXECUTED! FEVER MAX!',
+                bossFail: 'KNOCKED BACK!',
+                bossWrong: 'WRONG!',
+                excaliburBanner: '✨ EXCALIBUR・DAWN BEAM!'
             }
         };
 
@@ -450,13 +559,13 @@
             const t = I18N[lang];
             document.title = t.docTitle;
 
-            if (lang === 'zh') {
-                langZhBtn.className = 'px-4 py-1.5 rounded-full text-xs font-black tracking-wider border transition-all cursor-pointer bg-amber-400 text-slate-950 border-amber-300 shadow-[0_0_12px_rgba(251,191,36,0.4)]';
-                langJaBtn.className = 'px-4 py-1.5 rounded-full text-xs font-black tracking-wider border transition-all cursor-pointer bg-slate-800/80 text-slate-300 border-white/15 hover:bg-slate-700';
-            } else {
-                langJaBtn.className = 'px-4 py-1.5 rounded-full text-xs font-black tracking-wider border transition-all cursor-pointer bg-amber-400 text-slate-950 border-amber-300 shadow-[0_0_12px_rgba(251,191,36,0.4)]';
-                langZhBtn.className = 'px-4 py-1.5 rounded-full text-xs font-black tracking-wider border transition-all cursor-pointer bg-slate-800/80 text-slate-300 border-white/15 hover:bg-slate-700';
-            }
+            const activeCls = 'px-3 py-1.5 rounded-full text-xs font-black tracking-wider border transition-all cursor-pointer bg-amber-400 text-slate-950 border-amber-300 shadow-[0_0_12px_rgba(251,191,36,0.4)]';
+            const inactiveCls = 'px-3 py-1.5 rounded-full text-xs font-black tracking-wider border transition-all cursor-pointer bg-slate-800/80 text-slate-300 border-white/15 hover:bg-slate-700';
+
+            langZhBtn.className = lang === 'zh' ? activeCls : inactiveCls;
+            langZhCnBtn.className = lang === 'zh-CN' ? activeCls : inactiveCls;
+            langJaBtn.className = lang === 'ja' ? activeCls : inactiveCls;
+            langEnBtn.className = lang === 'en' ? activeCls : inactiveCls;
 
             diffEasyBtn.textContent = t.diffEasy;
             diffNormalBtn.textContent = t.diffNormal;
@@ -487,7 +596,9 @@
         }
 
         langZhBtn.addEventListener('click', () => applyLanguage('zh'));
+        langZhCnBtn.addEventListener('click', () => applyLanguage('zh-CN'));
         langJaBtn.addEventListener('click', () => applyLanguage('ja'));
+        langEnBtn.addEventListener('click', () => applyLanguage('en'));
         diffEasyBtn.addEventListener('click', () => applyDifficulty('easy'));
         diffNormalBtn.addEventListener('click', () => applyDifficulty('normal'));
         // 3. 合成音效引擎 (Web Audio API)
@@ -693,9 +804,13 @@
             {
                 id: 'range',
                 title: '劍氣延長',
+                titleZhCn: '剑气延长',
                 titleJa: '剣気延長',
+                titleEn: 'Blade Reach',
                 desc: '大劍攻擊範圍 +15%',
+                descZhCn: '大剑攻击范围 +15%',
                 descJa: '大剣の攻撃範囲 +15%',
+                descEn: 'Greatsword range +15%',
                 icon: '🗡️',
                 color: 'from-sky-500/20 to-slate-900 border-sky-400/50 hover:border-sky-300',
                 apply: () => { rangeBonus += 0.15; }
@@ -703,9 +818,13 @@
             {
                 id: 'feverGain',
                 title: '鬥氣加速',
+                titleZhCn: '斗气加速',
                 titleJa: '闘気加速',
+                titleEn: 'Fever Surge',
                 desc: '鬥氣能量累積速度 +25%',
+                descZhCn: '斗气能量累积速度 +25%',
                 descJa: '闘気ゲージ上昇速度 +25%',
+                descEn: 'Fever gain speed +25%',
                 icon: '🔥',
                 color: 'from-orange-500/20 to-slate-900 border-orange-400/50 hover:border-orange-300',
                 apply: () => { feverGainMult += 0.25; }
@@ -713,9 +832,13 @@
             {
                 id: 'feverTime',
                 title: '狂熱延長',
+                titleZhCn: '狂热延长',
                 titleJa: '覚醒延長',
+                titleEn: 'Fever Extend',
                 desc: 'Fever Time 持續時間 +3 秒',
+                descZhCn: 'Fever Time 持续时间 +3 秒',
                 descJa: 'FEVER TIME 持続時間 +3秒',
+                descEn: 'Fever duration +3s',
                 icon: '⏳',
                 color: 'from-amber-500/20 to-slate-900 border-amber-400/50 hover:border-amber-300',
                 apply: () => { feverDuration += 3.0; }
@@ -723,9 +846,13 @@
             {
                 id: 'finisher',
                 title: '破甲重擊',
+                titleZhCn: '破甲重击',
                 titleJa: '破甲重撃',
+                titleEn: 'Armor Breaker',
                 desc: '第三擊（突刺/下鉤拳）傷害 +1',
+                descZhCn: '第三击（突刺/下勾拳）伤害 +1',
                 descJa: '3撃目（突き／フック）威力 +1',
+                descEn: '3rd hit damage +1',
                 icon: '💥',
                 color: 'from-rose-500/20 to-slate-900 border-rose-400/50 hover:border-rose-300',
                 apply: () => { finisherBonusDmg += 1; }
@@ -733,9 +860,13 @@
             {
                 id: 'score',
                 title: '疾風連擊',
+                titleZhCn: '疾风连击',
                 titleJa: '疾風連撃',
+                titleEn: 'Gale Combo',
                 desc: '分數獲得量 +25%',
+                descZhCn: '分数获得量 +25%',
                 descJa: 'スコア獲得量 +25%',
+                descEn: 'Score gain +25%',
                 icon: '✨',
                 color: 'from-yellow-500/20 to-slate-900 border-yellow-400/50 hover:border-yellow-300',
                 apply: () => { scoreMult += 0.25; }
@@ -743,9 +874,13 @@
             {
                 id: 'heal',
                 title: '生機回復',
+                titleZhCn: '生机回复',
                 titleJa: '生気回復',
+                titleEn: 'Vitality',
                 desc: '回復 1 點血量（滿血則上限 +1）',
+                descZhCn: '回复 1 点血量（满血则上限 +1）',
                 descJa: 'HP +1回復（満タン時は上限 +1）',
+                descEn: 'Heal 1 HP (Max HP +1 if full)',
                 icon: '💖',
                 color: 'from-pink-500/20 to-slate-900 border-pink-400/50 hover:border-pink-300',
                 apply: () => {
@@ -756,9 +891,13 @@
             {
                 id: 'lifesteal',
                 title: '嗜血戰意',
+                titleZhCn: '嗜血战意',
                 titleJa: '吸血の戦意',
+                titleEn: 'Bloodlust',
                 desc: '每擊破 20 隻敵人回復 1 點血量',
+                descZhCn: '每击破 20 只敌人回复 1 点血量',
                 descJa: '敵20体撃破ごとに HP +1回復',
+                descEn: 'Heal 1 HP every 20 K.O.s',
                 icon: '🩸',
                 color: 'from-red-500/20 to-slate-900 border-red-400/50 hover:border-red-300',
                 apply: () => { lifestealActive = true; }
@@ -766,9 +905,13 @@
             {
                 id: 'whiff',
                 title: '寬恕護體',
+                titleZhCn: '宽恕护体',
                 titleJa: '見切り軽減',
+                titleEn: 'Quick Recover',
                 desc: '揮空硬直時間縮短 30%',
+                descZhCn: '挥空硬直时间缩短 30%',
                 descJa: '空振り時の硬直時間を 30%短縮',
+                descEn: 'Miss recovery time -30%',
                 icon: '🛡️',
                 color: 'from-emerald-500/20 to-slate-900 border-emerald-400/50 hover:border-emerald-300',
                 apply: () => { whiffMult *= 0.7; }
@@ -969,8 +1112,8 @@
 
             const shuffled = [...BUFF_POOL].sort(() => Math.random() - 0.5).slice(0, 3);
             shuffled.forEach((buff) => {
-                const bTitle = currentLang === 'ja' ? buff.titleJa : buff.title;
-                const bDesc = currentLang === 'ja' ? buff.descJa : buff.desc;
+                const bTitle = currentLang === 'ja' ? buff.titleJa : currentLang === 'en' ? buff.titleEn : currentLang === 'zh-CN' ? buff.titleZhCn : buff.title;
+                const bDesc = currentLang === 'ja' ? buff.descJa : currentLang === 'en' ? buff.descEn : currentLang === 'zh-CN' ? buff.descZhCn : buff.desc;
                 const card = document.createElement('button');
                 card.className = `pointer-events-auto bg-gradient-to-b ${buff.color} border-2 rounded-2xl p-5 text-left transition-transform hover:-translate-y-1 active:scale-95 cursor-pointer shadow-xl flex flex-col gap-2`;
                 card.innerHTML = `
